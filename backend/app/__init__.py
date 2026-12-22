@@ -1,0 +1,1 @@
+"""NagrikSetu backend application package."""
