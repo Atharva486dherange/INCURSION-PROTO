@@ -1,8 +1,10 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: loadEnv(mode, ".", "VITE_").VITE_PUBLIC_BASE || "/",
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
@@ -19,4 +21,4 @@ export default defineConfig({
     globals: true,
     setupFiles: "./src/test-setup.ts",
   },
-});
+}));

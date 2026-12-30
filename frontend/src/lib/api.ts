@@ -1,6 +1,7 @@
 import type { CandidateMatchStatus, ConflictResolutionAction, CitizenProfileInput, EvidenceState, HealthResponse, LanguageCode, RuleStatus } from "./types";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+export const staticPagesWithoutApi = import.meta.env.VITE_PAGES_BUILD === "true" && !API_BASE;
 
 function buildUrl(path: string): string {
   // In Vite dev mode, relative /api routes proxy cleanly to localhost:8000.
@@ -101,6 +102,7 @@ export function buildJourneyInput(
 }
 
 async function request(path: string, method: string, body?: unknown): Promise<Response> {
+  if (staticPagesWithoutApi) throw new Error("A connected NagrikSetu API is required for this feature.");
   const response = await fetch(buildUrl(path), {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },

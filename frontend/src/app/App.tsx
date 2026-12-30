@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { CaseProvider } from "./CaseContext";
 import { PortalLayout } from "../components/PortalLayout";
@@ -49,11 +49,12 @@ export function AppRoutes() {
 }
 
 export default function App() {
+  const Router = import.meta.env.VITE_PAGES_BUILD === "true" ? HashRouter : BrowserRouter;
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <Router>
         <AppRoutes />
-      </BrowserRouter>
+      </Router>
     </QueryClientProvider>
   );
 }
