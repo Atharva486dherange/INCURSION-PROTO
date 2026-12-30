@@ -499,9 +499,9 @@ progress { width:100%; height:.7rem; }
 }
 html[data-theme=dark] {
   color-scheme: dark;
-  --ink:#e5f2e9; --action:#91d8b5; --clay:#f4ae70; --paper:#13231f; --cream:#202d26;
-  --panel:#1c2d27; --soft:#253b30; --rule:#40554b; --body-copy:#c1d0c6;
-  --ns-bg:#13231f; --ns-surface:#1c2d27; --ns-text:#e5f2e9; --ns-navy:#e5f2e9; --ns-text-muted:#c1d0c6;
+  --ink:#eef5f3; --action:#8ed7bc; --clay:#f4b479; --paper:#17242b; --cream:#202f34;
+  --panel:#203039; --soft:#283e43; --rule:#40545a; --body-copy:#c6d3d2;
+  --ns-bg:#17242b; --ns-surface:#203039; --ns-text:#eef5f3; --ns-navy:#eef5f3; --ns-text-muted:#c6d3d2;
   background:#13231f; color:#e5f2e9;
 }
 html[data-theme=dark] body, html[data-theme=dark] .service-page,
@@ -542,57 +542,73 @@ html[data-theme=dark] .theme-switch { background:var(--soft); color:var(--ink); 
 .condition-status.status-not_applicable { background:#e8edea; color:#45534c; }
 .detail-mast .review-label { display:inline-block; margin-top:.45rem; font-size:.82rem; color:var(--body-copy); }
 
-/* Documentary photographs */
+
+/* Day and night appearance switch */
+.portal-head .theme-switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  width: 68px; height: 36px; padding: 3px; flex-shrink: 0; gap: 0;
+  border: 1px solid #c4d2cc; border-radius: 999px; background: #eaf0ec;
+}
+.theme-switch::before {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: calc(50% - 3px); height: calc(100% - 6px);
+  border-radius: 999px; background: #fff6df; box-shadow: 0 1px 3px #183b352b;
+}
+.theme-switch[aria-checked=true]::before { transform: translateX(100%); background: #405765; }
+.theme-switch .theme-option { position: relative; display: grid; place-items: center; height: 100%; color: #587168; }
+.theme-switch .theme-option:first-child { color: #a65b12; }
+.theme-switch[aria-checked=true] .theme-option:first-child { color: #b4c7c6; }
+html[data-theme=dark] .portal-head .theme-switch { background: #293d46; border-color: #526770; }
+html[data-theme=dark] .theme-switch .theme-option { color: #bdceca; }
+html[data-theme=dark] .theme-switch[aria-checked=true] .theme-option:last-child { color: #fff0c9; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch::before { transition: transform .2s ease, background .2s ease; }
+}
+
+/* Photographs sit behind the banner copy on wider screens. */
+.guides { --hero-base: var(--cream); background: var(--hero-base); }
+.guides.guide-1 { --hero-base: #fff0db; }
+.guides.guide-2 { --hero-base: #f3f8eb; }
+.guides .guide-content { position: relative; z-index: 1; }
 .guides .guide-photo {
-  position: absolute;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  right: max(5%, calc((100vw - 80rem) / 2));
-  width: min(45%, 40rem);
-  margin: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  background: var(--panel);
+  position: absolute; top: 0; right: 0; bottom: 0; width: 60%; margin: 0;
+  display: block; background: transparent; border: 0; border-radius: 0; overflow: hidden;
 }
-.guides .guide-art {
-  position: static;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: center;
-  mask-image: none;
-  z-index: auto;
+.guides .guide-photo .guide-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%); z-index: 0;
 }
-.guides .guide-2 .guide-art, .guide-2 .guide-art { object-position: 30% 43%; }
-.guide-photo figcaption {
-  padding: .42rem .75rem;
-  font-size: .75rem;
-  line-height: 1.4;
-  color: var(--body-copy);
-  background: var(--panel);
+.guides.guide-2 .guide-photo .guide-art { object-position: 30% 43%; }
+.guides .guide-photo figcaption {
+  position: absolute; bottom: .65rem; right: max(2%, calc((100vw - 80rem) / 2));
+  padding: .25rem .55rem; border-radius: .35rem; background: var(--panel);
+  color: var(--body-copy); font-size: .72rem; line-height: 1.4;
 }
 .guide-photo figcaption a { text-decoration: underline; text-underline-offset: .17em; }
 .guide-photo figcaption a:hover { color: var(--action); }
 .audience-matrix .category-illustration { width: 5rem; height: 5rem; margin-block: .25rem; }
-html[data-theme=dark] .guides .guide-art { mask-image: none; }
+html[data-theme=dark] .guides { --hero-base: var(--cream); }
+html[data-theme=dark] .guides .guide-photo .guide-art { mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
 @media (max-width: 760px) {
-  .guides .guide-photo {
-    position: static;
-    display: block;
-    width: 91%;
-    margin: 1rem auto 1.5rem;
-  }
-  .guides .guide-art { height: auto; aspect-ratio: 1.6; }
+  .portal-head .theme-switch { width: 60px; height: 34px; }
+  .guides .portal-width { padding-bottom: 15rem; }
   .guides .guide-content { padding-bottom: 0; }
   .guides .slide-controls {
-    position: static;
-    width: fit-content;
-    margin-top: 1rem;
-    padding: 0;
-    background: transparent;
+    position: static; width: fit-content; margin-top: 1rem; padding: 0; background: transparent;
   }
+  .guides .guide-photo { width: 100%; top: auto; height: 15rem; }
+  .guides .guide-photo .guide-art, html[data-theme=dark] .guides .guide-photo .guide-art {
+    mask-image: linear-gradient(180deg, transparent 0%, #000 28%); aspect-ratio: auto;
+  }
+  .guides .guide-photo figcaption { right: 4.5%; bottom: .5rem; }
+}
+
+.brand .brand-dark { display: none; }
+html[data-theme=dark] .brand .brand-light { display: none; }
+html[data-theme=dark] .brand .brand-dark { display: block; }
+html[data-theme=dark] .portal-search { border-color: #526770; }
+html[data-theme=dark] .portal-search input::placeholder { color: #b4c7c6; }
+html[data-theme=dark] .explore [role=tab][aria-selected=true] {
+  background: var(--soft); color: var(--action); box-shadow: inset 0 -2px var(--action);
 }

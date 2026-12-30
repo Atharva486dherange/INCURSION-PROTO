@@ -5,6 +5,7 @@ import {
   Languages, LayoutGrid, Menu, Search, X, BookOpen, Moon, Sun,
 } from "lucide-react";
 import setuLogo from "../../assets/setu.svg";
+import setuDarkLogo from "../../assets/setu-dark.svg";
 import { useCaseProfile } from "../../app/CaseContext";
 import { getPortalCopy } from "../../lib/i18n";
 import type { LanguageCode } from "../../lib/types";
@@ -124,7 +125,8 @@ function ThemeSwitch({ language }: { language: LanguageCode }) {
   return (
     <button className="theme-switch" type="button" role="switch" aria-checked={dark}
       title={label} aria-label={label} onClick={toggle}>
-      {dark ? <Sun size={21} /> : <Moon size={20} />}
+      <span className="theme-option" aria-hidden="true"><Sun size={16} /></span>
+      <span className="theme-option" aria-hidden="true"><Moon size={16} /></span>
     </button>
   );
 }
@@ -166,7 +168,8 @@ export function PortalHeader() {
       <header className="portal-head">
         <div className="portal-width">
           <Link to="/" className="brand" onClick={() => window.scrollY && window.scrollTo(0, 0)}>
-            <img src={setuLogo} alt="" width="48" height="42" />
+            <img className="brand-light" src={setuLogo} alt="" width="48" height="42" />
+            <img className="brand-dark" src={setuDarkLogo} alt="" width="48" height="42" />
             <span>Nagrik<span>Setu</span></span>
           </Link>
           {pathname !== "/schemes" && <SchemeSearch key={pathname} language={language} />}
