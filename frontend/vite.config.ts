@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => ({
   base: loadEnv(mode, ".", "VITE_").VITE_PUBLIC_BASE || "/",
   plugins: [react(), tailwindcss()],
+  build: { assetsDir: mode === "pages" ? "pages-assets" : "assets" },
   server: {
     port: 5173,
     fs: { allow: [".", "../backend/app/catalogue.json"] },

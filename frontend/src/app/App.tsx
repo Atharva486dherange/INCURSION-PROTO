@@ -49,7 +49,7 @@ export function AppRoutes() {
 }
 
 export default function App() {
-  const Router = import.meta.env.VITE_PAGES_BUILD === "true" ? HashRouter : BrowserRouter;
+  const Router = (import.meta.env.VITE_PAGES_BUILD === "true" || import.meta.env.MODE === "pages") ? HashRouter : BrowserRouter;
   return (
     <QueryClientProvider client={queryClient}>
       <Router>

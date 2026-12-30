@@ -69,6 +69,10 @@ The shared catalogue lives in `backend/app/catalogue.json`. Each record includes
 
 ## GitHub Pages
 
-The Pages workflow builds and publishes the frontend from `frontend/dist` on pushes to `main`. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. Run **Deploy NagrikSetu to Pages** from the Actions tab or push a commit to start a deployment.
+The root index.html and pages-assets/ contain the generated site for the repository's branch-based Pages publishing mode. After changing frontend code, regenerate and commit them from frontend/.
 
-Pages hosts static files only. Catalogue browsing works without a server. Eligibility evaluation, conflict resolution and PDF reports need a separately running NagrikSetu FastAPI service. To connect it, set the repository Actions variable `VITE_API_BASE_URL` to the public API server origin, then rerun the workflow. Configure the API's `CORS_ORIGINS` to include the Pages site origin. The API URL is included in the public frontend build.
+    npm run build:pages
+
+The build targets /INCURSION-PROTO/ and uses hash-based navigation so page refreshes work on static hosting. The Actions workflow can also build and deploy the frontend when Pages uses GitHub Actions.
+
+Pages hosts static files only. Catalogue browsing works without a server. Eligibility evaluation, conflict resolution and PDF reports need a separately running NagrikSetu FastAPI service. To connect an Actions deployment, set the repository Actions variable VITE_API_BASE_URL to the public API server origin, then rerun the workflow. Configure the API's CORS_ORIGINS to include the Pages site origin. The API URL is included in the public frontend build.

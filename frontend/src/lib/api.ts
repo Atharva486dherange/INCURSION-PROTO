@@ -1,7 +1,7 @@
 import type { CandidateMatchStatus, ConflictResolutionAction, CitizenProfileInput, EvidenceState, HealthResponse, LanguageCode, RuleStatus } from "./types";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-export const staticPagesWithoutApi = import.meta.env.VITE_PAGES_BUILD === "true" && !API_BASE;
+export const staticPagesWithoutApi = (import.meta.env.VITE_PAGES_BUILD === "true" || import.meta.env.MODE === "pages") && !API_BASE;
 
 function buildUrl(path: string): string {
   // In Vite dev mode, relative /api routes proxy cleanly to localhost:8000.
