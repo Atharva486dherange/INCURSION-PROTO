@@ -3,37 +3,43 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 import { useCaseProfile } from "../app/CaseContext";
-import family from "../assets/portal-family.webp";
-import people from "../assets/maharashtra.webp";
-import farmer from "../assets/hero-farmer.jpg";
+import family from "../assets/citizen-learning.webp";
+import people from "../assets/college-students.webp";
+import farmer from "../assets/farmer-sowing.webp";
 import { getPortalCopy } from "../lib/i18n";
 
 const messages = {
   en: {
-    pause: "Pause slideshow", play: "Play slideshow", altFirst: "A woman and her father looking up a scheme together",
-    alt: "A farmer, student and woman in front of the Western Ghats and Mumbai skyline",
+    pause: "Pause slideshow", play: "Play slideshow", altFirst: "A woman and children looking at a laptop together",
+    alt: "Students walking on a college campus",
     farmTitle: "Support for farmers", farmText: "Explore PM-KISAN and check which land records to prepare before you apply.",
     farmAction: "Explore PM-KISAN", studyTitle: "Preparing for college?",
     studyText: "Look through the post-matric fee support checklist and mark the documents you already have.",
     next: "Next slide", previous: "Previous slide", slides: "Featured guides",
   },
   hi: {
-    pause: "स्लाइड रोकें", play: "स्लाइड चलाएँ", altFirst: "एक महिला और उनके पिता फ़ोन पर योजना देखते हुए",
-    alt: "पश्चिमी घाट और मुंबई के सामने किसान, छात्रा और महिला",
+    pause: "स्लाइड रोकें", play: "स्लाइड चलाएँ", altFirst: "एक महिला और बच्चे साथ में लैपटॉप देखते हुए",
+    alt: "कॉलेज परिसर में चलते हुए विद्यार्थी",
     farmTitle: "किसानों के लिए सहायता", farmText: "पीएम-किसान के बारे में जानें और आवेदन से पहले ज़मीन के कागज़ात देखें।",
     farmAction: "पीएम-किसान देखें", studyTitle: "कॉलेज की तैयारी कर रहे हैं?",
     studyText: "मैट्रिकोत्तर शुल्क सहायता की सूची देखें और तैयार दस्तावेज़ों पर निशान लगाएँ।",
     next: "अगली स्लाइड", previous: "पिछली स्लाइड", slides: "विशेष मार्गदर्शिकाएँ",
   },
   mr: {
-    pause: "स्लाइड थांबवा", play: "स्लाइड सुरू करा", altFirst: "वडील व मुलगी फोनवर योजना शोधत आहेत",
-    alt: "सह्याद्री व मुंबईच्या पार्श्वभूमीवर शेतकरी, विद्यार्थिनी आणि महिला",
+    pause: "स्लाइड थांबवा", play: "स्लाइड सुरू करा", altFirst: "एक महिला आणि मुले एकत्र लॅपटॉप पाहत आहेत",
+    alt: "महाविद्यालयाच्या परिसरात चालणारे विद्यार्थी",
     farmTitle: "शेतकऱ्यांसाठी मदत", farmText: "पीएम-किसान विषयी जाणून घ्या आणि अर्ज करण्यापूर्वी जमिनीची कागदपत्रे तपासा.",
     farmAction: "पीएम-किसान पहा", studyTitle: "महाविद्यालयाची तयारी करत आहात?",
     studyText: "मॅट्रिकोत्तर शुल्क मदतीची यादी पहा आणि तयार असलेली कागदपत्रे नोंदवा.",
     next: "पुढील स्लाइड", previous: "मागील स्लाइड", slides: "विशेष मार्गदर्शिका",
   },
 };
+
+const photoCredits = [
+  { author: "Tapas Kumar Halder", source: "https://commons.wikimedia.org/wiki/File:Free_Education_for_Underprivileged_children.jpg", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
+  { author: "University of the Fraser Valley", source: "https://commons.wikimedia.org/wiki/File:UFV_Chandigarh_%2B_SD_College_students_(25532698384).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+  { author: "Phadke09", source: "https://commons.wikimedia.org/wiki/File:Farmer_sowing_rice_in_Western_Ghat_Maharashtra.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+];
 
 export function FeaturedGuides() {
   const { language } = useCaseProfile();
@@ -47,10 +53,11 @@ export function FeaturedGuides() {
   const slides = [
     { title: copy.heroHeading, description: copy.heroSubtext, action: copy.primaryCta, to: "/profile", image: family, alt: text.altFirst },
     { title: text.studyTitle, description: text.studyText, action: copy.entryDocsCta, to: "/documents?scheme=mh-post-matric-freeship-sc", image: people, alt: text.alt },
-    { title: text.farmTitle, description: text.farmText, action: text.farmAction, to: "/schemes/in-pm-kisan", image: farmer, alt: copy.heroImageAlt },
+    { title: text.farmTitle, description: text.farmText, action: text.farmAction, to: "/schemes/in-pm-kisan", image: farmer, alt: { en: "A farmer sowing rice in Maharashtra", hi: "महाराष्ट्र में धान बोता एक किसान", mr: "महाराष्ट्रात भात पेरणारा शेतकरी" }[language] },
   ];
   const count = slides.length;
   const slide = slides[index];
+  const credit = photoCredits[index];
   const rotating = playing && !hover && !hidden;
   useEffect(() => {
     const onVisibilityChange = () => setHidden(document.hidden);
@@ -113,7 +120,14 @@ export function FeaturedGuides() {
             </button>
           </div>
         </div>
-        <img key={slide.image} className="guide-art" src={slide.image} alt={slide.alt} fetchPriority="high" />
+        <figure className="guide-photo" key={slide.image}>
+          <img className="guide-art" src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "auto"} />
+          <figcaption>
+            <a href={credit.source} target="_blank" rel="noreferrer">{credit.author}</a>
+            <span> · </span>
+            <a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

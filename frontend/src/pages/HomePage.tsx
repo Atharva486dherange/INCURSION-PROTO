@@ -9,7 +9,7 @@ import { FeaturedGuides } from "../components/FeaturedGuides";
 import { TopicArt, topicTitle } from "../components/TopicArt";
 import { getPortalCopy } from "../lib/i18n";
 import { SCHEMES, TOPICS } from "../services/catalogueService";
-import type { SchemeDetail } from "../lib/types";
+import type { SchemeCategory, SchemeDetail } from "../lib/types";
 
 const labels = {
   en: { all: "Total schemes", central: "Central schemes", state: "Maharashtra schemes", dept: "Departments", close: "Close",
@@ -28,6 +28,11 @@ const groupSchemes: Partial<Record<string, (scheme: SchemeDetail) => boolean>> =
   seniors: (s) => ["mh-shravan-bal", "in-ayushman-70"].includes(s.slug),
   pwd: (s) => ["mh-sanjay-gandhi", "mh-post-matric-scholarship-sc"].includes(s.slug),
   business: (s) => ["in-vishwakarma", "in-e-shram"].includes(s.slug),
+};
+
+const audienceCategories: Partial<Record<string, SchemeCategory>> = {
+  farmers: "Agriculture & Farmers", students: "Education & Scholarships",
+  women: "Women & Child Welfare", workers: "Skill & Livelihood",
 };
 
 const departments = Array.from(new Set(SCHEMES.map((s) => s.department))).sort();
@@ -105,8 +110,8 @@ function BrowseSchemes() {
                 const Icon = need.id === "seniors" ? PersonStanding : need.id === "business" ? HandCoins : need.id === "pwd" ? Accessibility : CircleHelp;
                 return match ? (
                   <button key={need.id} onClick={() => open(need.label, matches)}>
-                    {["farmers", "students", "women", "workers"].includes(need.id)
-                      ? <span aria-hidden="true" className={"audience-art " + need.id} /> : <Icon size={32} />}
+                    {audienceCategories[need.id]
+                      ? <TopicArt category={audienceCategories[need.id]!} /> : <Icon size={32} />}
                     <strong>{need.label}</strong><span>{count(matches.length)}</span>
                   </button>
                 ) : <Link key={need.id} to="/profile"><Icon size={32}/><strong>{need.label}</strong><span>{copy.primaryCta} →</span></Link>;

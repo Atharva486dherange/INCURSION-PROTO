@@ -193,10 +193,6 @@ html:not([lang=en]) .guide-links { gap: .8rem; }
 .category-matrix span, .audience-matrix span { color: var(--action); font-size: .86rem; font-weight: 620; }
 .category-illustration { flex-shrink: 0; }
 .category-matrix .category-illustration { margin-bottom: .55rem; }
-.audience-art { display: block; background: url("../assets/topics.webp") no-repeat 0 0 / 200% 200%; width: 5rem; aspect-ratio: 1; }
-.audience-art.students { background-position: 100% 0; }
-.audience-art.women { background-position: 0 100%; }
-.audience-art.workers { background-position: 100% 100%; }
 .audience-matrix > * > svg { margin-block: 1.5rem; color: var(--action); }
 .department-directory { grid-template-columns: repeat(3, minmax(0,1fr)); text-align: left; }
 .department-directory a { display: flex; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--rule); font-weight: 640; }
@@ -232,8 +228,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .guide-message, .home [role=tabpanel], .portal-menu nav, .search-popup, .topic-dialog[open] { animation: service-enter .28s ease-out; }
   .guide-art { animation: reveal-picture .45s ease-out; }
   @keyframes reveal-picture { from { opacity: .4; transform: scale(1.015); } to { opacity: 1; transform: none; } }
-  .category-illustration, .guide-links svg, .process svg, .scheme-stats svg, .home-help summary svg, .audience-art { transition: transform .22s ease; }
-  .category-matrix button:hover .category-illustration, .audience-matrix button:hover .audience-art { transform: translateY(-4px); }
+  .category-illustration, .guide-links svg, .process svg, .scheme-stats svg, .home-help summary svg { transition: transform .22s ease; }
+  .category-matrix button:hover .category-illustration, .audience-matrix button:hover .category-illustration { transform: translateY(-4px); }
   .scheme-stats a:hover span svg, .guide-links a:hover svg, .process a:hover h3 svg { transform: translateX(4px); }
   .slide-dot::before { transition: width .18s ease; }
 }
@@ -545,3 +541,58 @@ html[data-theme=dark] .theme-switch { background:var(--soft); color:var(--ink); 
 .condition-status.status-manual_review { background:#f5e5fa; color:#703486; }
 .condition-status.status-not_applicable { background:#e8edea; color:#45534c; }
 .detail-mast .review-label { display:inline-block; margin-top:.45rem; font-size:.82rem; color:var(--body-copy); }
+
+/* Documentary photographs */
+.guides .guide-photo {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  right: max(5%, calc((100vw - 80rem) / 2));
+  width: min(45%, 40rem);
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.guides .guide-art {
+  position: static;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  mask-image: none;
+  z-index: auto;
+}
+.guides .guide-2 .guide-art, .guide-2 .guide-art { object-position: 30% 43%; }
+.guide-photo figcaption {
+  padding: .42rem .75rem;
+  font-size: .75rem;
+  line-height: 1.4;
+  color: var(--body-copy);
+  background: var(--panel);
+}
+.guide-photo figcaption a { text-decoration: underline; text-underline-offset: .17em; }
+.guide-photo figcaption a:hover { color: var(--action); }
+.audience-matrix .category-illustration { width: 5rem; height: 5rem; margin-block: .25rem; }
+html[data-theme=dark] .guides .guide-art { mask-image: none; }
+@media (max-width: 760px) {
+  .guides .guide-photo {
+    position: static;
+    display: block;
+    width: 91%;
+    margin: 1rem auto 1.5rem;
+  }
+  .guides .guide-art { height: auto; aspect-ratio: 1.6; }
+  .guides .guide-content { padding-bottom: 0; }
+  .guides .slide-controls {
+    position: static;
+    width: fit-content;
+    margin-top: 1rem;
+    padding: 0;
+    background: transparent;
+  }
+}
