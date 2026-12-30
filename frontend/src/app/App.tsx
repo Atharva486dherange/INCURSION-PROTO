@@ -1,9 +1,20 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
+import { CaseProvider } from "./CaseContext";
 import { PortalLayout } from "../components/PortalLayout";
+import { ApplicationReadinessPage } from "../pages/ApplicationReadinessPage";
+import { ConflictResolutionPage } from "../pages/ConflictResolutionPage";
+import { DashboardPage } from "../pages/DashboardPage";
+import { DemoExercisePage } from "../pages/DemoExercisePage";
+import { DocumentChecklistPage } from "../pages/DocumentChecklistPage";
+import { HelpPage } from "../pages/HelpPage";
 import { HomePage } from "../pages/HomePage";
-import { PlaceholderSectionPage } from "../pages/PlaceholderSectionPage";
+import { HowItWorksPage } from "../pages/HowItWorksPage";
+import { ProfileReviewPage } from "../pages/ProfileReviewPage";
+import { SchemeDetailsPage } from "../pages/SchemeDetailsPage";
+import { SchemeDiscoveryPage } from "../pages/SchemeDiscoveryPage";
+import { SchemeFinderWizard } from "../pages/SchemeFinderWizard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,51 +26,25 @@ const queryClient = new QueryClient({
 
 export function AppRoutes() {
   return (
-    <PortalLayout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route
-          path="/profile"
-          element={
-            <PlaceholderSectionPage
-              title="Guided Citizen Profile"
-              phaseLabel="Scheduled for Phase 1"
-              summary="Multi-step synthetic profile questionnaire with client/server validation, 'I don't know' support, and zero Aadhaar/bank/OTP collection."
-            />
-          }
-        />
-        <Route
-          path="/schemes"
-          element={
-            <PlaceholderSectionPage
-              title="Curated Scheme Catalogue"
-              phaseLabel="Scheduled for Phase 1–2"
-              summary="Source-linked Maharashtra and selected Central schemes showing official portal URLs, rule freshness status, and Explainable Eligibility Ledger."
-            />
-          }
-        />
-        <Route
-          path="/how-it-works"
-          element={
-            <PlaceholderSectionPage
-              title="How NagrikSetu Works"
-              phaseLabel="Scheduled for Phase 1"
-              summary="Overview of deterministic rule evaluation, document prerequisite graphs, and conflict resolution without opaque AI eligibility scoring."
-            />
-          }
-        />
-        <Route
-          path="/help"
-          element={
-            <PlaceholderSectionPage
-              title="Help & Prototype Boundaries"
-              phaseLabel="Scheduled for Phase 1"
-              summary="Guidance for synthetic citizens, family helpers, and CSC operators. NagrikSetu prepares applicants and points to official government portals."
-            />
-          }
-        />
-      </Routes>
-    </PortalLayout>
+    <CaseProvider>
+      <PortalLayout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/demo" element={<DemoExercisePage />} />
+          <Route path="/profile" element={<SchemeFinderWizard />} />
+          <Route path="/profile/review" element={<ProfileReviewPage />} />
+          <Route path="/documents" element={<DocumentChecklistPage />} />
+          <Route path="/conflicts" element={<ConflictResolutionPage />} />
+          <Route path="/readiness" element={<ApplicationReadinessPage />} />
+          <Route path="/schemes" element={<SchemeDiscoveryPage />} />
+          <Route path="/schemes/:slug" element={<SchemeDetailsPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </PortalLayout>
+    </CaseProvider>
   );
 }
 

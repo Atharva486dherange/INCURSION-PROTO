@@ -2,6 +2,8 @@
 
 from functools import lru_cache
 from pathlib import Path
+from os import environ
+from urllib.parse import quote
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -46,4 +48,9 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     """Return cached settings instance."""
+    if (host := environ.get("POSTGRES_HOST")) and not environ.get("DATABASE_URL"):
+        user = quote(environ["POSTGRES_USER"], safe="")
+        password = quote(environ["POSTGRES_PASSWORD"], safe="")
+        database = quote(environ["POSTGRES_DB"], safe="")
+        return Settings(DATABASE_URL=f"postgresql+psycopg://{user}:{password}@{host}:5432/{database}")
     return Settings()

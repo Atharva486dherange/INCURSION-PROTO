@@ -1,169 +1,191 @@
-import { useQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, FileCheck2, GitCompare, AlertTriangle, Server } from "lucide-react";
+import {
+  ArrowRight, Building2, ChevronDown, CircleHelp, ClipboardList, Compass, Landmark, LibraryBig,
+  Search, X, PersonStanding, HandCoins, Accessibility,
+} from "lucide-react";
+import { useCaseProfile } from "../app/CaseContext";
+import { FeaturedGuides } from "../components/FeaturedGuides";
+import { TopicArt, topicTitle } from "../components/TopicArt";
+import { getPortalCopy } from "../lib/i18n";
+import { SCHEMES, TOPICS } from "../services/catalogueService";
+import type { SchemeDetail } from "../lib/types";
 
-import { fetchHealth, formatUtcToIst } from "../lib/api";
+const labels = {
+  en: { all: "Total schemes", central: "Central schemes", state: "Maharashtra schemes", dept: "Departments", close: "Close",
+    one: "scheme", many: "schemes", full: "View all", category: "Find schemes by category", group: "Who are you looking for?", by: "Browse by department" },
+  hi: { all: "कुल योजनाएँ", central: "केंद्रीय योजनाएँ", state: "महाराष्ट्र की योजनाएँ", dept: "विभाग", close: "बंद करें",
+    one: "योजना", many: "योजनाएँ", full: "सभी देखें", category: "श्रेणी के अनुसार योजनाएँ", group: "आप किसके लिए खोज रहे हैं?", by: "विभाग के अनुसार खोजें" },
+  mr: { all: "एकूण योजना", central: "केंद्राच्या योजना", state: "महाराष्ट्राच्या योजना", dept: "विभाग", close: "बंद करा",
+    one: "योजना", many: "योजना", full: "सर्व पहा", category: "श्रेणीनुसार योजना शोधा", group: "आपण कोणासाठी शोधत आहात?", by: "विभागानुसार शोधा" },
+};
 
-export function HomePage() {
-  const healthQuery = useQuery({
-    queryKey: ["system-health"],
-    queryFn: ({ signal }) => fetchHealth(signal),
-    retry: 1,
-  });
+const groupSchemes: Partial<Record<string, (scheme: SchemeDetail) => boolean>> = {
+  farmers: (s) => s.category === "Agriculture & Farmers",
+  students: (s) => s.category === "Education & Scholarships",
+  women: (s) => s.category === "Women & Child Welfare" || s.slug === "in-pm-ujjwala",
+  workers: (s) => s.category === "Skill & Livelihood" || ["in-pm-sym", "mh-construction-school"].includes(s.slug),
+  seniors: (s) => ["mh-shravan-bal", "in-ayushman-70"].includes(s.slug),
+  pwd: (s) => ["mh-sanjay-gandhi", "mh-post-matric-scholarship-sc"].includes(s.slug),
+  business: (s) => ["in-vishwakarma", "in-e-shram"].includes(s.slug),
+};
+
+const departments = Array.from(new Set(SCHEMES.map((s) => s.department))).sort();
+
+function BrowseSchemes() {
+  const { language } = useCaseProfile();
+  const copy = getPortalCopy(language);
+  const text = labels[language];
+  const [tab, setTab] = useState(0);
+  const [preview, setPreview] = useState<{ title: string; matches: SchemeDetail[]; url?: string }>();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const tabs = [copy.browseTabCategories, copy.browseTabNeeds, text.dept];
+  const stats = [
+    { label: text.all, icon: LibraryBig, items: SCHEMES, to: "/schemes" },
+    { label: text.state, icon: Building2, items: SCHEMES.filter((s) => s.jurisdiction === "Maharashtra"), to: "/schemes?jurisdiction=Maharashtra" },
+    { label: text.central, icon: Landmark, items: SCHEMES.filter((s) => s.jurisdiction === "Central"), to: "/schemes?jurisdiction=Central" },
+  ];
+
+  function count(n: number) {
+    return n.toLocaleString(language + "-IN") + " " + (n === 1 ? text.one : text.many);
+  }
+  function open(title: string, matches: SchemeDetail[], url?: string) {
+    setPreview({ title, matches, url });
+    dialog.current?.showModal();
+  }
 
   return (
-    <div className="space-y-6">
-      {/* Intro & Core Value Panel */}
-      <section className="bg-white border border-slate-300 rounded-sm p-6">
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] m-0">
-            Maharashtra &amp; Selected Central Welfare Schemes · Pre-Application Readiness
-          </p>
-          <h1 id="page-title" tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-[#0F294A] m-0">
-            From Scheme Discovery to Application Readiness
-          </h1>
-          <p className="text-base text-slate-700 m-0">
-            NagrikSetu explains what schemes may match, which deterministic rule criteria pass, fail, or remain
-            unknown, what prerequisite documents are required first, and how to resolve conflicting facts before
-            visiting an official government portal.
-          </p>
+    <>
+      <nav className="scheme-stats portal-width" aria-label={copy.browseTabJurisdiction}>
+        {stats.map(({ label, icon: Icon, to, items }) => (
+          <Link to={to} key={to} aria-label={items.length.toLocaleString(language + "-IN") + " " + label}>
+            <Icon aria-hidden="true" size={32} strokeWidth={1.7} />
+            <span><strong>{items.length.toLocaleString(language + "-IN")}</strong>
+              <span>{label}<ArrowRight aria-hidden="true" size={16} /></span></span>
+          </Link>
+        ))}
+      </nav>
+      <section className="explore portal-width" aria-labelledby="browse-section-heading">
+        <div role="tablist" aria-label={copy.browseSectionTitle} onKeyDown={(event) => {
+          const next = event.key === "ArrowLeft" ? (tab + 2) % 3 : event.key === "ArrowRight" ? (tab + 1) % 3
+            : event.key === "Home" ? 0 : event.key === "End" ? 2 : undefined;
+          if (next !== undefined) {
+            event.preventDefault();
+            setTab(next);
+            document.getElementById("topic-tab-" + next)?.focus();
+          }
+        }}>
+          {tabs.map((name, i) => (
+            <button key={name} id={"topic-tab-" + i} role="tab" aria-selected={i === tab}
+              tabIndex={i === tab ? 0 : -1} aria-controls="browse-panel" onClick={() => setTab(i)}>{name}</button>
+          ))}
+        </div>
+        <div role="tabpanel" id="browse-panel" aria-labelledby={"topic-tab-" + tab} key={tab}>
+          <h2 id="browse-section-heading">{[text.category, text.group, text.by][tab]}</h2>
+          {tab === 0 && (
+            <div className="category-matrix">
+              {TOPICS.map((category) => {
+                const schemes = SCHEMES.filter((s) => s.category === category);
+                const label = topicTitle(category, language);
+                return (
+                  <button key={category} aria-haspopup="dialog" onClick={() => open(label, schemes, "/schemes?category=" + encodeURIComponent(category))}>
+                    <TopicArt category={category} />
+                    <span>{count(schemes.length)}</span>
+                    <strong>{label}</strong>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {tab === 1 && (
+            <div className="audience-matrix">
+              {copy.citizenNeeds.map((need) => {
+                const match = groupSchemes[need.id];
+                const matches = match ? SCHEMES.filter(match) : [];
+                const Icon = need.id === "seniors" ? PersonStanding : need.id === "business" ? HandCoins : need.id === "pwd" ? Accessibility : CircleHelp;
+                return match ? (
+                  <button key={need.id} onClick={() => open(need.label, matches)}>
+                    {["farmers", "students", "women", "workers"].includes(need.id)
+                      ? <span aria-hidden="true" className={"audience-art " + need.id} /> : <Icon size={32} />}
+                    <strong>{need.label}</strong><span>{count(matches.length)}</span>
+                  </button>
+                ) : <Link key={need.id} to="/profile"><Icon size={32}/><strong>{need.label}</strong><span>{copy.primaryCta} →</span></Link>;
+              })}
+            </div>
+          )}
+          {tab === 2 && (
+            <div className="department-directory">
+              {departments.map((department) => (
+                <Link key={department} to={"/schemes?department=" + encodeURIComponent(department)}>
+                  <Landmark size={24} /><span>{department}<small>{count(SCHEMES.filter((s) => s.department === department).length)}</small></span>
+                  <ArrowRight size={17}/>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+        <dialog ref={dialog} className="topic-dialog" aria-labelledby="topic-preview-title"
+          onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}>
+          {preview && <div>
+            <div className="topic-dialog-title">
+              <h2 id="topic-preview-title">{preview.title}</h2>
+              <button aria-label={text.close} onClick={() => dialog.current?.close()}><X size={20}/></button>
+            </div>
+            <ul>{preview.matches.map((s) => (
+              <li key={s.slug}>
+                <Link to={"/schemes/" + s.slug}><small>{s.jurisdiction}</small>{s.name}<ArrowRight size={17}/></Link>
+              </li>
+            ))}</ul>
+            {preview.url && <Link className="all-schemes" to={preview.url}>{text.full}<ArrowRight size={17}/></Link>}
+          </div>}
+        </dialog>
+      </section>
+    </>
+  );
+}
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link
-              to="/profile"
-              className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold bg-[#0F294A] text-white rounded-sm hover:bg-[#1E3A5F] no-underline"
-            >
-              Check schemes for me
-            </Link>
-            <Link
-              to="/schemes"
-              className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold bg-white text-[#0F294A] border border-[#0F294A] rounded-sm hover:bg-slate-100 no-underline"
-            >
-              Browse schemes
-            </Link>
-          </div>
+export function HomePage() {
+  const { language } = useCaseProfile();
+  const copy = getPortalCopy(language);
+  const steps = [
+    { title: copy.entryFindTitle, icon: Compass, to: "/profile" },
+    { title: copy.entrySearchTitle, icon: Search, to: "/schemes" },
+    { title: copy.entryDocsTitle, icon: ClipboardList, to: "/documents" },
+  ];
+  return (
+    <div className="home">
+      <FeaturedGuides />
+      <BrowseSchemes />
+      <section className="process" aria-labelledby="entry-points-heading">
+        <div className="portal-width">
+          <h2 id="entry-points-heading">{copy.entryHeading}</h2>
+          <ol>
+            {steps.map(({ title, icon: Icon, to }, index) => (
+              <li key={to}>
+                <Link to={to}>
+                  <Icon size={26} />
+                  <h3>{title}<ArrowRight size={17} /></h3>
+                  <p>{copy.howWorksSteps[index].desc}</p>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      {/* Three Signature Innovations */}
-      <section aria-labelledby="capabilities-heading" className="space-y-3">
-        <h2 id="capabilities-heading" className="text-lg font-bold text-[#0F294A] m-0">
-          Core Readiness Capabilities
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <article className="bg-white border border-slate-300 rounded-sm p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#0F294A]">
-              <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0" aria-hidden="true" />
-              <h3 className="text-base font-semibold m-0">1. Explainable Eligibility Ledger</h3>
-            </div>
-            <p className="text-sm text-slate-700 m-0">
-              Evaluates dated, source-linked rules deterministically without AI guesswork. Every criterion records
-              PASS, FAIL, UNKNOWN, NEEDS EVIDENCE, or MANUAL REVIEW with rule version and official URL.
-            </p>
-          </article>
-
-          <article className="bg-white border border-slate-300 rounded-sm p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#0F294A]">
-              <FileCheck2 className="w-5 h-5 text-[#0F766E] shrink-0" aria-hidden="true" />
-              <h3 className="text-base font-semibold m-0">2. Document Dependency Intelligence</h3>
-            </div>
-            <p className="text-sm text-slate-700 m-0">
-              Maps required, conditional, and alternative documents alongside issuing authorities and verified
-              prerequisite order so citizens know what certificate to obtain first.
-            </p>
-          </article>
-
-          <article className="bg-white border border-slate-300 rounded-sm p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#0F294A]">
-              <GitCompare className="w-5 h-5 text-[#0F294A] shrink-0" aria-hidden="true" />
-              <h3 className="text-base font-semibold m-0">3. Conflict &amp; Uncertainty Resolution</h3>
-            </div>
-            <p className="text-sm text-slate-700 m-0">
-              Flags missing facts instead of assuming false/zero, detects mismatches across synthetic records, displays
-              both sources side by side, and logs explicit user review decisions.
-            </p>
-          </article>
+      <section className="home-help portal-width" aria-labelledby="about-faq-heading">
+        <div>
+          <h2 id="about-faq-heading">{copy.faqHeading}</h2>
+          <p>{copy.helpBody}</p>
+          <Link to="/help">{copy.helpCta}<ArrowRight size={18} /></Link>
         </div>
-      </section>
-
-      {/* Live Backend Connectivity & Architecture Shell Status */}
-      <section aria-labelledby="system-status-heading" className="bg-white border border-slate-300 rounded-sm p-5">
-        <div className="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-3 mb-3">
-          <div className="flex items-center gap-2">
-            <Server className="w-4 h-4 text-[#0F294A]" aria-hidden="true" />
-            <h2 id="system-status-heading" className="text-base font-semibold text-[#0F294A] m-0">
-              Platform Scaffold &amp; API Health Status
-            </h2>
-          </div>
-          <span className="text-xs text-slate-600">Phase 0 Initialization Shell</span>
+        <div className="ns-faq">
+          {copy.faqs.map((faq) => (
+            <details key={faq.question}>
+              <summary>{faq.question}<ChevronDown size={20} /></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
         </div>
-
-        {healthQuery.isLoading && (
-          <p className="text-sm text-slate-600 m-0">Checking backend API health (`/api/health`)…</p>
-        )}
-
-        {healthQuery.isError && (
-          <div className="flex items-start gap-2 text-sm text-amber-900 bg-amber-50 border border-amber-300 rounded-sm p-3">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
-            <div>
-              <p className="font-semibold m-0">Backend API unreachable</p>
-              <p className="text-xs mt-1 mb-0">
-                Start the FastAPI backend on port 8000 (`uvicorn app.main:app --reload --port 8000`) to connect the
-                UI shell to `/api/health`.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {healthQuery.data && (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <caption className="sr-only">Live backend health check metrics</caption>
-              <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-600">
-                  <th scope="col" className="py-2 pr-4 font-semibold">Service</th>
-                  <th scope="col" className="py-2 pr-4 font-semibold">API Status</th>
-                  <th scope="col" className="py-2 pr-4 font-semibold">Database</th>
-                  <th scope="col" className="py-2 pr-4 font-semibold">Offline / No-LLM</th>
-                  <th scope="col" className="py-2 font-semibold">Checked (IST)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="py-2 pr-4 font-mono text-xs">{healthQuery.data.service} v{healthQuery.data.version}</td>
-                  <td className="py-2 pr-4">
-                    <span
-                      className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-sm ${
-                        healthQuery.data.status === "ok"
-                          ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                          : "bg-amber-100 text-amber-900 border border-amber-300"
-                      }`}
-                    >
-                      {healthQuery.data.status.toUpperCase()}
-                    </span>
-                  </td>
-                  <td className="py-2 pr-4">
-                    <span
-                      className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-sm ${
-                        healthQuery.data.database === "connected"
-                          ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                          : "bg-slate-100 text-slate-800 border border-slate-300"
-                      }`}
-                    >
-                      {healthQuery.data.database}
-                    </span>
-                  </td>
-                  <td className="py-2 pr-4 text-xs text-slate-700">
-                    {healthQuery.data.ai_enabled ? "LLM paraphrase enabled" : "Deterministic offline mode"}
-                  </td>
-                  <td className="py-2 text-xs text-slate-700">
-                    {formatUtcToIst(healthQuery.data.timestamp_utc)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        )}
       </section>
     </div>
   );

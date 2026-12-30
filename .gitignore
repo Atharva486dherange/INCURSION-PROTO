@@ -40,3 +40,6 @@ desktop.ini
 # Temporary / generated reports
 *.log
 /backend/generated_reports/
+
+# Original supplied reference document
+NagrikSetu_Antigravity_Build_Guide.pdf

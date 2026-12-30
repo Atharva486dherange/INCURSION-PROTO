@@ -4,6 +4,10 @@
 **ORM / Migrations:** SQLAlchemy 2 + Alembic (`backend/migrations/`)  
 **JSONB Policy:** Use `JSONB` strictly for flexible rule values/conditions and synthetic profile snapshots. Keep provenance (`source_document_id`), statuses, timestamps, and foreign keys as explicit relational columns.
 
+## Implemented storage
+
+Migration `0001` creates `citizen_cases`, `case_conflicts`, `audit_events`, `evaluations`, and `evaluation_rule_results`. Evaluations and their rule rows are written in one transaction. Cases store a synthetic profile snapshot and audit events retain the previous and next snapshots. Rule, scheme version, and source IDs refer to the versioned JSON catalogue packaged with the app. The relational catalogue and per-field fact tables below describe the planned schema and are not created by this revision.
+
 ---
 
 ## 1. Entity-Relationship Overview
