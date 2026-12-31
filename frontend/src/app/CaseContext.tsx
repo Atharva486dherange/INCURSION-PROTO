@@ -1,3 +1,4 @@
+import { clearBrowserCase } from "../lib/browserApi";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import type {
@@ -330,6 +331,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
   };
 
   const resetProfile = () => {
+    clearBrowserCase();
     beginNewCase();
     setState((prev) => ({
       ...prev,

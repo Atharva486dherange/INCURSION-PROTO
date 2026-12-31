@@ -18,3 +18,17 @@ The bundled government snapshots require curator review. The exercise uses ficti
 The local SQLite flow and production build have been exercised. Docker with live PostgreSQL and external hosting have not been verified in this environment. Desktop homepage and 390-pixel mobile previews of the homepage, finder, directory and checklist were inspected in Chrome. Interaction tests cover navigation, filtering and document progress.
 
 The official event material references separate organizer rule packs and personas that were not available in the workspace. Confirm the final submission timer in the organizer portal.
+
+## 31 December release checklist
+
+- [x] Reproduce the static-preview limitation on the submitted GitHub Pages URL.
+- [x] Confirm that the D: working copy and the submitted main branch have the same starting commit.
+- [ ] Connect the published site to FastAPI and exercise cases, conflicts, validation and downloadable reports.
+- [ ] Add SetuGuide and a constrained multilingual SetuAI fallback.
+- [ ] Rank missing answers, share document preparation across schemes and show eligibility replay.
+- [ ] Add the Citizen Readiness Passport and four judge scenarios.
+- [ ] Run the suites, verify sources, inspect desktop and phone journeys, and publish release evidence.
+
+### Work log
+
+The public homepage at revision 7927cbb explicitly disables personalised functions when no API URL is set. The first release task is to restore the same Python rule evaluator on the submitted URL. The 22 dated source snapshots stay marked for manual review.

@@ -1,7 +1,8 @@
+import { browserRequest } from "./browserApi";
 import type { CandidateMatchStatus, ConflictResolutionAction, CitizenProfileInput, EvidenceState, HealthResponse, LanguageCode, RuleStatus } from "./types";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-export const staticPagesWithoutApi = (import.meta.env.VITE_PAGES_BUILD === "true" || import.meta.env.MODE === "pages") && !API_BASE;
+export const usesBrowserApi = (import.meta.env.VITE_PAGES_BUILD === "true" || import.meta.env.MODE === "pages") && !API_BASE;
 
 function buildUrl(path: string): string {
   // In Vite dev mode, relative /api routes proxy cleanly to localhost:8000.
@@ -12,7 +13,7 @@ function buildUrl(path: string): string {
 }
 
 export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
-  const response = await fetch(buildUrl("/api/health"), {
+  const response = usesBrowserApi ? await browserRequest("/api/health", "GET") : await fetch(buildUrl("/api/health"), {
     method: "GET",
     headers: { Accept: "application/json" },
     signal,
@@ -102,8 +103,7 @@ export function buildJourneyInput(
 }
 
 async function request(path: string, method: string, body?: unknown): Promise<Response> {
-  if (staticPagesWithoutApi) throw new Error("A connected NagrikSetu API is required for this feature.");
-  const response = await fetch(buildUrl(path), {
+  const response = usesBrowserApi ? await browserRequest(path, method, body) : await fetch(buildUrl(path), {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),

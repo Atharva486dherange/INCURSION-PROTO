@@ -33,8 +33,11 @@ jobs:
         run: npm ci --prefix frontend
       - name: Test frontend
         run: npm test --prefix frontend -- --reporter=dot
-      - name: Build for Pages
-        run: npm run build --prefix frontend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and exercise the Pages API
+        run: npm run build:pages --prefix frontend
         env:
           VITE_PUBLIC_BASE: /${{ github.event.repository.name }}/
           VITE_PAGES_BUILD: "true"
