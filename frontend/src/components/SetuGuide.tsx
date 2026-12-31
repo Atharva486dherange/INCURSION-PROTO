@@ -42,6 +42,9 @@ export function SetuGuide() {
   const [locale, setLocale] = useState<LanguageCode>(language);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [completed, setCompleted] = useState(() => {
+    try { return localStorage.getItem("nagriksetu_guide_completed") === "1"; } catch { return false; }
+  });
   const [index, setIndex] = useState(0);
   const [audioNote, setAudioNote] = useState("");
   const highlight = useRef<Element | null>(null);
@@ -75,7 +78,14 @@ export function SetuGuide() {
     synthesis.speak(utterance);
   }
   function advance() {
-    if (index >= sequence.length - 1) { close(); return; }
+    if (index >= sequence.length - 1) {
+      if (tourStart === "home") {
+        setCompleted(true);
+        try { localStorage.setItem("nagriksetu_guide_completed", "1"); } catch { /* Storage unavailable. */ }
+      }
+      close();
+      return;
+    }
     const next = sequence[index + 1];
     const paths = { home: "/", profile: "/profile", schemes: "/schemes", documents: "/documents", conflicts: "/conflicts", other: "/" };
     setIndex(index + 1);
@@ -85,7 +95,6 @@ export function SetuGuide() {
     stopAudio();
     setOpen(false);
     startButton.current?.focus();
-    try { sessionStorage.setItem("nagriksetu_guide_seen", "1"); } catch { /* Storage unavailable. */ }
   }
   useEffect(() => {
     if (!open) return;
@@ -111,6 +120,7 @@ export function SetuGuide() {
       <label>Guide language <select value={locale} onChange={(e) => setLocale(e.target.value as LanguageCode)}>
         <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
       </select></label>
+      {completed && tourStart === "home" && <small>Walkthrough completed</small>}
       <p lang={locale} aria-live="polite">{transcript}</p>
       {audioNote && <p role="status">{audioNote}</p>}
       <div className="guide-actions">
