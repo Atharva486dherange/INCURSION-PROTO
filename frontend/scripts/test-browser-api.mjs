@@ -1,10 +1,10 @@
 /** Exercise the actual self-contained Pages package, without a native API or LLM. */
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadPyodide } from "pyodide";
 
-const dir = new URL("../dist/pages-assets/engine/", import.meta.url);
+const dir = process.env.PAGES_ENGINE_DIR ? pathToFileURL(process.env.PAGES_ENGINE_DIR + "/") : new URL("../dist/pages-assets/engine/", import.meta.url);
 const manifest = JSON.parse(await readFile(new URL("manifest.json", dir), "utf8"));
 const py = await loadPyodide({ indexURL: fileURLToPath(dir) });
 for (const file of [manifest.libraries, manifest.app]) {
@@ -42,6 +42,15 @@ await request("PATCH", prefix + "/profile", { ...resolved.profile, document_stat
 const results = await request("POST", prefix + "/discover?persist=false");
 assert.equal(results.length, schemes.length);
 assert.ok(!results.some(e => e.results.some(r => r.explanation.includes("disagree"))));
+const plan = await request("POST", prefix + "/preparation", { schemes: ["in-pm-kisan", "mh-post-matric-scholarship-sc"] });
+assert.ok(plan.tasks.length && plan.questions.length);
+assert.equal(new Set(plan.tasks.map(t => t.id)).size, plan.tasks.length);
+const replay = await request("GET", prefix + "/replay");
+assert.ok(replay.length && replay[0].changes.length);
+const explanation = await request("POST", "/setuai/explain", { scheme: "in-pm-kisan", language: "mr", question: "कागदपत्रे कोणती?" });
+assert.equal(explanation.mode, "template");
+const passport = await request("POST", prefix + "/passport", { schemes: ["in-pm-kisan", "mh-post-matric-scholarship-sc"] });
+assert.ok(passport > 1200);
 const bytes = await request("POST", prefix + "/report?slug=in-pm-kisan&format=pdf");
 console.log("Browser FastAPI package passed", {
   database: health.database, schemes: results.length, pdfBytes: bytes,

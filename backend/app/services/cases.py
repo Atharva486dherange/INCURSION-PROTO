@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
+from app.services.preparation import replay_delta
 from app.models.journey import CaseConflict, CitizenCase
 from app.repositories.journey import append_audit, conflicts_for
 from app.schemas.journey import CaseView, ConflictDecision, ConflictView, JourneyInput
@@ -33,7 +34,9 @@ def save_profile(db: Session, profile: JourneyInput, case: CitizenCase | None = 
     else:
         case.profile_json = snapshot
         case.updated_at = now
-    append_audit(db, case, "PROFILE_SAVED", previous, snapshot)
+    was_open = bool(case.id and any(row.status in OPEN for row in conflicts_for(db, case.id)))
+    replay = replay_delta(previous, snapshot, was_open, was_open)
+    append_audit(db, case, "PROFILE_SAVED", previous, {**snapshot, **({"eligibility_replay": replay} if replay else {})})
     income = profile.annualHouseholdIncome
     if profile.conflict_sample == "income" and income is not None and income != 180000:
         existing = conflicts_for(db, case.id)
@@ -63,7 +66,10 @@ def resolve(db: Session, case: CitizenCase, conflict: CaseConflict, decision: Co
     before = {"entered": conflict.value_a, "sample": conflict.value_b, "status": conflict.status}
     conflict.status = status
     conflict.resolved_value = value
+    previous_profile = dict(case.profile_json)
     if value is not None:
         case.profile_json = {**case.profile_json, "annualHouseholdIncome": value, "conflict_sample": None}
         case.updated_at = datetime.now(UTC)
-    append_audit(db, case, decision.action, before, {"status": status, "resolved_value": value})
+    replay = replay_delta(previous_profile, case.profile_json, True, value is None)
+    append_audit(db, case, decision.action, before, {"status": status, "resolved_value": value,
+                 **({"eligibility_replay": replay} if replay else {})})

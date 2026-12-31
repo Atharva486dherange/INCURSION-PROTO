@@ -1,3 +1,4 @@
+import { SetuGuide } from "./SetuGuide";
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -47,6 +48,7 @@ export function PortalLayout({ children }: PortalLayoutProps) {
       </main>
 
       <PortalFooter />
+      <SetuGuide />
     </div>
   );
 }

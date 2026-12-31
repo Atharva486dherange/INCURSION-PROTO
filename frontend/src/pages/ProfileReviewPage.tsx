@@ -1,3 +1,4 @@
+import { EligibilityReplay } from "../components/EligibilityReplay";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Edit3, HelpCircle } from "lucide-react";
 
@@ -302,6 +303,8 @@ export function ProfileReviewPage() {
       <section id="conflict-resolution-section" className="pt-2 border-t border-[#D9E1DD]">
         <ConflictWorkbench />
       </section>
+
+      <EligibilityReplay />
 
       {/* Navigation controls */}
       <div className="pt-2 flex flex-wrap items-center justify-between gap-3">

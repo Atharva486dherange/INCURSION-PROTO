@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_validator
 
-from app.catalogue import DOCUMENT_IDS, FOLLOW_UP_KEYS
+from app.catalogue import DOCUMENT_IDS, FOLLOW_UP_KEYS, PROFILE_KEYS, PROFILE_KEYS
 from app.services.rule_engine import Status
 
 Evidence = Literal["AVAILABLE", "NOT_AVAILABLE", "IN_PROGRESS", "NEED_HELP", "NOT_REQUESTED"]
@@ -36,6 +36,8 @@ class JourneyInput(BaseModel):
     farmerCultivableLand: StrictBool | None = None
     incomeTaxPayerInHousehold: StrictBool | None = None
     hasEligibleBankAccount: StrictBool | None = None
+    unsure_fields: list[str] = Field(default_factory=list, max_length=180)
+    unsure_fields: list[str] = Field(default_factory=list, max_length=180)
     answers: dict[str, StrictBool] = Field(default_factory=dict, max_length=180)
     document_states: dict[str, Evidence] = Field(default_factory=dict, max_length=200)
     conflict_sample: Literal["income"] | None = None
@@ -43,6 +45,15 @@ class JourneyInput(BaseModel):
 
     @model_validator(mode="after")
     def check_catalogue_fields(self):
+        if set(self.unsure_fields) - FOLLOW_UP_KEYS - PROFILE_KEYS:
+            raise ValueError("Unsupported uncertainty field")
+        if any(self.answers.get(key) is not None or getattr(self, key, None) is not None
+               for key in self.unsure_fields):
+            raise ValueError("An uncertain answer must be left unknown")
+        if set(self.unsure_fields) - FOLLOW_UP_KEYS - PROFILE_KEYS:
+            raise ValueError("Unsupported uncertainty field")
+        if any(self.answers.get(key) is not None or getattr(self, key, None) is not None for key in self.unsure_fields):
+            raise ValueError("Uncertain answers must remain unknown")
         if self.answers.keys() - FOLLOW_UP_KEYS:
             raise ValueError("Unsupported follow-up answer")
         if self.document_states.keys() - DOCUMENT_IDS:
@@ -74,6 +85,7 @@ class RuleResult(BaseModel):
     input_snapshot: dict[str, str | bool | int | float | None]
     explanation: str
     follow_up: str | None = None
+    follow_up_field: str | None = None
     source_url: str | None
     evaluated_at: datetime
 

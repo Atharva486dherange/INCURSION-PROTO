@@ -19,16 +19,13 @@ The local SQLite flow and production build have been exercised. Docker with live
 
 The official event material references separate organizer rule packs and personas that were not available in the workspace. Confirm the final submission timer in the organizer portal.
 
-## 31 December release checklist
+## Competitive upgrade verification
 
-- [x] Reproduce the static-preview limitation on the submitted GitHub Pages URL.
-- [x] Confirm that the D: working copy and the submitted main branch have the same starting commit.
-- [ ] Connect the published site to FastAPI and exercise cases, conflicts, validation and downloadable reports.
-- [ ] Add SetuGuide and a constrained multilingual SetuAI fallback.
-- [ ] Rank missing answers, share document preparation across schemes and show eligibility replay.
-- [ ] Add the Citizen Readiness Passport and four judge scenarios.
-- [ ] Run the suites, verify sources, inspect desktop and phone journeys, and publish release evidence.
+- [x] Run the FastAPI citizen journey in the Pages worker, including conflict resolution and PDF export.
+- [x] Install and verify the official Ollama Windows distribution and Gemma 3 4B model on the local machine.
+- [x] Run SetuAI against a synthetic Maharashtra scholarship in English, Hindi and Marathi.
+- [x] Add SetuGuide transcripts and opt-in speech, shared preparation, ranked questions, recorded replay and multi-scheme passports.
+- [x] Add four judge scenarios, measured validation and an illustrated walkthrough.
+- [x] Run 54 backend tests, 11 frontend tests and the packaged Pages service checks.
 
-### Work log
-
-The public homepage at revision 7927cbb explicitly disables personalised functions when no API URL is set. The first release task is to restore the same Python rule evaluator on the submitted URL. The 22 dated source snapshots stay marked for manual review.
+The local model runs through native FastAPI. The public Pages site uses deterministic multilingual explanations. Remote model inference is unavailable. Browser-based visual verification was blocked by the Windows computer-use URL policy. The published package was checked by downloading and executing the deployed Python files.

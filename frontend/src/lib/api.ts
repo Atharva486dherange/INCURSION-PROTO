@@ -89,6 +89,7 @@ export function buildJourneyInput(
     annualHouseholdIncome: profile.incomeUnknown ? null : profile.annualHouseholdIncome,
     parentAnnualIncome: profile.parentAnnualIncome,
     answers: profile.answers,
+    unsure_fields: profile.unsureFields ?? [],
     currentlyEnrolledPostMatric: answer(profile.currentlyEnrolledPostMatric),
     sscPassed: answer(profile.sscPassed),
     institutionInMaharashtra: answer(profile.institutionInMaharashtra),

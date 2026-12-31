@@ -1,3 +1,5 @@
+import { SmartClarification } from "../components/SmartClarification";
+import { EligibilityReplay } from "../components/EligibilityReplay";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -56,6 +58,8 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-4">
+      <SmartClarification />
+      <EligibilityReplay />
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },

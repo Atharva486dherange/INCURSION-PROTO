@@ -32,6 +32,22 @@ RULES = {
     for scheme in CATALOGUE
 }
 
+TYPED_PROMPTS = {
+    "ageYears": "How old is the applicant in completed years?",
+    "state": "Which state does the applicant live in?",
+    "categoryGroup": "What is the applicant’s social category?",
+    "annualHouseholdIncome": "What is the household’s total annual income in rupees?",
+    "parentAnnualIncome": "What is the parent or guardian’s annual income in rupees?",
+}
+
+TYPED_QUESTIONS = {
+    "ageYears": "How old is the applicant in completed years?",
+    "state": "Does the applicant live in Maharashtra or another state?",
+    "categoryGroup": "What is the applicant’s social category?",
+    "annualHouseholdIncome": "What is the annual household income?",
+    "parentAnnualIncome": "What is the annual parent or guardian income?",
+}
+
 EXPLANATIONS = {
     Status.PASS: "Your answer meets this condition.",
     Status.FAIL: "Your answer falls outside this condition.",
@@ -99,13 +115,20 @@ def evaluate(scheme: dict, profile: JourneyInput, unresolved: bool) -> SchemeEva
         explanation = EXPLANATIONS[status]
         if status is Status.MANUAL_REVIEW and field in conflicts:
             explanation = "The income records disagree. Resolve the conflict before relying on this check."
+        question_field = "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else field
+        if trigger_unknown:
+            question_field = raw["appliesWhen"]["field"]
+        field_for_question = "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else field
         prompt = raw["appliesWhen"].get("question") if trigger_unknown else raw.get("question")
+        prompt = prompt or TYPED_QUESTIONS.get(field_for_question)
+        prompt = prompt or TYPED_PROMPTS.get(question_field)
         source = sources[raw["sourceRef"]]
         results.append(RuleResult(
             rule_id=f'{version_id}:{raw["code"]}', scheme_version_id=version_id,
             source_document_id=source["sourceId"], code=raw["code"], label=label,
             expected_condition=raw["expectedCondition"], status=status, input_snapshot=snapshot,
             explanation=explanation, source_url=source["officialUrl"],
+            follow_up_field=question_field if status is Status.UNKNOWN else None,
             follow_up=(prompt or f"Check {label.lower()}.") if status is Status.UNKNOWN else None,
             evaluated_at=evaluated_at,
         ))

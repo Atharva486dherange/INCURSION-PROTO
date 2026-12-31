@@ -22,20 +22,20 @@ const typedLabels: Record<string, string> = {
   hasEligibleBankAccount: "Do you have an active account in your own name?",
 };
 
-function assignAnswer(profile: CitizenProfileInput, key: string, value: string): CitizenProfileInput {
+export function assignAnswer(profile: CitizenProfileInput, key: string, value: string): CitizenProfileInput {
   const next = { ...profile, answers: { ...profile.answers } };
-  if (key === "ageYears") return { ...next, ageYears: value === "" ? null : Number(value), ageUnknown: value === "" };
+  if (key === "ageYears") return { ...next, ageYears: value === "" || value === "unknown" ? null : Number(value), ageUnknown: value === "" || value === "unknown" };
   if (key === "state") return { ...next, state: value as CitizenProfileInput["state"] };
   if (key === "categoryGroup") return { ...next, categoryGroup: value === "unknown" ? "" : value, categoryUnknown: value === "unknown" };
-  if (key === "parentAnnualIncome") return { ...next, parentAnnualIncome: value === "" ? null : Number(value) };
-  if (key === "annualHouseholdIncome") return { ...next, annualHouseholdIncome: value === "" ? null : Number(value), incomeUnknown: value === "" };
+  if (key === "parentAnnualIncome") return { ...next, parentAnnualIncome: value === "" || value === "unknown" ? null : Number(value) };
+  if (key === "annualHouseholdIncome") return { ...next, annualHouseholdIncome: value === "" || value === "unknown" ? null : Number(value), incomeUnknown: value === "" || value === "unknown" };
   if (triFields.includes(key as TriField)) return { ...next, [key]: value as CitizenProfileInput[TriField] };
   if (value === "unknown") delete next.answers[key];
   else next.answers[key] = value === "yes";
   return next;
 }
 
-function inputValue(profile: CitizenProfileInput, key: string): string {
+export function inputValue(profile: CitizenProfileInput, key: string): string {
   if (key === "parentAnnualIncome") return profile.parentAnnualIncome == null ? "" : String(profile.parentAnnualIncome);
   const value = answerFor(profile, key);
   if (key === "state") return value == null ? "unknown" : String(value);

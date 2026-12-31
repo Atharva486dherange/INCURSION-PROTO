@@ -1,3 +1,4 @@
+import { JudgeScenarios } from "../components/JudgeScenarios";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -29,10 +30,15 @@ export function DemoExercisePage() {
         <p className="text-sm text-slate-600">Follow a fictional case from the first scheme question through its document checklist.</p>
       </header>
 
+      <JudgeScenarios />
+
       <AlertBanner variant="info" title="Synthetic exercise">
         These test cases have known answers and use a fictional scheme and documents. NagrikSetu provides independent guidance. Official authorities decide actual eligibility and applications.
       </AlertBanner>
 
+      <button className="action-button" onClick={() => void exercise.refetch()} disabled={exercise.isFetching}>
+        {exercise.isFetching ? "Running validation…" : "Run Validation"}
+      </button>
       {exercise.isPending && <p role="status" className="text-sm">Loading the sample cases…</p>}
       {exercise.isError && (
         <p role="alert" className="text-sm">The demo service is unavailable. <button type="button" className="underline" onClick={() => void exercise.refetch()}>Retry</button></p>

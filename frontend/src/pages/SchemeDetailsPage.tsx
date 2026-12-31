@@ -1,3 +1,4 @@
+import { SetuAI } from "../components/SetuAI";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileCheck2 } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
@@ -44,6 +45,7 @@ export function SchemeDetailsPage() {
           )}
           <SchemeQuestions key={scheme.slug + ":" + (hasSubmittedProfile ? "saved" : "new")} scheme={scheme} />
           {hasSubmittedProfile && syncStatus === "error" && <p role="alert">The evaluator is unavailable. Please retry your answers.</p>}
+          <SetuAI key={scheme.slug} scheme={scheme.slug} />
           <section className="detail-section">
             <h2>Eligibility conditions</h2>
             <ul className="condition-list">

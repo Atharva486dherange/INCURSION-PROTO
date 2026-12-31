@@ -10,6 +10,9 @@ NagrikSetu provides informational screening. The relevant government authority m
 - Answer general and scheme-specific questions. The backend evaluates the published screening conditions and explains missing or conflicting information.
 - Track conditional document preparation, review a selected scheme and download a PDF readiness report.
 - Explore the guided profile, synthetic conflict resolution and GW-2 exercise.
+- Use SetuGuide for spoken page guidance in English, Hindi and Marathi. Read the transcript or control playback at any time.
+- Combine selected schemes in the Benefit Unlock Map, answer prioritised questions and inspect recorded eligibility changes.
+- Download a multi-scheme Citizen Readiness Passport and use SetuAI with a local Gemma 3 4B model.
 - Switch between light and dark themes and use responsive layouts. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
 
 All government scheme snapshots are marked for review. A potential match is a screening result, and official confirmation remains necessary. Use synthetic data for demonstrations.
@@ -44,6 +47,10 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 Open [NagrikSetu](http://127.0.0.1:8000/). The SQLite option is intended for local rehearsal. For frontend development, run `npm run dev` in `frontend` while the API runs on port 8000.
 
+## Start the local model and app on Windows
+
+After installing the frontend and backend dependencies, run `./scripts/start-setu-local.ps1` from the project root. Open [the local app](http://127.0.0.1:5173/). The script uses the portable Ollama installation when present and starts the native API with SetuAI enabled. Install `gemma3:4b` first using the instructions in [SetuAI setup](docs/SETUAI.md).
+
 ## Verification
 
 ```powershell
@@ -75,4 +82,8 @@ The root index.html and pages-assets/ contain the generated site for the reposit
 
 The build targets /INCURSION-PROTO/ and uses hash-based navigation so page refreshes work on static hosting. The Actions workflow can also build and deploy the frontend when Pages uses GitHub Actions.
 
-Pages hosts static files only. Catalogue browsing works without a server. Eligibility evaluation, conflict resolution and PDF reports need a separately running NagrikSetu FastAPI service. To connect an Actions deployment, set the repository Actions variable VITE_API_BASE_URL to the public API server origin, then rerun the workflow. Configure the API's CORS_ORIGINS to include the Pages site origin. The API URL is included in the public frontend build.
+The Pages build runs the same FastAPI application in a dedicated browser worker using Pyodide and a tab-local SQLite database. The first interactive visit downloads approximately 22 MB. The published site uses multilingual catalogue templates for SetuAI. Local model inference requires the native FastAPI service and Ollama on the same machine.
+
+See [Pages runtime](docs/PAGES_RUNTIME.md) for build details, [SetuAI setup](docs/SETUAI.md) for Gemma, and the [illustrated walkthrough](docs/nagriksetu-walkthrough.mp4). The walkthrough uses synthetic cases and actual catalogue evaluations.
+
+The submission site is [NagrikSetu on GitHub Pages](https://atharva486dherange.github.io/INCURSION-PROTO/). The judge route is available from the site’s menu and at [Judge demo](https://atharva486dherange.github.io/INCURSION-PROTO/#/demo).

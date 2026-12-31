@@ -67,7 +67,16 @@ export function SchemeDiscoveryPage() {
           {syncStatus === "loading" && <p role="status">Checking your answers…</p>}
           {syncStatus === "error" && <p role="alert">Results are unavailable. <button onClick={retrySync}>Try again</button></p>}
           {!schemes.length && <div className="detail-section"><h2>No matching schemes found</h2><p>Try another search or clear your filters.</p><button className="action-button" onClick={() => setParams({})}>Clear filters</button></div>}
-          <div className="result-list">{schemes.map((s) => (
+          {(hasSubmittedProfile && syncStatus === "ready"
+            ? [
+                { label: "Possible matches", items: schemes.filter((s) => s.candidateStatus === "POTENTIAL_MATCH") },
+                { label: "More details or review needed", items: schemes.filter((s) => ["MORE_INFORMATION_REQUIRED", "MANUAL_REVIEW"].includes(s.candidateStatus)) },
+                { label: "Known condition does not match", items: schemes.filter((s) => s.candidateStatus === "NOT_A_MATCH_BASED_ON_KNOWN_FACTS") },
+              ]
+            : [{ label: "", items: schemes }]
+          ).filter((group) => group.items.length > 0).map((group) => <div key={group.label}>
+          {group.label && <h2 className="section-kicker">{group.label}</h2>}
+          <div className="result-list">{group.items.map((s) => (
             <article key={s.slug} className="scheme-result">
               <TopicArt category={s.category}/>
               <div><p className="section-kicker">{s.jurisdiction} · {topicTitle(s.category,language)}</p>
@@ -77,7 +86,7 @@ export function SchemeDiscoveryPage() {
               </div>
               <Link className="result-open" to={"/schemes/" + s.slug}>View details <ArrowRight size={17}/></Link>
             </article>
-          ))}</div>
+          ))}</div></div>)}
         </section>
       </div>
     </div>

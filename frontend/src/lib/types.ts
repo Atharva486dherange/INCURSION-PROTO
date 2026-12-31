@@ -71,6 +71,7 @@ export interface CitizenProfileInput {
   farmerCultivableLand: TriStateAnswer;
   incomeTaxPayerInHousehold: TriStateAnswer;
 
+  unsureFields?: string[];
   answers: Record<string, boolean>;
   parentAnnualIncome: number | null;
 

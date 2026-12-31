@@ -1,3 +1,4 @@
+import { BenefitUnlockMap } from "../components/BenefitUnlockMap";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, FileText } from "lucide-react";
@@ -59,6 +60,7 @@ export function DocumentChecklistPage() {
           <Link className="action-button" to={"/readiness?scheme=" + scheme.slug}>Check readiness <ArrowRight size={18}/></Link>
         </div>
       </section>
+      <BenefitUnlockMap key={scheme.slug} initial={scheme.slug} />
     </div>
   );
 }
