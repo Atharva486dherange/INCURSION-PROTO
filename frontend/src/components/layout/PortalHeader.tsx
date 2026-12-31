@@ -7,6 +7,8 @@ import {
 import setuLogo from "../../assets/setu.svg";
 import setuDarkLogo from "../../assets/setu-dark.svg";
 import { useCaseProfile } from "../../app/CaseContext";
+import { profileLabel, useLocalProfiles } from "../../app/LocalProfiles";
+import { applyTheme, getThemePreference, type ThemePreference } from "../../lib/theme";
 import { getPortalCopy } from "../../lib/i18n";
 import type { LanguageCode } from "../../lib/types";
 import { catalogueService } from "../../services/catalogueService";
@@ -111,24 +113,34 @@ function SchemeSearch({ language }: { language: LanguageCode }) {
 
 function ThemeSwitch({ language }: { language: LanguageCode }) {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
-  const label = {
-    en: "Dark mode", mr: "गडद मोड", hi: "डार्क मोड",
-  }[language];
+  const label = { en: "Dark mode", mr: "गडद मोड", hi: "डार्क मोड" }[language];
+  useEffect(() => {
+    const sync = () => setDark(document.documentElement.dataset.theme === "dark");
+    window.addEventListener("nagriksetu:theme", sync);
+    return () => window.removeEventListener("nagriksetu:theme", sync);
+  }, []);
+  return <button className="theme-switch" type="button" role="switch" aria-checked={dark}
+    title={label} aria-label={label} onClick={() => applyTheme(dark ? "light" : "dark")}>
+    <span className="theme-option" aria-hidden="true"><Sun size={16} /></span>
+    <span className="theme-option" aria-hidden="true"><Moon size={16} /></span>
+  </button>;
+}
 
-  function toggle() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("setu-theme", theme); } catch { /* Preference applies to this page. */ }
-    setDark(!dark);
-  }
-
-  return (
-    <button className="theme-switch" type="button" role="switch" aria-checked={dark}
-      title={label} aria-label={label} onClick={toggle}>
-      <span className="theme-option" aria-hidden="true"><Sun size={16} /></span>
-      <span className="theme-option" aria-hidden="true"><Moon size={16} /></span>
-    </button>
-  );
+function ThemePreferenceControl() {
+  const [preference, setPreference] = useState<ThemePreference>(getThemePreference);
+  useEffect(() => {
+    const sync = () => setPreference(getThemePreference());
+    window.addEventListener("nagriksetu:theme", sync);
+    return () => window.removeEventListener("nagriksetu:theme", sync);
+  }, []);
+  return <label className="menu-preference">Appearance
+    <select value={preference} onChange={(e) => {
+      const next = e.target.value as ThemePreference;
+      setPreference(next); applyTheme(next);
+    }}>
+      <option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option>
+    </select>
+  </label>;
 }
 
 export function PortalHeader() {
@@ -137,6 +149,8 @@ export function PortalHeader() {
   const menu = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const { language, setLanguage, hasSubmittedProfile } = useCaseProfile();
+  const { active } = useLocalProfiles();
+  const navigate = useNavigate();
   const copy = getPortalCopy(language);
   const dashboard = hasSubmittedProfile ? copy.savedAnswersLink : labels[language].dashboard;
   const navItems = [
@@ -184,8 +198,8 @@ export function PortalHeader() {
               </select>
               <ChevronDown size={15} aria-hidden="true" />
             </label>
-            <Link to="/dashboard" className="dashboard-link" aria-label={dashboard}>
-              <CircleUserRound size={19} /><span>{dashboard}</span>
+            <Link to={active ? "/dashboard" : "/login"} className="dashboard-link" aria-label={active ? dashboard : "Sign in or register"}>
+              <CircleUserRound size={19} /><span>{active ? dashboard : "Sign in"}</span>
             </Link>
             <ThemeSwitch language={language} />
             <div ref={menu} className="portal-menu" onKeyDown={(event) => {
@@ -201,6 +215,9 @@ export function PortalHeader() {
                     <Icon size={19} />{label}
                   </NavLink>
                 ))}
+                <ThemePreferenceControl />
+                {active ? <button className="menu-account" type="button" onClick={() => { setOpen(false); navigate("/signout"); }}>Sign out · {profileLabel(active)}</button>
+                  : <NavLink to="/login" onClick={() => setOpen(false)}><CircleUserRound size={19}/>Sign in or register</NavLink>}
               </nav>
             </div>
           </div>

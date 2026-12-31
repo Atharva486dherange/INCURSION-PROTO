@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/INCURSION-PROTO/pages-assets/setu-B2d5gDKS.svg" />
+    <link rel="icon" href="/Incursion_Prototype/pages-assets/setu-zCDTMMTv.svg" />
     <meta name="description" content="Find Maharashtra and Central schemes, check eligibility and prepare a personalised document checklist with NagrikSetu." />
     <script>
       (() => {
         let preference;
         try { preference = localStorage.getItem("setu-theme") } catch {}
-        const dark = preference === "dark";
+        const dark = preference === "dark" || (preference !== "light" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })()
     </script>
     <title>NagrikSetu — Scheme Discovery &amp; Application Readiness</title>
-    <script type="module" crossorigin src="/INCURSION-PROTO/pages-assets/index-DESAaN2t.js"></script>
-    <link rel="stylesheet" crossorigin href="/INCURSION-PROTO/pages-assets/index-BZrzl7Zs.css">
+    <script type="module" crossorigin src="/Incursion_Prototype/pages-assets/index-CBULlTz6.js"></script>
+    <link rel="stylesheet" crossorigin href="/Incursion_Prototype/pages-assets/index-BiCQtF-C.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>

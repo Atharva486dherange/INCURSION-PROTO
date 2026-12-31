@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:pages": "tsc -b && vite build --mode pages --base=/INCURSION-PROTO/ && python -X utf8 scripts/pack_backend.py && npm run test:pages && node scripts/sync-pages.mjs",
+    "build:pages": "tsc -b && vite build --mode pages && python -X utf8 scripts/pack_backend.py && npm run test:pages && node scripts/sync-pages.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:pages": "node scripts/test-browser-api.mjs"

@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../app/App";
 import { SCHEMES, documentPlan, EMPTY_PROFILE } from "../services/catalogueService";
 
-function renderApp(route = "/") {
+function renderApp(route = "/", signedIn = true) {
+  if (signedIn) {
+    sessionStorage.setItem("nagriksetu_demo_profiles_v1", JSON.stringify([{ id: 1, persona: "Other" }]));
+    sessionStorage.setItem("nagriksetu_active_demo_profile_v1", "1");
+  }
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[route]}>
     <AppRoutes />
@@ -21,6 +25,8 @@ describe("NagrikSetu citizen journeys", () => {
     delete document.documentElement.dataset.theme;
     submitted = {};
     vi.stubGlobal("fetch", vi.fn(async (path: string, init?: RequestInit) => {
+      if (path.includes("/preparation")) return { ok: true, json: async () => ({ questions: [], tasks: [] }) };
+      if (path.includes("/replay")) return { ok: true, json: async () => [] };
       if (path.includes("/discover")) {
         return { ok: true, json: async () => SCHEMES.map((scheme) => ({
           scheme_slug: scheme.slug, aggregate_status: "MANUAL_REVIEW_REQUIRED",
@@ -36,6 +42,47 @@ describe("NagrikSetu citizen journeys", () => {
     }));
   });
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+  it("requires a demo profile for a scheme and returns to it after registration", async () => {
+    const user = userEvent.setup();
+    renderApp("/schemes/in-pm-kisan", false);
+    expect(await screen.findByRole("heading", { name: /Start with a profile/i })).toBeVisible();
+    await user.selectOptions(screen.getByLabelText(/Starting persona/i), "Farmer");
+    await user.click(screen.getByRole("button", { name: /Create profile/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /PM-KISAN/i })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Menu/i }));
+    await user.click(screen.getByRole("button", { name: /Sign out/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: /Sign in or register/i }));
+    expect(await screen.findByRole("heading", { name: /Log in to a demo profile/i })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Continue to workspace/i }));
+    expect(await screen.findByRole("heading", { name: /Welcome back/i })).toBeVisible();
+  });
+
+  it("restores synthetic answers when a demo profile is reopened", async () => {
+    const user = userEvent.setup();
+    renderApp("/schemes/in-pm-kisan", false);
+    await user.click(await screen.findByRole("button", { name: /Create profile/i }));
+    await user.selectOptions(await screen.findByLabelText(/Does the farmer family own cultivable land/i), "yes");
+    await user.click(screen.getByRole("button", { name: /Check eligibility/i }));
+    await waitFor(() => expect(sessionStorage.getItem("nagriksetu_case_v3")).toContain('"farmerCultivableLand":"yes"'));
+    await user.click(screen.getByRole("button", { name: /Menu/i }));
+    await user.click(screen.getByRole("button", { name: /Sign out/i }));
+    await user.click(await screen.findByRole("link", { name: /Sign in or register/i }));
+    await user.click(await screen.findByRole("button", { name: /Continue to workspace/i }));
+    await screen.findByRole("heading", { name: /Welcome back/i });
+    expect(sessionStorage.getItem("nagriksetu_case_v3")).toContain('"farmerCultivableLand":"yes"');
+  });
+
+  it("shows catalogue provenance and allows device appearance", async () => {
+    const user = userEvent.setup();
+    renderApp("/sources", false);
+    expect(screen.getByRole("heading", { name: /Where the scheme information comes from/i })).toBeVisible();
+    expect(screen.getByText(/not a government data feed/i)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Menu/i }));
+    await user.selectOptions(screen.getByLabelText(/Appearance/i), "system");
+    expect(localStorage.getItem("setu-theme")).toBe("system");
+  });
 
   it("shows the landing page, live catalogue counts and interactive featured guides", async () => {
     const user = userEvent.setup();

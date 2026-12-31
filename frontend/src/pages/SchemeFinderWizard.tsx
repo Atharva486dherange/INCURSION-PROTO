@@ -87,7 +87,7 @@ const COPY: Record<
     reviewBtn: "Continue to Review",
     reset: "Reset",
     loadDemo: "Load synthetic demo profile",
-    privacyNote: "No account is needed. Never enter Aadhaar, PAN, bank account numbers, OTPs, or street addresses.",
+    privacyNote: "Use synthetic answers only. Never enter Aadhaar, PAN, bank account numbers, OTPs, or street addresses.",
   },
   hi: {
     step1Title: "अपने बारे में थोड़ी जानकारी दें",
@@ -125,7 +125,7 @@ const COPY: Record<
     reviewBtn: "समीक्षा पर जाएँ",
     reset: "रीसेट",
     loadDemo: "डेमो जानकारी भरें",
-    privacyNote: "कोई खाता आवश्यक नहीं। आधार, पैन, बैंक खाता संख्या या OTP कभी दर्ज न करें।",
+    privacyNote: "केवल नमूना जानकारी दें। आधार, पैन, बैंक खाता संख्या या OTP कभी दर्ज न करें।",
   },
   mr: {
     step1Title: "तुमच्याबद्दल थोडी माहिती द्या",
@@ -163,7 +163,7 @@ const COPY: Record<
     reviewBtn: "माहिती तपासा",
     reset: "रीसेट करा",
     loadDemo: "नमुना माहिती भरा",
-    privacyNote: "नोंदणीची गरज नाही. आधार, पॅन, बँक खाते क्रमांक किंवा OTP कधीही देऊ नका.",
+    privacyNote: "फक्त नमुना माहिती द्या. आधार, पॅन, बँक खाते क्रमांक किंवा OTP कधीही देऊ नका.",
   },
 };
 

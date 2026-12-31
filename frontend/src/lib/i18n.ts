@@ -224,7 +224,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       {
         num: "1",
         title: "Enter Basic Details",
-        desc: "Start without signing in. Choose 'I don't know' for any detail you are unsure about.",
+        desc: "Create a demo profile to begin. Choose 'I don't know' for any detail you are unsure about.",
       },
       {
         num: "2",
@@ -271,7 +271,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     helpCta: "Visit Help & Support",
     disclaimerHeading: "Privacy & Official Source Notice",
     disclaimerBody:
-      "No account or sign-in is required. Current scheme entries use locally curated previews and synthetic examples (live myScheme API credentials are not configured). Final eligibility and approval belong solely to the official government department.",
+      "Browsing is open to everyone. A tab-local demo profile is needed for scheme checks. Catalogue entries are source-linked screening snapshots and require review. Final approval belongs to the official department.",
 
     footerAboutTitle: "NagrikSetu",
     footerAboutBody:
@@ -279,7 +279,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     footerLinksTitle: "Quick Links",
     footerPrivacyTitle: "Your Privacy",
     footerPrivacyBody:
-      "No account required. Never enter Aadhaar, PAN, bank account numbers, OTPs, or upload real certificates.",
+      "Use synthetic answers only. Never enter Aadhaar, PAN, bank account numbers, OTPs, or upload real certificates.",
     footerNoticeTitle: "Official Disclaimer",
     footerNoticeBody:
       "Not affiliated with or endorsed by the Government of India or Government of Maharashtra. Official portals govern all applications.",
@@ -409,7 +409,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       {
         num: "1",
         title: "सामान्य जानकारी भरें",
-        desc: "बिना खाता बनाए शुरू करें। किसी जानकारी में संदेह हो तो 'मुझे नहीं पता' चुनें।",
+        desc: "जाँच शुरू करने के लिए डेमो प्रोफ़ाइल बनाएँ। संदेह हो तो 'मुझे नहीं पता' चुनें।",
       },
       {
         num: "2",
@@ -462,7 +462,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     footerAboutBody: "नागरिकों के लिए सरल योजना खोज और दस्तावेज़ तैयारी सहायक (INCURSION 2027 · GW-2)।",
     footerLinksTitle: "त्वरित लिंक",
     footerPrivacyTitle: "आपकी गोपनीयता",
-    footerPrivacyBody: "कोई लॉगिन आवश्यक नहीं। आधार, पैन, बैंक खाता संख्या या OTP कभी दर्ज न करें।",
+    footerPrivacyBody: "केवल नमूना जानकारी दें। आधार, पैन, बैंक खाता संख्या या OTP कभी दर्ज न करें।",
     footerNoticeTitle: "आधिकारिक सूचना",
     footerNoticeBody: "भारत सरकार या महाराष्ट्र सरकार से संबद्ध नहीं है। आधिकारिक पोर्टल ही अंतिम मान्य हैं।",
   },
@@ -591,7 +591,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       {
         num: "1",
         title: "मूलभूत माहिती भरा",
-        desc: "नोंदणीशिवाय सुरू करा. माहिती नसल्यास 'मला माहीत नाही' हा पर्याय निवडा.",
+        desc: "तपासणीसाठी नमुना प्रोफाइल तयार करा. माहिती नसल्यास 'मला माहीत नाही' निवडा.",
       },
       {
         num: "2",
@@ -644,7 +644,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     footerAboutBody: "नागरिकांसाठी सोपी योजना शोध व कागदपत्र पूर्वतयारी मदत (INCURSION 2027 · GW-2).",
     footerLinksTitle: "महत्त्वाचे दुवे",
     footerPrivacyTitle: "तुमची गोपनीयता",
-    footerPrivacyBody: "लॉगिनची गरज नाही. आधार, पॅन, बँक खाते क्रमांक किंवा OTP कधीही देऊ नका.",
+    footerPrivacyBody: "फक्त नमुना माहिती द्या. आधार, पॅन, बँक खाते क्रमांक किंवा OTP देऊ नका.",
     footerNoticeTitle: "अधिकृत अस्वीकरण",
     footerNoticeBody: "भारत सरकार किंवा महाराष्ट्र शासनाशी संलग्न नाही. सर्व अंतिम निर्णय अधिकृत पोर्टलवरच होतात.",
   },

@@ -156,7 +156,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
         if (!(error instanceof Error) || error.message !== "Request failed (HTTP 404)" || !caseId) throw error;
         server = await saveJourney(input);
       }
-      if (requestGeneration !== generation.current) return;
+      if (!active || requestGeneration !== generation.current) return;
       currentCase.current = server.case_id;
       try { window.sessionStorage.setItem(CASE_ID_KEY, server.case_id); } catch { /* Session-only fallback */ }
       if (!active) return;

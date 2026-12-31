@@ -48,7 +48,7 @@ export const EMPTY_PROFILE: CitizenProfileInput = {
   consentFlag: true,
   ageYears: null,
   ageUnknown: false,
-  state: "Maharashtra",
+  state: "unknown",
   district: "",
   districtUnknown: false,
   residenceType: "unknown",

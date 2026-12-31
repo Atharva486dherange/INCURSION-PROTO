@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({ mode }) => ({
-  base: loadEnv(mode, ".", "VITE_").VITE_PUBLIC_BASE || "/",
+  base: loadEnv(mode, ".", "VITE_").VITE_PUBLIC_BASE || (mode === "pages" ? "/INCURSION-PROTO/" : "/"),
   plugins: [react(), tailwindcss()],
   build: { assetsDir: mode === "pages" ? "pages-assets" : "assets" },
   server: {

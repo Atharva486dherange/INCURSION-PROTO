@@ -5,7 +5,9 @@ import {
   Search, X, PersonStanding, HandCoins, Accessibility,
 } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
+import { profileLabel, useLocalProfiles } from "../app/LocalProfiles";
 import { FeaturedGuides } from "../components/FeaturedGuides";
+import { PersonalisedSchemes } from "../components/PersonalisedSchemes";
 import { TopicArt, topicTitle } from "../components/TopicArt";
 import { getPortalCopy } from "../lib/i18n";
 import { SCHEMES, TOPICS } from "../services/catalogueService";
@@ -150,7 +152,8 @@ function BrowseSchemes() {
 }
 
 export function HomePage() {
-  const { language } = useCaseProfile();
+  const { language, hasSubmittedProfile, syncStatus } = useCaseProfile();
+  const { active } = useLocalProfiles();
   const copy = getPortalCopy(language);
   const steps = [
     { title: copy.entryFindTitle, icon: Compass, to: "/profile" },
@@ -160,6 +163,14 @@ export function HomePage() {
   return (
     <div className="home">
       <FeaturedGuides />
+      {active && <section className="workspace-strip portal-width" aria-label="Your workspace">
+        <div><p className="section-kicker">Your workspace</p><h2>{profileLabel(active)}</h2>
+          <p>{hasSubmittedProfile && syncStatus === "ready" ? "Your answers are ready to explore." : "Add answers to see schemes relevant to your situation."}</p></div>
+        <Link className="action-button" to={hasSubmittedProfile ? "/schemes" : "/profile"}>
+          {hasSubmittedProfile ? "See personalised results" : "Find schemes for me"} <ArrowRight size={18}/>
+        </Link>
+      </section>}
+      {active && <div className="portal-width"><PersonalisedSchemes /></div>}
       <BrowseSchemes />
       <section className="process" aria-labelledby="entry-points-heading">
         <div className="portal-width">

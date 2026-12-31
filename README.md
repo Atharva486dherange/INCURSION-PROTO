@@ -13,7 +13,8 @@ NagrikSetu provides informational screening. The relevant government authority m
 - Use SetuGuide for spoken page guidance in English, Hindi and Marathi. Read the transcript or control playback at any time.
 - Combine selected schemes in the Benefit Unlock Map, answer prioritised questions and inspect recorded eligibility changes.
 - Download a multi-scheme Citizen Readiness Passport and use SetuAI with a local Gemma 3 4B model.
-- Switch between light and dark themes and use responsive layouts. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
+- Register or log in to a synthetic demo profile in the current tab. Scheme details, the finder and checklists require a profile. These profiles do not verify identity or provide real accounts.
+- Switch between light, dark and device themes and use responsive layouts. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
 
 All government scheme snapshots are marked for review. A potential match is a screening result, and official confirmation remains necessary. Use synthetic data for demonstrations.
 
@@ -61,9 +62,11 @@ cd ../backend
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-API documentation is available at [OpenAPI docs](http://127.0.0.1:8000/docs). See [the source register](docs/SOURCE_REGISTER.md), [demo walkthrough](docs/DEMO_SCRIPT.md), [API guide](docs/API_SPECIFICATION.md) and [delivery status](docs/DELIVERY_STATUS.md).
+API documentation is available at [OpenAPI docs](http://127.0.0.1:8000/docs). See [the catalogue audit](docs/SOURCE_AUDIT.md), [the source register](docs/SOURCE_REGISTER.md), [demo walkthrough](docs/DEMO_SCRIPT.md), [API guide](docs/API_SPECIFICATION.md) and [delivery status](docs/DELIVERY_STATUS.md).
 
 ## Catalogue maintenance
+
+The catalogue is AI-assisted and source-linked. It is not a government dataset or live feed. All 22 records need independent review, and individual document entries lack source references. Run `python scripts/audit-catalogue.py` from the project root to repeat the structural audit.
 
 The shared catalogue lives in `backend/app/catalogue.json`. Each record includes screening predicates, question prompts, document notes and official references. The frontend imports this snapshot and the backend evaluates it. Update the source dates and review status when revising a record. Run the catalogue and journey tests after changes. Source-linked records still require independent curator review before use as authoritative guidance.
 

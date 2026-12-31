@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AudioLines, X } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
 import type { LanguageCode } from "../lib/types";
+import { matchingVoices, readVoicePreference, saveVoicePreference } from "../lib/guideVoices";
 
 const steps = {
   home: ["Welcome to NagrikSetu. Start by checking schemes or browse the catalogue.",
@@ -47,6 +48,8 @@ export function SetuGuide() {
   });
   const [index, setIndex] = useState(0);
   const [audioNote, setAudioNote] = useState("");
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voiceUri, setVoiceUri] = useState("");
   const highlight = useRef<Element | null>(null);
   const startButton = useRef<HTMLButtonElement>(null);
   const page: keyof typeof steps = pathname === "/" ? "home" :
@@ -58,6 +61,18 @@ export function SetuGuide() {
   const current = sequence[index] ?? page;
   const transcript = steps[current][languageIndex[locale]];
 
+  const availableVoices = matchingVoices(voices, speechLanguage[locale]);
+  const selectedVoice = availableVoices.find((voice) => voice.voiceURI === voiceUri) ?? availableVoices[0];
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const synthesis = window.speechSynthesis;
+    const refresh = () => setVoices(synthesis.getVoices());
+    refresh();
+    synthesis.addEventListener?.("voiceschanged", refresh);
+    return () => synthesis.removeEventListener?.("voiceschanged", refresh);
+  }, []);
+  useEffect(() => { setVoiceUri(readVoicePreference(speechLanguage[locale])); }, [locale]);
+
   function stopAudio() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setPlaying(false);
@@ -65,14 +80,20 @@ export function SetuGuide() {
   function speak() {
     if (!("speechSynthesis" in window)) { setAudioNote("Speech is unavailable. Read the transcript below."); return; }
     const synthesis = window.speechSynthesis;
-    const voice = synthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith(locale));
-    if (!voice) { setAudioNote("A voice for this language is unavailable. Read the transcript below."); return; }
+    const voice = selectedVoice ?? matchingVoices(synthesis.getVoices(), speechLanguage[locale])[0];
+    if (!voice) { setAudioNote("No voice for this language is installed. Read the transcript below or choose another language."); return; }
     synthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(transcript);
     utterance.lang = speechLanguage[locale];
     utterance.voice = voice;
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
+    utterance.volume = 1;
     utterance.onend = () => setPlaying(false);
-    utterance.onerror = () => { setPlaying(false); setAudioNote("Audio unavailable. Read the transcript below."); };
+    utterance.onerror = (event) => {
+      setPlaying(false);
+      if (event.error !== "canceled" && event.error !== "interrupted") setAudioNote("Audio unavailable. Read the transcript below.");
+    };
     setAudioNote("");
     setPlaying(true);
     synthesis.speak(utterance);
@@ -114,11 +135,16 @@ export function SetuGuide() {
   return <div className="setu-guide">
     <button ref={startButton} type="button" className="guide-trigger" onClick={() => {
       setLocale(language); setTourStart(page); setIndex(0); setOpen(!open); if (open) stopAudio();
-    }} aria-expanded={open}><AudioLines size={18}/> Start Voice Guide</button>
+    }} aria-expanded={open} aria-label="Start Voice Guide" title="Start Voice Guide"><AudioLines size={18}/><span className="guide-trigger-label">Start Voice Guide</span></button>
     {open && <section className="guide-panel" aria-label="SetuGuide" onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
       <div className="section-heading"><h2>SetuGuide</h2><button type="button" onClick={close} aria-label="Exit guide"><X size={20}/></button></div>
       <label>Guide language <select value={locale} onChange={(e) => setLocale(e.target.value as LanguageCode)}>
         <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
+      </select></label>
+      <label>Reading voice <select value={selectedVoice?.voiceURI ?? ""} onChange={(e) => {
+        setVoiceUri(e.target.value); saveVoicePreference(speechLanguage[locale], e.target.value); stopAudio();
+      }} disabled={!availableVoices.length}>
+        {availableVoices.length ? availableVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name}</option>) : <option value="">No matching voice available</option>}
       </select></label>
       {completed && tourStart === "home" && <small>Walkthrough completed</small>}
       <p lang={locale} aria-live="polite">{transcript}</p>

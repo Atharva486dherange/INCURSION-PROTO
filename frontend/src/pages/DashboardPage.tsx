@@ -1,4 +1,5 @@
 import { SmartClarification } from "../components/SmartClarification";
+import { PersonalisedSchemes } from "../components/PersonalisedSchemes";
 import { EligibilityReplay } from "../components/EligibilityReplay";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -161,7 +162,7 @@ export function DashboardPage() {
                   Welcome back!
                 </h1>
                 <p className="text-sm text-[#5B6875] m-0">
-                  Here&apos;s a quick overview of your activity. Your answers stay locally in this browser session.
+                  Here&apos;s a quick overview of your activity. Demo profiles stay in this tab. Synthetic answers may be sent to the NagrikSetu API for screening.
                 </p>
               </header>
 
@@ -195,6 +196,8 @@ export function DashboardPage() {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
+
+              <PersonalisedSchemes />
 
               {hasUnresolvedConflict && (
                 <AlertBanner

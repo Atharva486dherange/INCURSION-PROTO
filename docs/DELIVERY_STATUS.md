@@ -11,6 +11,15 @@
 - [x] Remove unused frontend components and keep generated local files out of version control.
 - [x] Run the backend and frontend test suites and build the production frontend.
 
+## Profile and accessibility update
+
+- [x] Add a new independent bridge-and-sun mark and responsive profile access screens.
+- [x] Require a tab-local synthetic profile for scheme details, screening and checklists.
+- [x] Show potential matches from the deterministic evaluator and expose catalogue provenance.
+- [x] Prefer available natural voices, offer voice selection and support device, light and dark appearance.
+- [x] Inspect desktop and mobile homepage and profile access layouts in the browser.
+- [x] Record the catalogue's review and document-provenance gaps in [the audit](SOURCE_AUDIT.md).
+
 ## Verification limits
 
 The bundled government snapshots require curator review. The exercise uses fictional fixtures and reports measured results for those fixtures. Scheme rules and application windows can change.

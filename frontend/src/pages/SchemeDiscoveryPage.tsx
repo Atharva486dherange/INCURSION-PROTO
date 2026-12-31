@@ -37,7 +37,8 @@ export function SchemeDiscoveryPage() {
     <div className="directory">
       <Breadcrumbs items={[{label:"Home",to:"/"},{label:"Explore schemes",to:"/schemes"}]}/>
       <header className="directory-mast"><p className="section-kicker">Scheme directory</p>
-        <h1>Explore schemes</h1><p>Browse Maharashtra and Central programmes and check their requirements.</p></header>
+        <h1>Explore schemes</h1><p>Browse Maharashtra and Central programmes and check their requirements.</p>
+        <Link className="text-link" to="/sources">About the catalogue and sources <ArrowRight size={16}/></Link></header>
       <div className="directory-search">
         <Search size={21} aria-hidden="true"/>
         <input type="search" value={q} placeholder="Search schemes..." aria-label="Search schemes" onChange={(e) => update("q",e.target.value)}/>
@@ -82,6 +83,7 @@ export function SchemeDiscoveryPage() {
               <div><p className="section-kicker">{s.jurisdiction} · {topicTitle(s.category,language)}</p>
                 <h2><Link to={"/schemes/" + s.slug}>{s.name}</Link></h2>
                 <small>{s.department}</small><p>{s.shortDescription}</p>
+                <span className="source-state">Source · {s.verificationStatus.replaceAll("_", " ").toLowerCase()}</span>
                 {hasSubmittedProfile && evaluationBySlug[s.slug] && <small>{s.statusReason}</small>}
               </div>
               <Link className="result-open" to={"/schemes/" + s.slug}>View details <ArrowRight size={17}/></Link>
