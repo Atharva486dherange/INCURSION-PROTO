@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight, Building2, ChevronDown, CircleHelp, ClipboardList, Compass, Landmark, LibraryBig,
   Search, X, PersonStanding, HandCoins, Accessibility,
@@ -154,6 +154,8 @@ function BrowseSchemes() {
 export function HomePage() {
   const { language, hasSubmittedProfile, syncStatus } = useCaseProfile();
   const { active } = useLocalProfiles();
+  const location = useLocation();
+  const resume = (location.state as { resume?: string } | null)?.resume;
   const copy = getPortalCopy(language);
   const steps = [
     { title: copy.entryFindTitle, icon: Compass, to: "/profile" },
@@ -163,6 +165,9 @@ export function HomePage() {
   return (
     <div className="home">
       <FeaturedGuides />
+      {active && resume?.startsWith("/") && !resume.startsWith("//") && <div className="resume-strip portal-width">
+        <Link className="text-link" to={resume}>Return to the page you opened <ArrowRight size={17}/></Link>
+      </div>}
       {active && <section className="workspace-strip portal-width" aria-label="Your workspace">
         <div><p className="section-kicker">Your workspace</p><h2>{profileLabel(active)}</h2>
           <p>{hasSubmittedProfile && syncStatus === "ready" ? "Your answers are ready to explore." : "Add answers to see schemes relevant to your situation."}</p></div>

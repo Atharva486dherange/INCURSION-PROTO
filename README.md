@@ -10,10 +10,10 @@ NagrikSetu provides informational screening. The relevant government authority m
 - Answer general and scheme-specific questions. The backend evaluates the published screening conditions and explains missing or conflicting information.
 - Track conditional document preparation, review a selected scheme and download a PDF readiness report.
 - Explore the guided profile, synthetic conflict resolution and GW-2 exercise.
-- Use SetuGuide for spoken page guidance in English, Hindi and Marathi. Read the transcript or control playback at any time.
+- Open the circular Setu Guide for contextual English, Hindi and Marathi tips. Add licensed human recordings using the [recording guide](docs/GUIDE_RECORDINGS.md). Audio is available once recordings are added; transcripts work immediately.
 - Combine selected schemes in the Benefit Unlock Map, answer prioritised questions and inspect recorded eligibility changes.
 - Download a multi-scheme Citizen Readiness Passport and use SetuAI with a local Gemma 3 4B model.
-- Register or log in to a synthetic demo profile in the current tab. Scheme details, the finder and checklists require a profile. These profiles do not verify identity or provide real accounts.
+- Register or log in to a synthetic demo profile in the current tab. Sign-in returns to the landing page, with an optional link back to the page you opened. Scheme details, the finder and checklists require a profile. These profiles do not verify identity or provide real accounts.
 - Switch between light, dark and device themes and use responsive layouts. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
 
 All government scheme snapshots are marked for review. A potential match is a screening result, and official confirmation remains necessary. Use synthetic data for demonstrations.

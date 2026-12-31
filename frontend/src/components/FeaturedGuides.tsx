@@ -104,9 +104,6 @@ export function FeaturedGuides() {
               <div className="guide-links">
                 <Link className="primary-action" to={slide.to}>{slide.action}<ArrowRight size={20} /></Link>
                 <Link to={index === 0 ? "/schemes" : "/profile"}>{index === 0 ? copy.secondaryCta : copy.primaryCta}</Link>
-                <button type="button" onClick={() => window.dispatchEvent(new Event("nagriksetu:start-guide"))}>
-                  {{ en: "Start Voice Guide", hi: "वॉइस गाइड शुरू करें", mr: "आवाज मार्गदर्शक सुरू करा" }[language]}
-                </button>
               </div>
             </div>
           </div>

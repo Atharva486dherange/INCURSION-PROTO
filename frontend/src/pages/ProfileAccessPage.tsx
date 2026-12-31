@@ -6,19 +6,19 @@ import logo from "../assets/setu.svg";
 
 export function ProfileAccessPage() {
   const { profiles, active, register, logIn } = useLocalProfiles();
-  const location = useLocation();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mode, setMode] = useState<"register" | "login">(profiles.length ? "login" : "register");
   const [persona, setPersona] = useState<(typeof personas)[number]>("Other");
   const [selected, setSelected] = useState(String(profiles[0]?.id ?? ""));
   const requested = (location.state as { from?: string } | null)?.from;
-  const destination = requested?.startsWith("/") && !requested.startsWith("//") && !requested.startsWith("/login") ? requested : "/dashboard";
+  const home = () => navigate("/", { replace: true, state: requested ? { resume: requested } : null });
   function submit(event: FormEvent) {
     event.preventDefault();
     if (mode === "register") register(persona);
     else if (selected) logIn(Number(selected));
     else return;
-    navigate(destination, { replace: true });
+    home();
   }
   return <div className="access-layout">
     <section className="access-intro">
@@ -54,7 +54,7 @@ export function ProfileAccessPage() {
           {mode === "register" ? "Create profile" : "Continue to workspace"} <ArrowRight size={18}/>
         </button>
       </form>
-      {active && <button type="button" className="text-link" onClick={() => navigate(destination)}>Continue with {profileLabel(active)}</button>}
+      {active && <button type="button" className="text-link" onClick={home}>Continue with {profileLabel(active)}</button>}
       <div className="access-note"><Info size={18} aria-hidden="true"/>
         <span>Demo profiles are local to this tab. Synthetic answers may be sent to the NagrikSetu API for screening. No password, identity verification or government account is involved.</span>
       </div>

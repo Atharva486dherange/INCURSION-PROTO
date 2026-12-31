@@ -43,12 +43,14 @@ describe("NagrikSetu citizen journeys", () => {
   });
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-  it("requires a demo profile for a scheme and returns to it after registration", async () => {
+  it("lands on home after registration and offers to reopen the scheme", async () => {
     const user = userEvent.setup();
     renderApp("/schemes/in-pm-kisan", false);
     expect(await screen.findByRole("heading", { name: /Start with a profile/i })).toBeVisible();
     await user.selectOptions(screen.getByLabelText(/Starting persona/i), "Farmer");
     await user.click(screen.getByRole("button", { name: /Create profile/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();
+    await user.click(screen.getByRole("link", { name: /Return to the page you opened/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /PM-KISAN/i })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /Menu/i }));
     await user.click(screen.getByRole("button", { name: /Sign out/i }));
@@ -56,13 +58,14 @@ describe("NagrikSetu citizen journeys", () => {
     await user.click(screen.getByRole("link", { name: /Sign in or register/i }));
     expect(await screen.findByRole("heading", { name: /Log in to a demo profile/i })).toBeVisible();
     await user.click(screen.getByRole("button", { name: /Continue to workspace/i }));
-    expect(await screen.findByRole("heading", { name: /Welcome back/i })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();
   });
 
   it("restores synthetic answers when a demo profile is reopened", async () => {
     const user = userEvent.setup();
     renderApp("/schemes/in-pm-kisan", false);
     await user.click(await screen.findByRole("button", { name: /Create profile/i }));
+    await user.click(await screen.findByRole("link", { name: /Return to the page you opened/i }));
     await user.selectOptions(await screen.findByLabelText(/Does the farmer family own cultivable land/i), "yes");
     await user.click(screen.getByRole("button", { name: /Check eligibility/i }));
     await waitFor(() => expect(sessionStorage.getItem("nagriksetu_case_v3")).toContain('"farmerCultivableLand":"yes"'));
@@ -70,7 +73,7 @@ describe("NagrikSetu citizen journeys", () => {
     await user.click(screen.getByRole("button", { name: /Sign out/i }));
     await user.click(await screen.findByRole("link", { name: /Sign in or register/i }));
     await user.click(await screen.findByRole("button", { name: /Continue to workspace/i }));
-    await screen.findByRole("heading", { name: /Welcome back/i });
+    await screen.findByRole("heading", { level: 1, name: /Which schemes can I apply for/i });
     expect(sessionStorage.getItem("nagriksetu_case_v3")).toContain('"farmerCultivableLand":"yes"');
   });
 
@@ -82,6 +85,21 @@ describe("NagrikSetu citizen journeys", () => {
     await user.click(screen.getByRole("button", { name: /Menu/i }));
     await user.selectOptions(screen.getByLabelText(/Appearance/i), "system");
     expect(localStorage.getItem("setu-theme")).toBe("system");
+  });
+
+  it("opens the circular guide and shows translated tips without synthetic speech", async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const trigger = screen.getByRole("button", { name: /Open Setu Guide/i });
+    await user.click(trigger);
+    expect(screen.getByRole("region", { name: /Setu Guide/i })).toBeVisible();
+    expect(screen.getByText(/human recording has not been added/i)).toBeVisible();
+    await user.selectOptions(screen.getByLabelText(/Guide language/i), "mr");
+    expect(screen.getByText(/मानवी ध्वनिमुद्रण अजून जोडलेले नाही/i)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /पुढील सूचना/i }));
+    expect(within(screen.getByRole("region", { name: /सेतू मार्गदर्शक/i })).getByText("श्रेणी किंवा सरकारी स्तरानुसार योजना पाहा. अटी आणि स्रोत पाहण्यासाठी योजना उघडा.")).toBeVisible();
+    await user.keyboard("{Escape}");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
   it("shows the landing page, live catalogue counts and interactive featured guides", async () => {
