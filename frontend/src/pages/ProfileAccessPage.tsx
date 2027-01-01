@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpenCheck, Check, CircleUserRound, Info, UserRoundPlus } from "lucide-react";
 import { personas, profileLabel, useLocalProfiles } from "../app/LocalProfiles";
+import { usesBrowserApi } from "../lib/api";
 import logo from "../assets/setu.svg";
 
 export function ProfileAccessPage() {
@@ -56,7 +57,9 @@ export function ProfileAccessPage() {
       </form>
       {active && <button type="button" className="text-link" onClick={home}>Continue with {profileLabel(active)}</button>}
       <div className="access-note"><Info size={18} aria-hidden="true"/>
-        <span>Demo profiles are local to this tab. Synthetic answers may be sent to the NagrikSetu API for screening. No password, identity verification or government account is involved.</span>
+        <span><strong>Use synthetic data only.</strong> Anyone using this tab can reopen a profile after sign-out. Close the tab when finished.{" "}
+          {usesBrowserApi ? "Screening runs in this tab." : "The server stores synthetic cases separately until the operator removes the demo database."}
+        </span>
       </div>
     </section>
   </div>;

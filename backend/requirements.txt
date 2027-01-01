@@ -1,9 +1,12 @@
-fastapi[standard]
-sqlalchemy>=2.0
-alembic
-psycopg[binary]
-pydantic-settings
-networkx
-reportlab
-pytest
-httpx
+# Native demo, Python 3.12+. The Pages worker uses its own hash-checked wheel set.
+fastapi==0.170.9
+uvicorn==0.58.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.11
+pydantic-settings==2.16.4
+networkx==3.7
+reportlab==5.2.0
+pytest==9.2.0
+httpx==0.29.0
+httpx2==2.18.4

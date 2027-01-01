@@ -5,7 +5,9 @@ from app.core.config import get_settings
 def test_preparation_replay_and_passport(journey_api):
     client, _ = journey_api
     profile = {"consent_flag": True, "state": "Maharashtra", "ageYears": 28}
-    case = client.post("/api/cases", json=profile).json()["case_id"]
+    created = client.post("/api/cases", json=profile).json()
+    client.headers["Authorization"] = "Bearer " + created["case_token"]
+    case = created["case_id"]
     path = f"/api/cases/{case}"
     selected = {"schemes": ["in-pm-kisan", "mh-post-matric-scholarship-sc"]}
     plan = client.post(path + "/preparation", json=selected)

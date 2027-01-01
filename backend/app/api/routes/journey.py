@@ -1,15 +1,17 @@
 """Case workflow and catalogue routes."""
 
+from hashlib import sha256
+from secrets import token_urlsafe
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.models.journey import Evaluation
 from app.repositories.journey import case_by_id, conflicts_for, save_evaluation
-from app.schemas.journey import CaseView, ConflictDecision, ConflictView, JourneyInput, SchemeEvaluation
+from app.schemas.journey import CreatedCase, CaseView, ConflictDecision, ConflictView, JourneyInput, SchemeEvaluation
 from app.services.cases import OPEN, case_view, resolve, save_profile
 from app.services.demo_exercise import run_demo_exercise
 from app.catalogue import CATALOGUE, LEGACY_SLUGS, SCHEMES
@@ -17,7 +19,17 @@ from app.services.journey import DISCLAIMER, evaluate
 from app.services.reports import report_html, report_payload, report_pdf
 
 router = APIRouter(tags=["journey"])
-DB = Annotated[Session, Depends(get_db)]
+
+
+def case_session(request: Request, db: Annotated[Session, Depends(get_db)]) -> Session:
+    # Bind the credential to this request's session, never to the connection pool.
+    scheme, _, token = request.headers.get("authorization", "").partition(" ")
+    if scheme.lower() == "bearer" and len(token) == 43:
+        db.info["case_digest"] = sha256(token.encode()).hexdigest()
+    return db
+
+
+DB = Annotated[Session, Depends(case_session)]
 
 
 @router.get("/demo/exercise")
@@ -68,13 +80,15 @@ def scheme_documents(slug: str):
 
 
 @router.post("/cases", status_code=201)
-def create_case(body: JourneyInput, db: DB) -> CaseView:
+def create_case(body: JourneyInput, db: DB) -> CreatedCase:
     with db.begin():
         try:
             case = save_profile(db, body)
+            token = token_urlsafe(32)
+            case.access_digest = sha256(token.encode()).hexdigest()
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        return case_view(db, case)
+        return CreatedCase(**case_view(db, case).model_dump(), case_token=token)
 
 
 @router.get("/cases/{case_id}")
@@ -139,6 +153,7 @@ def read_evaluation(evaluation_id: UUID, db: DB) -> SchemeEvaluation:
     record = db.get(Evaluation, evaluation_id)
     if record is None:
         raise HTTPException(404, "Evaluation not found")
+    get_case(db, record.case_id)
     return SchemeEvaluation.model_validate(record.outcome)
 
 

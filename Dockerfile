@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim AS web
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY frontend/ ./
 COPY backend/app/catalogue.json /build/backend/app/catalogue.json
 RUN npm run build
@@ -17,4 +17,4 @@ COPY backend/migrations ./migrations
 COPY --from=web /build/frontend/dist /srv/web
 USER 10001:10001
 EXPOSE 8000
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --no-proxy-headers"]

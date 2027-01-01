@@ -70,6 +70,7 @@ def test_synthetic_case_ledger_conflict_report(journey_api):
     assert client.post("/api/cases", json={**profile, "ageYears": True}).status_code == 422
     created = client.post("/api/cases", json=profile)
     assert created.status_code == 201
+    client.headers["Authorization"] = "Bearer " + created.json()["case_token"]
     case_id = created.json()["case_id"]
     slug = "mh-post-matric-freeship-sc-demo"
     path = f"/api/cases/{case_id}"

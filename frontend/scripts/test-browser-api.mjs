@@ -12,8 +12,9 @@ for (const file of [manifest.libraries, manifest.app]) {
 }
 await py.runPythonAsync("from browser_api import dispatch");
 const dispatch = py.globals.get("dispatch");
+let authorization = "";
 async function request(method, path, data, expected = 200) {
-  const response = JSON.parse(await dispatch(method, "/api" + path, data ? JSON.stringify(data) : ""));
+  const response = JSON.parse(await dispatch(method, "/api" + path, data ? JSON.stringify(data) : "", authorization));
   assert.equal(response.status, expected, response.body.slice(0, 160));
   if (response.type === "application/pdf") {
     const pdf = Buffer.from(response.body, "base64");
@@ -33,6 +34,9 @@ const input = { consent_flag: true, state: "Maharashtra", ageYears: 34, farmerCu
   annualHouseholdIncome: 120000, conflict_sample: "income" };
 const citizen = await request("POST", "/cases", input, 201);
 const prefix = "/cases/" + citizen.case_id;
+await request("GET", prefix, undefined, 404);
+assert.ok(citizen.case_token);
+authorization = "Bearer " + citizen.case_token;
 assert.equal(citizen.conflicts[0].status, "UNRESOLVED");
 const before = await request("POST", prefix + "/discover?persist=false");
 assert.ok(before.some(e => e.results.some(r => r.explanation.includes("disagree"))));

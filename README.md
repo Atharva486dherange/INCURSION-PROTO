@@ -20,7 +20,7 @@ All government scheme snapshots are marked for review. A potential match is a sc
 
 ## Run locally with Docker
 
-From the project root, run
+For a fresh installation, copy `.env.example` to `.env` if the file does not exist. Set a unique local `POSTGRES_PASSWORD` in that file. Keep it out of version control. Existing database volumes retain their original credentials. Changing the environment file alone does not rotate them. From the project root, run
 
 ```powershell
 docker compose up --build
@@ -28,13 +28,15 @@ docker compose up --build
 
 Open [NagrikSetu](http://127.0.0.1:8000/). Compose runs the app and PostgreSQL. Stop it with `docker compose down`.
 
+Use fictional profiles only. Migration `0002` preserves older records but they cannot be reopened. Create new examples to receive a case key. Signing out does not erase stored cases. See [security and retention](docs/SECURITY_AND_PRIVACY.md) and [case access](docs/API_SPECIFICATION.md#case-access).
+
 ## Run locally without Docker
 
-Use Node.js 24 and Python 3.14, or a compatible Python version with the dependencies installed.
+Use Node.js 24 and Python 3.12 or newer. Local checks used Python 3.12 and Windows PowerShell. The native build and the Pages build both write to frontend/dist, so rebuild for your chosen runtime before starting it.
 
 ```powershell
 cd frontend
-npm ci
+npm ci --ignore-scripts
 npm run build
 cd ../backend
 python -m venv .venv
@@ -43,7 +45,7 @@ python -m pip install -r requirements.txt
 $env:DATABASE_URL = 'sqlite:///./nagriksetu-demo.sqlite'
 $env:NAGRIKSETU_STATIC_DIR = (Resolve-Path ../frontend/dist).Path
 python -m alembic upgrade head
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
 ```
 
 Open [NagrikSetu](http://127.0.0.1:8000/). The SQLite option is intended for local rehearsal. For frontend development, run `npm run dev` in `frontend` while the API runs on port 8000.
@@ -62,7 +64,7 @@ cd ../backend
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-API documentation is available at [OpenAPI docs](http://127.0.0.1:8000/docs). See [the catalogue audit](docs/SOURCE_AUDIT.md), [the source register](docs/SOURCE_REGISTER.md), [demo walkthrough](docs/DEMO_SCRIPT.md), [API guide](docs/API_SPECIFICATION.md) and [delivery status](docs/DELIVERY_STATUS.md).
+In native development mode, API documentation is available at [OpenAPI docs](http://127.0.0.1:8000/docs). See [the catalogue audit](docs/SOURCE_AUDIT.md), [the source register](docs/SOURCE_REGISTER.md), [demo walkthrough](docs/DEMO_SCRIPT.md), [API guide](docs/API_SPECIFICATION.md) and [delivery status](docs/DELIVERY_STATUS.md).
 
 ## Catalogue maintenance
 

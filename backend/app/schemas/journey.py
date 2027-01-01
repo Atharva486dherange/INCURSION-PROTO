@@ -125,3 +125,7 @@ class CaseView(BaseModel):
     profile: JourneyInput
     conflicts: list[ConflictView]
     created_at_utc: datetime
+
+
+class CreatedCase(CaseView):
+    case_token: str
