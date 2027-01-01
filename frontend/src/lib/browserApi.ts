@@ -1,7 +1,7 @@
 /** A tab-local transport for the original Python service on static Pages hosting. */
 import { useSyncExternalStore } from "react";
 
-const SNAPSHOT_KEY = "nagriksetu_session_db_v1";
+const SNAPSHOT_KEY = "nagriksetu_session_db_v2";
 let worker: Worker | undefined;
 let sequence = 0;
 const pending = new Map<number, { resolve: (response: Response) => void; reject: (error: Error) => void; timer: number }>();

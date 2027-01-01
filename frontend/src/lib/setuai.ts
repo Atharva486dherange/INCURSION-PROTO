@@ -1,5 +1,4 @@
-import { browserRequest } from "./browserApi";
-import { usesBrowserApi } from "./api";
+import { request } from "./api";
 import type { LanguageCode } from "./types";
 
 interface SetuQuery {
@@ -22,12 +21,6 @@ export interface SetuExplanation {
 
 export async function requestSetuExplanation(input: SetuQuery): Promise<SetuExplanation> {
   const path = "/api/setuai/explain";
-  const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-  const response = usesBrowserApi
-    ? await browserRequest(path, "POST", input)
-    : await fetch(base + path, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
-    });
-  if (!response.ok) throw new Error("Explanation unavailable");
+  const response = await request(path, "POST", input);
   return response.json() as Promise<SetuExplanation>;
 }

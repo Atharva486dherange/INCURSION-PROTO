@@ -15,6 +15,7 @@ snapshot_type = JSON().with_variant(JSONB(), "postgresql")
 class CitizenCase(Base):
     __tablename__ = "citizen_cases"
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    access_digest: Mapped[str | None] = mapped_column(String(64))
     profile_json: Mapped[dict] = mapped_column(snapshot_type)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

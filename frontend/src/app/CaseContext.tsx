@@ -16,7 +16,7 @@ import {
   SYNTHETIC_DEMO_PROFILE,
 } from "../services/catalogueService";
 
-import { buildJourneyInput, discoverJourney, formatUtcToIst, resolveJourneyConflict, saveJourney, type ServerCase, type ServerEvaluation } from "../lib/api";
+import { setCaseToken, buildJourneyInput, discoverJourney, formatUtcToIst, resolveJourneyConflict, saveJourney, type ServerCase, type ServerEvaluation } from "../lib/api";
 
 const STORAGE_KEY = "nagriksetu_case_v3";
 const CASE_ID_KEY = "nagriksetu_server_case";
@@ -157,6 +157,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
         server = await saveJourney(input);
       }
       if (!active || requestGeneration !== generation.current) return;
+      if (server.case_token) setCaseToken(server.case_token);
       currentCase.current = server.case_id;
       try { window.sessionStorage.setItem(CASE_ID_KEY, server.case_id); } catch { /* Session-only fallback */ }
       if (!active) return;
@@ -177,6 +178,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
   function beginNewCase() {
     generation.current += 1;
     currentCase.current = undefined;
+    setCaseToken();
     try { window.sessionStorage.removeItem(CASE_ID_KEY); } catch { /* Storage disabled */ }
     setResult(undefined);
     setRetry((n) => n + 1);

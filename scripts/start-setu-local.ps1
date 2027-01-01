@@ -27,14 +27,14 @@ if (!(Test-NagrikSetuPort 11434)) {
         -RedirectStandardError (Join-Path $runtime 'ollama-error.log')
 }
 $env:AI_ENABLED = 'true'
-$env:DATABASE_URL = 'sqlite:///' + ((Join-Path $runtime 'native.sqlite') -replace '\\', '/')
+$env:DATABASE_URL = 'sqlite:///' + ((Join-Path $runtime 'native-v2.sqlite') -replace '\\', '/')
 if (!(Test-NagrikSetuPort 8000)) {
     Push-Location $backend
     try {
-        & $python -c 'from app.core.database import Base, engine; import app.models; Base.metadata.create_all(engine)'
+        & $python -m alembic upgrade head
         if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the local database.' }
     } finally { Pop-Location }
-    Start-Process -FilePath $python -ArgumentList '-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '8000' `
+    Start-Process -FilePath $python -ArgumentList '-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '8000', '--no-access-log', '--no-proxy-headers' `
         -WorkingDirectory $backend -WindowStyle Hidden `
         -RedirectStandardOutput (Join-Path $runtime 'api-output.log') `
         -RedirectStandardError (Join-Path $runtime 'api-error.log')

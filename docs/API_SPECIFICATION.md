@@ -1,6 +1,6 @@
 # NagrikSetu API
 
-The running service publishes request and response schemas at [OpenAPI docs](http://127.0.0.1:8000/docs). All case data in the prototype should be synthetic.
+The native development service publishes request and response schemas at [OpenAPI docs](http://127.0.0.1:8000/docs). All case data in the prototype should be synthetic.
 
 ## Catalogue
 
@@ -11,6 +11,12 @@ The running service publishes request and response schemas at [OpenAPI docs](htt
 | GET | `/api/schemes/{slug}` | Scheme rules, document notes and official sources |
 | GET | `/api/schemes/{slug}/documents` | Scheme document definitions |
 | GET | `/api/demo/exercise` | Results for the fictional GW-2 exercise |
+
+## Case access
+
+`POST /api/cases` returns a new `case_token` once. Send `Authorization: Bearer <case_token>` on every request for that case, including its stored evaluations and case-based SetuAI. Keep the token out of URLs, logs and reports. The service stores only a digest in the case table. A missing or mismatched credential returns 404. Recreate legacy synthetic cases with a fresh profile. This is possession-based access, independent of the tab-local profile selector.
+
+The native API rejects oversized requests with 413, long queries with 414 and excessive requests with 429. Follow the Retry-After header. Validation errors return 422 without echoing inputs. Database failures return 503.
 
 ## Cases and reports
 

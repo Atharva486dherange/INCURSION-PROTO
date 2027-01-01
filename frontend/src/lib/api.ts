@@ -58,6 +58,7 @@ export interface ServerEvaluation {
 export interface ServerCase {
   case_id: string;
   case_ref: string;
+  case_token?: string;
   profile: { annualHouseholdIncome: number | null };
   conflicts: {
     id: string;
@@ -103,10 +104,29 @@ export function buildJourneyInput(
   };
 }
 
-async function request(path: string, method: string, body?: unknown): Promise<Response> {
-  const response = usesBrowserApi ? await browserRequest(path, method, body) : await fetch(buildUrl(path), {
+export const TOKEN_KEY = "nagriksetu_case_token";
+let activeToken: string | undefined;
+
+export function setCaseToken(token?: string) {
+  activeToken = token;
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch { /* Keep the credential in memory if storage is unavailable. */ }
+}
+
+export async function request(path: string, method: string, body?: unknown): Promise<Response> {
+  if (!path.startsWith("/api/")) throw new Error("Expected a local API path");
+  try { activeToken ??= sessionStorage.getItem(TOKEN_KEY) ?? undefined; } catch { /* In-memory mode. */ }
+  const privateRequest = path.startsWith("/api/cases/") || path.startsWith("/api/evaluations/") ||
+    (path === "/api/setuai/explain" && !!(body as { case_id?: string })?.case_id);
+  const authorization = privateRequest && activeToken ? "Bearer " + activeToken : undefined;
+  const headers = new Headers();
+  if (body !== undefined) headers.set("Content-Type", "application/json");
+  if (authorization) headers.set("Authorization", authorization);
+  const response = usesBrowserApi ? await browserRequest(path, method, body, authorization) : await fetch(buildUrl(path), {
     method,
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers, redirect: "error",
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`Request failed (HTTP ${response.status})`);

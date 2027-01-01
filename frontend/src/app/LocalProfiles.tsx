@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { TOKEN_KEY, setCaseToken } from "../lib/api";
 import { clearBrowserCase } from "../lib/browserApi";
 
 type Persona = "Farmer" | "Student" | "Worker" | "Household" | "Other";
@@ -13,7 +14,7 @@ interface ProfileStore {
 const Context = createContext<ProfileStore | null>(null);
 const REGISTRY = "nagriksetu_demo_profiles_v1";
 const ACTIVE = "nagriksetu_active_demo_profile_v1";
-const CASE_KEYS = ["nagriksetu_case_v3", "nagriksetu_server_case", "nagriksetu_session_db_v1"];
+const CASE_KEYS = [TOKEN_KEY, "nagriksetu_case_v3", "nagriksetu_server_case", "nagriksetu_session_db_v2"];
 const snapshotKey = (id: number) => "nagriksetu_demo_snapshot_" + id;
 export const profileLabel = (profile: LocalProfile) => profile.persona + " profile " + profile.id;
 
@@ -35,6 +36,7 @@ function saveCurrent(id: number) {
 }
 function restore(id: number) {
   clearBrowserCase();
+  setCaseToken();
   try {
     CASE_KEYS.forEach((key) => sessionStorage.removeItem(key));
     const data = JSON.parse(sessionStorage.getItem(snapshotKey(id)) ?? "{}") as Record<string, string | null>;
@@ -65,6 +67,7 @@ export function LocalProfilesProvider({ children }: { children: ReactNode }) {
   function logOut() {
     if (active) saveCurrent(active.id);
     clearBrowserCase();
+    setCaseToken();
     try {
       CASE_KEYS.forEach((key) => sessionStorage.removeItem(key));
       sessionStorage.removeItem(ACTIVE);

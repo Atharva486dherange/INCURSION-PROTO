@@ -11,7 +11,10 @@ from app.schemas.journey import SchemeEvaluation
 
 
 def case_by_id(db: Session, case_id: UUID, *, lock: bool = False) -> CitizenCase | None:
-    statement = select(CitizenCase).where(CitizenCase.id == case_id)
+    digest = db.info.get("case_digest")
+    if not digest:
+        return None
+    statement = select(CitizenCase).where(CitizenCase.id == case_id, CitizenCase.access_digest == digest)
     return db.scalar(statement.with_for_update() if lock else statement)
 
 

@@ -1,15 +1,14 @@
 """Explain a selected catalogue record using approved evidence and local Ollama."""
 import json
-from typing import Literal
-
-from pydantic import ValidationError
+from threading import BoundedSemaphore
 
 from app.core.config import get_settings
 from app.catalogue import SCHEMES
 from app.schemas.journey import JourneyInput
-from app.schemas.setuai import Choice, Citation, Explanation, ModelRequest
+from app.schemas.setuai import Choice, Citation, Explanation
 from app.services.journey import evaluate
 
+GENERATION_SLOT = BoundedSemaphore(1)
 MODEL = "gemma3:4b"
 OLLAMA = "http://127.0.0.1:11434"
 
@@ -137,7 +136,7 @@ def explain(query, profile=None, unresolved=False):
     if get_settings().ai_enabled:
         reason = "offline"
         keys = list(packet)
-        selected = select_reference(query, packet)
+        selected = reference
         document_words = ("document", "certificate", "proof", "दस्तावेज", "प्रमाण", "कागद", "दाखला", "प्रमाणपत्र")
         if selected.startswith("doc:") and (query.intent == "document" or any(
             word in query.question.casefold() for word in document_words
@@ -153,26 +152,31 @@ def explain(query, profile=None, unresolved=False):
                              "intent": query.intent, "language": query.language, "evidence": evidence},
                             ensure_ascii=False)
         import httpx
-        try:
-            response = httpx.post(OLLAMA + "/api/generate", json={
-                "model": MODEL, "prompt": prompt, "format": schema, "stream": False,
-                "keep_alive": "15m",
-                "options": {"temperature": 0, "num_predict": 64, "num_ctx": 4096},
-            }, timeout=120)
-            response.raise_for_status()
-            choice = Choice.model_validate_json(response.json()["response"])
-            if choice.reference in keys:
-                reference, emphasis = choice.reference, choice.emphasis
-                mode, reason, model = "gemma", "model", MODEL
-            elif choice.reference == "OUT_OF_SCOPE":
-                reference = None
-                mode, reason, model = "gemma", "model", MODEL
-            else:
+        if not GENERATION_SLOT.acquire(blocking=False):
+            reason = "busy"
+        else:
+            try:
+                response = httpx.post(OLLAMA + "/api/generate", json={
+                    "model": MODEL, "prompt": prompt, "format": schema, "stream": False,
+                    "keep_alive": "15m",
+                    "options": {"temperature": 0, "num_predict": 64, "num_ctx": 4096},
+                }, timeout=httpx.Timeout(30, connect=2), trust_env=False, follow_redirects=False)
+                response.raise_for_status()
+                choice = Choice.model_validate_json(response.json()["response"])
+                if choice.reference in keys:
+                    reference, emphasis = choice.reference, choice.emphasis
+                    mode, reason, model = "gemma", "model", MODEL
+                elif choice.reference == "OUT_OF_SCOPE":
+                    reference = None
+                    mode, reason, model = "gemma", "model", MODEL
+                else:
+                    reason = "invalid_output"
+            except (httpx.HTTPError, OSError):
+                reason = "offline"
+            except (ValueError, KeyError, TypeError):
                 reason = "invalid_output"
-        except (httpx.HTTPError, OSError):
-            reason = "offline"
-        except (ValueError, KeyError, ValidationError):
-            reason = "invalid_output"
+            finally:
+                GENERATION_SLOT.release()
     row = packet.get(reference) if reference else None
     sources = [Citation(title=s["title"], url=s["officialUrl"], checked_on=s["snapshotDate"],
                         review_status=s["verificationStatus"]) for s in scheme["sourceReferences"]

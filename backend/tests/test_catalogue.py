@@ -94,6 +94,7 @@ def test_matching_missing_failing_and_ready(journey_api, slug):
     profile = passing_profile(slug)
     created = client.post("/api/cases", json=profile)
     assert created.status_code == 201
+    client.headers["Authorization"] = "Bearer " + created.json()["case_token"]
     path = "/api/cases/" + created.json()["case_id"]
     result = client.post(f"{path}/evaluate/{slug}").json()
     assert result["candidate_status"] == "POTENTIAL_MATCH"
@@ -158,6 +159,7 @@ def test_discovery_and_search(journey_api):
     assert len(client.get("/api/schemes", params={"jurisdiction": "Central"}).json()) == 11
     assert client.get("/api/schemes", params={"q": "pmkisan"}).json()[0]["slug"] == "in-pm-kisan"
     case = client.post("/api/cases", json=passing_profile("in-sukanya")).json()
+    client.headers["Authorization"] = "Bearer " + case["case_token"]
     response = client.post(f'/api/cases/{case["case_id"]}/discover?persist=false')
     assert len(response.json()) == len(PROFILES)
     assert all(row["evaluation_id"] is None for row in response.json())
