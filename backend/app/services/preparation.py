@@ -1,15 +1,24 @@
 """Build preparation tasks and clarification priorities from evaluated catalogue rules."""
-from collections import defaultdict
-
 from app.catalogue import CATALOGUE, SCHEMES
 from app.schemas.journey import JourneyInput
-from app.services.journey import evaluate
+from app.services.document_graph import preparation_order
+from app.services.journey import TYPED_QUESTIONS, evaluate
 from app.services.rule_engine import Status
 
 
 def preparation_plan(profile: JourneyInput, slugs: list[str], unresolved: bool = False) -> dict:
     tasks = {}
     questions = {}
+    edges = []
+
+    def ask(field: str, prompt: str, slug: str, check: str):
+        if field in profile.unsure_fields:
+            return
+        item = questions.setdefault(field, {"field": field, "prompt": prompt, "schemes": [], "rules": []})
+        if slug not in item["schemes"]:
+            item["schemes"].append(slug)
+        item["rules"].append(check)
+
     for slug in dict.fromkeys(slugs):
         scheme = SCHEMES[slug]
         result = evaluate(scheme, profile, unresolved)
@@ -22,37 +31,30 @@ def preparation_plan(profile: JourneyInput, slugs: list[str], unresolved: bool =
                 "required_by": [], "conditional_for": [], "prerequisites": [], "checks": [],
             })
             task["conditional_for" if key in result.conditional_documents else "required_by"].append(slug)
+            if key in result.conditional_documents:
+                condition = doc["appliesWhen"]
+                field = condition["field"]
+                prompt = condition.get("question") or TYPED_QUESTIONS.get(field)
+                if prompt:
+                    ask(field, prompt, slug, f"{result.scheme_version_id}:{key}")
             for edge in scheme.get("verifiedEdges", []):
                 if edge["target"] == key and edge["verification_status"] == "VERIFIED" and edge.get("source_document_id"):
                     if edge["prerequisite"] not in task["prerequisites"]:
                         task["prerequisites"].append(edge["prerequisite"])
+                        edges.append(edge)
         rules = {rule["code"]: rule for rule in scheme["eligibilityCriteria"]}
         for row in result.results:
             raw = rules[row.code]
-            if row.status != Status.UNKNOWN:
-                continue
-            condition = raw.get("appliesWhen")
-            field = condition["field"] if condition and condition["field"] in row.input_snapshot and row.input_snapshot[condition["field"]] is None else (
-                "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else raw["fieldKey"]
-            )
-            if field in profile.unsure_fields:
-                continue
-            prompt = row.follow_up
-            if not prompt:
-                continue
-            item = questions.setdefault(field, {"field": field, "prompt": prompt, "schemes": [], "rules": []})
-            if slug not in item["schemes"]:
-                item["schemes"].append(slug)
-            item["rules"].append(row.rule_id)
-        for row in result.results:
-            raw = rules[row.code]
+            if row.status == Status.UNKNOWN and row.follow_up_field and row.follow_up:
+                ask(row.follow_up_field, row.follow_up, slug, row.rule_id)
             if row.status == Status.NEEDS_EVIDENCE and raw.get("evidence") in tasks:
                 tasks[raw["evidence"]]["checks"].append(row.rule_id)
     for task in tasks.values():
         task["unresolved_requirements"] = (len(task["required_by"]) + len(task["conditional_for"]) +
                                            len(task["checks"])) if task["status"] != "AVAILABLE" else 0
+    priority = sorted(tasks, key=lambda key: (-tasks[key]["unresolved_requirements"], tasks[key]["name"]))
     return {
-        "tasks": sorted(tasks.values(), key=lambda t: (-t["unresolved_requirements"], t["name"])),
+        "tasks": [tasks[key] for key in preparation_order(priority, edges)],
         "questions": sorted(questions.values(), key=lambda q: (-len(q["rules"]), q["field"])),
     }
 

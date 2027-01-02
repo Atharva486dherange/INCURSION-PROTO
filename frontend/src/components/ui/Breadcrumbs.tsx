@@ -13,7 +13,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="Breadcrumbs" className="ns-breadcrumb text-xs text-[#69737D] mb-3">
+    <nav aria-label="Breadcrumbs" className="ns-breadcrumb text-sm text-[#69737D] mb-3">
       <ol>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;

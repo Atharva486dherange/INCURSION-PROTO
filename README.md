@@ -4,6 +4,14 @@ An independent scheme discovery and application-readiness prototype for INCURSIO
 
 NagrikSetu provides informational screening. The relevant government authority makes all eligibility and benefit decisions. The app cannot issue certificates or submit applications. Confirm current rules and application windows on the linked official portals.
 
+## Try the Round 2 demo
+
+Run `python scripts/preview_round2.py` from this directory with Python 3.12 or newer. Open [GW-2 on this computer](http://127.0.0.1:8791/INCURSION-PROTO/#/demo) in a current desktop browser. This preview serves the included Pages build over loopback. It needs no database setup, payment, AI key or external service. Allow time for the local Python worker to start. Press Ctrl+C in the terminal to stop the preview.
+
+Choose **Open farmer scenario**, open the first possible match and select **Open checklist**. Mark the five fictional records ready, check readiness and download a PDF. Try the incomplete and conflicting scenarios next. Use only synthetic answers. Signing out keeps the profile in this tab. A shared tab is unsuitable for private use.
+
+See [project details, dataset and measurements](docs/ROUND_2.md), the [four-minute demo guide](docs/DEMO_SCRIPT.md), and [Indian guidance and release limits](docs/SECURITY_AND_PRIVACY.md).
+
 ## What works
 
 - Search and browse the source-linked catalogue by category, department or government level.
@@ -81,7 +89,7 @@ The shared catalogue lives in `backend/app/catalogue.json`. Each record includes
 
 ## GitHub Pages
 
-The root index.html and pages-assets/ contain the generated site for the repository's branch-based Pages publishing mode. After changing frontend code, regenerate and commit them from frontend/.
+The root index.html and pages-assets/ contain the generated site for the repository's branch-based Pages publishing mode. After changing the frontend, catalogue or backend, rebuild the static copy from frontend/. This command writes local assets only.
 
     npm run build:pages
 
@@ -89,6 +97,6 @@ The build targets /INCURSION-PROTO/ and uses hash-based navigation so page refre
 
 The Pages build runs the same FastAPI application in a dedicated browser worker using Pyodide and a tab-local SQLite database. The first interactive visit downloads approximately 22 MB. The published site uses multilingual catalogue templates for SetuAI. Local model inference requires the native FastAPI service and Ollama on the same machine.
 
-See [Pages runtime](docs/PAGES_RUNTIME.md) for build details, [SetuAI setup](docs/SETUAI.md) for Gemma, and the [illustrated walkthrough](docs/nagriksetu-walkthrough.mp4). The walkthrough uses synthetic cases and actual catalogue evaluations.
+See [Pages runtime](docs/PAGES_RUNTIME.md) and [SetuAI setup](docs/SETUAI.md). The short [original walkthrough](docs/nagriksetu-walkthrough.mp4) predates this revision. Use the separate Round 2 video for submission.
 
-The submission site is [NagrikSetu on GitHub Pages](https://atharva486dherange.github.io/INCURSION-PROTO/). The judge route is available from the site’s menu and at [Judge demo](https://atharva486dherange.github.io/INCURSION-PROTO/#/demo).
+The repository is configured for the Pages path `/INCURSION-PROTO/#/demo`. Verify the public site, video and repository in a signed-out browser after authorized publication. The local preview URL cannot be submitted as a public link.

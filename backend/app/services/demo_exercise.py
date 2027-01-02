@@ -1,6 +1,10 @@
-"""Known-outcome synthetic acceptance exercise, separate from the government catalogue."""
+"""Five fictional teaching examples, plus measured synthetic catalogue regressions."""
 
+from app.catalogue import FOLLOW_UP_KEYS, SCHEMES
+from app.schemas.journey import JourneyInput
+from app.services.demo_profiles import CHECKLISTS, PROFILES, passing_profile
 from app.services.document_graph import preparation_order
+from app.services.journey import evaluate
 from app.services.rule_engine import Predicate, Rule, Status, aggregate
 
 DEMO_DOCUMENTS = {
@@ -24,12 +28,52 @@ NEXT = {
 }
 
 
+def catalogue_metrics() -> dict:
+    matches = handled = listed = expected_count = 0
+    ordered = True
+    for slug, (_, _, mismatch) in PROFILES.items():
+        scheme = SCHEMES[slug]
+        profile = passing_profile(slug)
+        match = evaluate(scheme, JourneyInput(**profile), False)
+        matches += match.candidate_status == "POTENTIAL_MATCH"
+        expected = [f"doc-{key}" for key in CHECKLISTS[slug].split()]
+        expected_count += len(expected)
+        listed += len(set(expected).intersection(match.ordered_documents))
+        ordered &= match.ordered_documents == expected and not match.conditional_documents
+
+        # Change one labelled fact, then withhold that same fact.
+        (field, value), = mismatch.items()
+        answers = profile["answers"] if field in FOLLOW_UP_KEYS else profile
+        answers[field] = value
+        failed = evaluate(scheme, JourneyInput(**profile), False)
+        matches += failed.candidate_status == "NOT_A_MATCH_BASED_ON_KNOWN_FACTS"
+        del answers[field]
+        partial = evaluate(scheme, JourneyInput(**profile), False)
+        handled += partial.candidate_status == "MORE_INFORMATION_REQUIRED" and any(
+            row.status == Status.UNKNOWN and row.follow_up_field == field and row.follow_up
+            for row in partial.results
+        )
+
+    slug = "mh-sanjay-gandhi"
+    conflict = evaluate(SCHEMES[slug], JourneyInput(**passing_profile(slug)), True)
+    handled += (
+        conflict.candidate_status == "MANUAL_REVIEW"
+        and conflict.aggregate_status == "MANUAL_REVIEW_REQUIRED"
+        and any(row.status == Status.MANUAL_REVIEW and row.follow_up_field == "annualHouseholdIncome" and row.follow_up
+                for row in conflict.results)
+    )
+    return {
+        "eligibility_accuracy": {"passed": matches, "total": len(PROFILES) * 2},
+        "checklist_completeness": {"passed": listed, "total": expected_count, "order_passed": ordered},
+        "uncertainty_handling": {"passed": handled, "total": len(PROFILES) + 1},
+    }
+
+
 def run_demo_exercise() -> dict:
     # This checked dependency and the rule below belong only to a fictional test exercise.
     edges = [{"prerequisite": "profile", "target": "proof",
               "verification_status": "VERIFIED", "source_document_id": "synthetic-exercise-v1"}]
     order = preparation_order(list(DEMO_DOCUMENTS), edges)
-    ordered_checks = ["profile", "proof"]
     scenarios = []
     for key, label, resident, evidence, conflict, expected_status, expected_outcome in CASES:
         facts = {"resident": resident, "residence_certificate": evidence}
@@ -47,17 +91,4 @@ def run_demo_exercise() -> dict:
             ],
         })
 
-    def outcome_matches(row: dict) -> bool:
-        return row["status"] == row["expected_status"] and row["outcome"] == row["expected_outcome"]
-
-    known = [row for row in scenarios if row["id"] in {"complete", "different"}]
-    uncertain = [row for row in scenarios if row["id"] not in {"complete", "different"}]
-    return {
-        "scenarios": scenarios,
-        "eligibility_accuracy": {"passed": sum(map(outcome_matches, known)), "total": len(known)},
-        "checklist_completeness": {
-            "passed": sum(item in order for item in ordered_checks), "total": len(ordered_checks),
-            "order_passed": order == ordered_checks,
-        },
-        "uncertainty_handling": {"passed": sum(map(outcome_matches, uncertain)), "total": len(uncertain)},
-    }
+    return {"scenarios": scenarios, **catalogue_metrics()}

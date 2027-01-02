@@ -23,7 +23,9 @@ const typedLabels: Record<string, string> = {
 };
 
 export function assignAnswer(profile: CitizenProfileInput, key: string, value: string): CitizenProfileInput {
-  const next = { ...profile, answers: { ...profile.answers } };
+  const unsureFields = (profile.unsureFields ?? []).filter((field) => field !== key);
+  if (value === "unknown") unsureFields.push(key);
+  const next = { ...profile, answers: { ...profile.answers }, unsureFields };
   if (key === "ageYears") return { ...next, ageYears: value === "" || value === "unknown" ? null : Number(value), ageUnknown: value === "" || value === "unknown" };
   if (key === "state") return { ...next, state: value as CitizenProfileInput["state"] };
   if (key === "categoryGroup") return { ...next, categoryGroup: value === "unknown" ? "" : value, categoryUnknown: value === "unknown" };
@@ -84,7 +86,7 @@ export function SchemeQuestions({ scheme }: { scheme: SchemeDetail }) {
         <div><p className="section-kicker">Eligibility finder</p><h2 id="scheme-questions">Check your answers</h2></div>
         <ChevronDown size={21} aria-hidden="true" />
       </div>
-      <p className="muted">Answer the questions for this scheme. Choose “I don’t know” whenever you are unsure.</p>
+      <p className="muted">Use synthetic answers only. Choose “I don’t know” or leave a number blank if you are unsure.</p>
       <form onSubmit={(event) => { event.preventDefault(); setProfile(draft, true); setSaved(true); }}>
         <div className="question-grid">
           {visible.map(([key, label]) => {

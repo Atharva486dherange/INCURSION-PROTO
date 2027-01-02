@@ -1,3 +1,4 @@
+import { ScholarshipGuide } from "../pages/ScholarshipGuide";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
@@ -67,6 +68,7 @@ function ProfileRoutes() {
           <Route path="/schemes" element={<SchemeDiscoveryPage />} />
           <Route path="/schemes/:slug" element={<RequireProfile><SchemeDetailsPage /></RequireProfile>} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/scholarship-guide" element={<ScholarshipGuide />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

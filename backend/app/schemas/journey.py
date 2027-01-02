@@ -1,12 +1,12 @@
 """Allowlisted inputs and outputs for preliminary scheme checks."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator, model_validator
 
-from app.catalogue import DOCUMENT_IDS, FOLLOW_UP_KEYS, PROFILE_KEYS, PROFILE_KEYS
+from app.catalogue import DOCUMENT_IDS, FOLLOW_UP_KEYS, PROFILE_KEYS
 from app.services.rule_engine import Status
 
 Evidence = Literal["AVAILABLE", "NOT_AVAILABLE", "IN_PROGRESS", "NEED_HELP", "NOT_REQUESTED"]
@@ -37,7 +37,6 @@ class JourneyInput(BaseModel):
     incomeTaxPayerInHousehold: StrictBool | None = None
     hasEligibleBankAccount: StrictBool | None = None
     unsure_fields: list[str] = Field(default_factory=list, max_length=180)
-    unsure_fields: list[str] = Field(default_factory=list, max_length=180)
     answers: dict[str, StrictBool] = Field(default_factory=dict, max_length=180)
     document_states: dict[str, Evidence] = Field(default_factory=dict, max_length=200)
     conflict_sample: Literal["income"] | None = None
@@ -50,10 +49,6 @@ class JourneyInput(BaseModel):
         if any(self.answers.get(key) is not None or getattr(self, key, None) is not None
                for key in self.unsure_fields):
             raise ValueError("An uncertain answer must be left unknown")
-        if set(self.unsure_fields) - FOLLOW_UP_KEYS - PROFILE_KEYS:
-            raise ValueError("Unsupported uncertainty field")
-        if any(self.answers.get(key) is not None or getattr(self, key, None) is not None for key in self.unsure_fields):
-            raise ValueError("Uncertain answers must remain unknown")
         if self.answers.keys() - FOLLOW_UP_KEYS:
             raise ValueError("Unsupported follow-up answer")
         if self.document_states.keys() - DOCUMENT_IDS:
@@ -107,7 +102,14 @@ class SchemeEvaluation(BaseModel):
     documents_ready: bool = False
 
 
+def as_utc(value: datetime) -> datetime:
+    # SQLite drops zone information on retrieval. All writes use UTC.
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
 class ConflictView(BaseModel):
+    _dates = field_validator("source_a_date", "source_b_date")(as_utc)
+
     id: UUID
     value_a: float
     value_b: float

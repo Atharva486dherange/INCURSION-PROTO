@@ -32,20 +32,12 @@ RULES = {
     for scheme in CATALOGUE
 }
 
-TYPED_PROMPTS = {
-    "ageYears": "How old is the applicant in completed years?",
-    "state": "Which state does the applicant live in?",
-    "categoryGroup": "What is the applicant’s social category?",
-    "annualHouseholdIncome": "What is the household’s total annual income in rupees?",
-    "parentAnnualIncome": "What is the parent or guardian’s annual income in rupees?",
-}
-
 TYPED_QUESTIONS = {
     "ageYears": "How old is the applicant in completed years?",
     "state": "Does the applicant live in Maharashtra or another state?",
     "categoryGroup": "What is the applicant’s social category?",
-    "annualHouseholdIncome": "What is the annual household income?",
-    "parentAnnualIncome": "What is the annual parent or guardian income?",
+    "annualHouseholdIncome": "What is the household’s total annual income in rupees?",
+    "parentAnnualIncome": "What is the parent or guardian’s annual income in rupees?",
 }
 
 EXPLANATIONS = {
@@ -113,23 +105,24 @@ def evaluate(scheme: dict, profile: JourneyInput, unresolved: bool) -> SchemeEva
         if status in {Status.PASS, Status.FAIL, Status.NEEDS_EVIDENCE} and answers.get(field) in raw.get("reviewValues", []):
             status = Status.MANUAL_REVIEW
         explanation = EXPLANATIONS[status]
-        if status is Status.MANUAL_REVIEW and field in conflicts:
+        question_field = prompt = None
+        if status is Status.MANUAL_REVIEW and field in conflicts and raw.get("incomeBasis") != "parent":
             explanation = "The income records disagree. Resolve the conflict before relying on this check."
-        question_field = "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else field
-        if trigger_unknown:
-            question_field = raw["appliesWhen"]["field"]
-        field_for_question = "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else field
-        prompt = raw["appliesWhen"].get("question") if trigger_unknown else raw.get("question")
-        prompt = prompt or TYPED_QUESTIONS.get(field_for_question)
-        prompt = prompt or TYPED_PROMPTS.get(question_field)
+            question_field = field
+            prompt = "Which household income is correct? Review both amounts, enter a correction or leave it unresolved."
+        elif status is Status.UNKNOWN:
+            question_field = "parentAnnualIncome" if raw.get("incomeBasis") == "parent" else field
+            if trigger_unknown:
+                question_field = raw["appliesWhen"]["field"]
+            prompt = (raw["appliesWhen"] if trigger_unknown else raw).get("question")
+            prompt = prompt or TYPED_QUESTIONS.get(question_field) or f"Check {label.lower()}."
         source = sources[raw["sourceRef"]]
         results.append(RuleResult(
             rule_id=f'{version_id}:{raw["code"]}', scheme_version_id=version_id,
             source_document_id=source["sourceId"], code=raw["code"], label=label,
             expected_condition=raw["expectedCondition"], status=status, input_snapshot=snapshot,
             explanation=explanation, source_url=source["officialUrl"],
-            follow_up_field=question_field if status is Status.UNKNOWN else None,
-            follow_up=(prompt or f"Check {label.lower()}.") if status is Status.UNKNOWN else None,
+            follow_up_field=question_field, follow_up=prompt,
             evaluated_at=evaluated_at,
         ))
     ordered, conditional, ready = documents(scheme, facts)

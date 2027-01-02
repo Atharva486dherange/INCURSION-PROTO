@@ -10,8 +10,8 @@ function auditActionLabel(action: string): string {
   const labels: Record<string, string> = {
     CONFLICT_DETECTED: "Difference found",
     CONFLICT_TRIGGERED: "Sample difference loaded",
-    CONFLICT_CONFIRM_A: "Confirmed Value A",
-    CONFLICT_CONFIRM_B: "Confirmed Value B",
+    CONFLICT_CONFIRM_A: "Confirmed value A",
+    CONFLICT_CONFIRM_B: "Confirmed value B",
     CONFLICT_CORRECTED_VALUE: "Corrected amount saved",
     CONFLICT_KEEP_UNRESOLVED: "Left for review",
     DEMO_PROFILE_LOADED: "Demo profile loaded",
@@ -21,7 +21,7 @@ function auditActionLabel(action: string): string {
   return labels[action] ?? action.replaceAll("_", " ").toLocaleLowerCase();
 }
 
-export function ConflictWorkbench() {
+export function ConflictWorkbench({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const { conflicts, auditEvents, resolveConflict, triggerSeededConflict, syncStatus, retrySync } = useCaseProfile();
   const [selectedActionById, setSelectedActionById] = useState<
     Record<string, ConflictResolutionAction | "">
@@ -61,14 +61,14 @@ export function ConflictWorkbench() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs sm:text-sm text-[#5B6875] m-0">
-          Both values are preserved with source provenance. Choose explicitly or mark for manual review.
+        <p className="text-sm text-[#5B6875] m-0">
+          Both values and their sources stay in the case history. You can leave a disagreement open for review.
         </p>
 
         <button
           type="button"
           onClick={triggerSeededConflict}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[#CBD5E1] text-[#18344F] bg-white rounded-sm hover:bg-[#F8FAFC] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#CBD5E1] text-[#18344F] bg-white rounded-sm hover:bg-[#F8FAFC] cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Load sample conflict</span>
@@ -82,7 +82,7 @@ export function ConflictWorkbench() {
         </p>
       )}
       {conflicts.length === 0 && syncStatus !== "ready" ? null : conflicts.length === 0 ? (
-        <AlertBanner variant="success" title="No Conflicts Detected">
+        <AlertBanner variant="success" title="No conflicts detected">
           No conflicting sample records are attached to this case.
         </AlertBanner>
       ) : (
@@ -107,13 +107,13 @@ export function ConflictWorkbench() {
                       <CheckCircle2 className="w-6 h-6 text-[#168447] shrink-0 mt-0.5" aria-hidden="true" />
                     )}
                     <div className="space-y-1">
-                      <h3 id={`conflict-heading-${conflict.id}`} className="text-base font-bold text-[#18344F] m-0">
-                        We found different information
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#334155] m-0">
+                      <Heading id={`conflict-heading-${conflict.id}`} className="text-[#18344F] m-0">
+                        {isUnresolved ? "We found different information" : "Income decision saved"}
+                      </Heading>
+                      <p className="text-sm text-[#334155] m-0">
                         {conflict.fieldLabel}: shown as <strong>{conflict.valueA}</strong> ({conflict.sourceA} ·{" "}
                         {conflict.sourceADate}) and <strong>{conflict.valueB}</strong> ({conflict.sourceB} ·{" "}
-                        {conflict.sourceBDate}). Please confirm which one is correct.
+                        {conflict.sourceBDate}).{isUnresolved && " Please confirm which one is correct."}
                       </p>
                     </div>
                   </div>
@@ -122,8 +122,8 @@ export function ConflictWorkbench() {
                   </div>
                 </div>
 
-                {/* Unselected Radio Cards matching Panel 7 (never auto-selected) */}
-                <fieldset disabled={syncStatus !== "ready" || !isUnresolved} className="border-0 p-0 m-0 space-y-2.5">
+                {isUnresolved ? <>
+                <fieldset disabled={syncStatus !== "ready"} className="border-0 p-0 m-0 space-y-2.5">
                   <legend className="sr-only">Choose how to handle {conflict.fieldLabel}</legend>
 
                   <label
@@ -133,7 +133,7 @@ export function ConflictWorkbench() {
                         : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
                     }`}
                   >
-                    <span className="flex items-center gap-3 text-sm text-[#18344F]">
+                    <span className="flex items-center gap-3 text-[#18344F]">
                       <input
                         type="radio"
                         name={`conflict-choice-${conflict.id}`}
@@ -149,9 +149,9 @@ export function ConflictWorkbench() {
                     <button
                       type="button"
                       onClick={() => resolveConflict(conflict.id, "CONFIRM_A", null)}
-                      className="text-xs font-semibold text-[#18344F] underline bg-transparent border-0 cursor-pointer shrink-0"
+                      className="text-[#18344F] underline bg-transparent border-0 cursor-pointer shrink-0"
                     >
-                      Confirm Value A ({conflict.valueA})
+                      Confirm value A ({conflict.valueA})
                     </button>
                   </label>
 
@@ -162,7 +162,7 @@ export function ConflictWorkbench() {
                         : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
                     }`}
                   >
-                    <span className="flex items-center gap-3 text-sm text-[#18344F]">
+                    <span className="flex items-center gap-3 text-[#18344F]">
                       <input
                         type="radio"
                         name={`conflict-choice-${conflict.id}`}
@@ -178,9 +178,9 @@ export function ConflictWorkbench() {
                     <button
                       type="button"
                       onClick={() => resolveConflict(conflict.id, "CONFIRM_B", null)}
-                      className="text-xs font-semibold text-[#168447] underline bg-transparent border-0 cursor-pointer shrink-0"
+                      className="text-[#168447] underline bg-transparent border-0 cursor-pointer shrink-0"
                     >
-                      Confirm Value B ({conflict.valueB})
+                      Confirm value B ({conflict.valueB})
                     </button>
                   </label>
 
@@ -191,7 +191,7 @@ export function ConflictWorkbench() {
                         : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
                     }`}
                   >
-                    <span className="flex items-center gap-3 text-sm text-[#18344F]">
+                    <span className="flex items-center gap-3 text-[#18344F]">
                       <input
                         type="radio"
                         name={`conflict-choice-${conflict.id}`}
@@ -217,7 +217,7 @@ export function ConflictWorkbench() {
                           onChange={(e) =>
                             setCorrectedInputs((prev) => ({ ...prev, [conflict.id]: e.target.value }))
                           }
-                          className="ns-input w-full px-3 py-1.5 text-sm bg-white"
+                          className="ns-input w-full px-3 py-1.5 bg-white"
                         />
                       </div>
                     )}
@@ -239,38 +239,37 @@ export function ConflictWorkbench() {
                       }
                       className="w-4 h-4 accent-[#168447]"
                     />
-                    <span className="text-sm text-[#18344F]">Keep unresolved / flag for manual review</span>
+                    <span className="text-[#18344F]">Keep unresolved / flag for manual review</span>
                   </label>
                 </fieldset>
 
                 {errorById[conflict.id] && (
-                  <p role="alert" className="text-xs font-medium text-[#B42318] m-0">
+                  <p role="alert" className="text-sm font-medium text-[#B42318] m-0">
                     {errorById[conflict.id]}
                   </p>
                 )}
 
                 {/* Soft Blue Footer Banner + Continue Action matching Panel 7 */}
-                <div className="bg-[#EDF5FB] border border-[#D1E3F0] rounded-sm px-4 py-3 flex items-center gap-2 text-xs sm:text-sm text-[#18344F]">
+                <div className="bg-[#EDF5FB] border border-[#D1E3F0] rounded-sm px-4 py-3 flex items-center gap-2 text-sm text-[#18344F]">
                   <Info className="w-4 h-4 text-[#1E4E79] shrink-0" aria-hidden="true" />
-                  <span>This helps us verify your eligibility correctly.</span>
+                  <span>A decision updates the affected checks. You can also defer it.</span>
                 </div>
-
-                {conflict.resolvedValue && (
-                  <p className="text-xs text-[#253746] bg-[#ECF7F1] border border-[#CFE8D9] px-3 py-2 rounded-sm m-0">
-                    <strong>Latest Recorded Decision:</strong> {conflict.resolvedValue} ({conflict.resolvedAtIst})
-                  </p>
-                )}
 
                 <div className="flex justify-end pt-1">
                   <button
                     type="button"
-                    disabled={syncStatus !== "ready" || !isUnresolved}
+                    disabled={syncStatus !== "ready"}
                     onClick={() => handleContinueResolution(conflict.id)}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold bg-[#168447] hover:bg-[#116B3A] text-white rounded-sm cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#168447] hover:bg-[#116B3A] text-white rounded-sm cursor-pointer"
                   >
-                    <span>Confirm Selection</span>
+                    <span>Confirm selection</span>
                   </button>
                 </div>
+                </> : (
+                  <p className="text-sm bg-[#ECF7F1] px-3 py-2 rounded-sm">
+                    <strong>Confirmed annual income</strong> {conflict.resolvedValue}
+                  </p>
+                )}
               </section>
             );
           })}
@@ -279,15 +278,15 @@ export function ConflictWorkbench() {
 
       {/* Immutable Audit Trail */}
       <section aria-labelledby="audit-trail-heading" className="space-y-2">
-        <h3 id="audit-trail-heading" className="text-sm font-bold text-[#18344F] flex items-center gap-1.5 m-0">
+        <Heading id="audit-trail-heading" className="text-[#18344F] flex items-center gap-1.5 m-0">
           <History className="w-4 h-4" aria-hidden="true" />
-          <span>Audit Trail (Append-Only Changes)</span>
-        </h3>
+          <span>Audit trail (append-only changes)</span>
+        </Heading>
 
         <div className="ns-table-wrapper" tabIndex={0} role="region" aria-labelledby="audit-trail-heading">
-          <table className="text-xs">
+          <table className="text-sm">
             <thead>
-              <tr className="bg-[#EEF2F6] border-b border-[#E2E8F0] uppercase text-[#5B6875]">
+              <tr className="bg-[#EEF2F6] border-b border-[#E2E8F0] text-[#5B6875]">
                 <th scope="col" className="py-2 px-3 font-semibold">Timestamp (IST)</th>
                 <th scope="col" className="py-2 px-3 font-semibold">Actor</th>
                 <th scope="col" className="py-2 px-3 font-semibold">Action</th>
@@ -299,7 +298,7 @@ export function ConflictWorkbench() {
               {auditEvents.map((evt) => (
                 <tr key={evt.id}>
                   <td className="py-2 px-3 whitespace-nowrap text-[#5B6875]">{evt.timestampIst}</td>
-                  <td className="py-2 px-3 font-semibold">{evt.actor === "SYSTEM" ? "System" : evt.actor}</td>
+                  <td className="py-2 px-3">{evt.actor === "SYSTEM" ? "System" : evt.actor}</td>
                   <td className="py-2 px-3">{auditActionLabel(evt.action)}</td>
                   <td className="py-2 px-3 text-[#5B6875]">{evt.previousValue}</td>
                   <td className="py-2 px-3 text-[#18344F] font-medium">

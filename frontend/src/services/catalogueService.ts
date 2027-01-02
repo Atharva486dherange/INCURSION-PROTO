@@ -203,7 +203,7 @@ export function extractProfileUnknowns(profile: CitizenProfileInput): ProfileUnk
     items.push({
       fieldKey: "admittedThroughCap",
       label: "CAP Admission Route",
-      step: 3,
+      step: 2,
       impactNote: "Some student schemes may ask how you were admitted.",
     });
   }
@@ -211,7 +211,7 @@ export function extractProfileUnknowns(profile: CitizenProfileInput): ProfileUnk
     items.push({
       fieldKey: "incomeCertificateStatus",
       label: "Income Certificate Availability",
-      step: 3,
+      step: 2,
       impactNote: "Some income conditions need documentary proof.",
     });
   }
@@ -226,7 +226,7 @@ export function extractProfileWarnings(profile: CitizenProfileInput): ProfileWar
       id: "consent-missing",
       severity: "warning",
       title: "Please confirm these answers are okay to use",
-      detail: "Confirm that the profile uses sample information or details entered with the applicant's consent.",
+      detail: "Use only fictional answers in this demo profile.",
       step: 1,
     });
   }
@@ -251,7 +251,7 @@ export function extractProfileWarnings(profile: CitizenProfileInput): ProfileWar
       severity: "warning",
       title: "Income proof has not been confirmed",
       detail: "Some income conditions may need a certificate even when you have entered an estimate.",
-      step: 3,
+      step: 2,
     });
   }
 

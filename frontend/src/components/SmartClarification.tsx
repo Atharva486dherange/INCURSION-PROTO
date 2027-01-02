@@ -1,19 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useCaseProfile } from "../app/CaseContext";
-import { browserRequest } from "../lib/browserApi";
-import { usesBrowserApi } from "../lib/api";
+import { request } from "../lib/api";
 import { assignAnswer } from "./SchemeQuestions";
 import { CATEGORY_OPTIONS } from "../services/catalogueService";
 
 interface Question { field: string; prompt: string; schemes: string[]; rules: string[] }
 async function getQuestions(id: string, schemes: string[]): Promise<Question[]> {
-  const path = `/api/cases/${id}/preparation`;
-  const body = { schemes };
-  const response = usesBrowserApi ? await browserRequest(path, "POST", body) :
-    await fetch((import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "") + path,
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!response.ok) throw new Error("Questions unavailable");
+  const response = await request(`/api/cases/${id}/preparation`, "POST", { schemes });
   return (await response.json() as { questions: Question[] }).questions;
 }
 
@@ -28,11 +22,7 @@ export function SmartClarification() {
   const next = query.data?.[0];
   function save(value: string) {
     if (!next) return;
-    const updated = assignAnswer(profile, next.field, value);
-    updated.unsureFields = value === "unknown"
-      ? [...new Set([...(profile.unsureFields ?? []), next.field])]
-      : (profile.unsureFields ?? []).filter((key) => key !== next.field);
-    setProfile(updated, true);
+    setProfile(assignAnswer(profile, next.field, value), true);
     setAnswer("");
   }
   const numeric = next && ["ageYears", "annualHouseholdIncome", "parentAnnualIncome"].includes(next.field);

@@ -1,0 +1,106 @@
+/* Shared page edges keep the masthead, directory and footer on one grid. */
+:root {
+  --portal-gutter: clamp(1rem, 2.25vw, 2.5rem);
+  --portal-width: min(calc(100% - 2 * var(--portal-gutter)), 104rem);
+}
+html:not([data-theme="dark"]) {
+  --ink: #1c3957;
+  --action: #0e4d92;
+  --paper: #fff;
+  --cream: #edf3f8;
+  --soft: #eef3f7;
+  --rule: #c8d4df;
+  --body-copy: #374b5c;
+  --ns-navy: #1c3957;
+  --ns-green: #0e4d92;
+  --ns-green-dark: #123d60;
+}
+.portal-width, .scheme-stats.portal-width { width: var(--portal-width); max-width: none; }
+.service-page { width: var(--portal-width); max-width: none; padding-inline: 0; }
+.portal-head { border-block-start: 4px solid #1c3957; }
+html:not([data-theme="dark"]) :is(.guides, .guides.guide-2) { --hero-base: var(--cream); }
+html:not([data-theme="dark"]) :is(.guide-links a.primary-action, .dashboard-link) { background: var(--action); color: white; }
+html:not([data-theme="dark"]) .portal-footer { background: #172f48; }
+html:not([data-theme="dark"]) .scheme-stats a { color: var(--ink); background: var(--soft); }
+html:not([data-theme="dark"]) .explore [role=tab][aria-selected=true] { color: var(--ink); background: #e4edf5; }
+.scheme-stats { gap: 1px; border: 1px solid var(--rule); background: var(--rule); margin-block: 1rem 1.5rem; }
+.scheme-stats a, .explore [role=tab], .guide-links a.primary-action, .dashboard-link { border-radius: .25rem; }
+.explore { text-align: start; padding-bottom: 2rem; }
+.explore [role=tablist] { justify-content: flex-start; margin-inline: 0; gap: .25rem; }
+.explore [role=tab][aria-selected=true] { box-shadow: inset 0 -3px var(--action); }
+.explore #browse-section-heading { margin-block: 1.25rem .75rem; }
+.category-matrix, .audience-matrix, .department-directory { max-width: none; }
+@media (min-width: 761px) {
+  .guides .portal-width { min-height: clamp(19rem, 24vw, 23rem); }
+  .scheme-stats a { justify-content: flex-start; padding: 1rem 1.25rem; }
+  .category-matrix, .audience-matrix { gap: 0 1.5rem; }
+  .category-matrix button, .audience-matrix > * {
+    display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); grid-template-rows: auto auto;
+    gap: .125rem .875rem; padding: .875rem .25rem; align-content: center;
+    border-radius: 0; border-bottom: 1px solid var(--rule); text-align: start;
+  }
+  :is(.category-matrix button, .audience-matrix > *) > svg { grid-column: 1; grid-row: 1 / 3; width: 3.5rem; height: 3.5rem; margin: 0; }
+  :is(.category-matrix button, .audience-matrix > *) > strong { grid-column: 2; grid-row: 1; align-self: end; }
+  :is(.category-matrix button, .audience-matrix > *) > span { grid-column: 2; grid-row: 2; align-self: start; }
+}
+@media (max-width: 760px) {
+  .guides .portal-width { width: 100%; }
+  .guides .guide-content { width: var(--portal-width); }
+  .explore [role=tablist] { flex-wrap: wrap; }
+}
+
+.service-navigation { display: none; }
+@media (min-width: 64rem) {
+  .service-navigation { display: block; background: #1c3957; color: #fff; }
+  .service-navigation .portal-width { display: flex; flex-wrap: wrap; align-items: stretch; }
+  .service-navigation a { display: flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-bottom: 3px solid transparent; color: inherit; }
+  .service-navigation a:first-child { padding-inline-start: .5rem; }
+  .service-navigation a:hover, .service-navigation a[aria-current=page] { background: #102e49; border-bottom-color: #fead29; }
+  .service-navigation a:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+  html { scroll-padding-top: 9rem; }
+}
+@media print { .service-navigation { display: none; } }
+
+/* The directory is the main working area; jurisdiction is its persistent index. */
+.service-directory { display: grid; grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 2vw, 2rem); margin-block: 1.5rem; }
+.jurisdiction-list { border: 1px solid var(--rule); background: var(--panel); }
+.jurisdiction-list h2 { background: #1c3957; color: white; font-size: 1.125rem; padding: .625rem 1rem; }
+.jurisdiction-list a { display: flex; justify-content: space-between; gap: .75rem; padding: .7rem 1rem; border-top: 1px solid var(--rule); color: var(--ink); }
+.jurisdiction-list a:hover { text-decoration: underline; }
+.jurisdiction-list strong { font-variant-numeric: tabular-nums; }
+.service-directory .explore { min-width: 0; padding: 0; }
+.service-directory .category-matrix { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 2rem; }
+.service-directory .category-matrix button { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: .5rem; border-bottom: 1px solid var(--rule); border-radius: 0; padding: .75rem .25rem; text-align: start; }
+.service-directory .category-matrix strong { align-self: auto; color: var(--action); text-decoration: underline; text-underline-offset: .18em; }
+.service-directory .category-matrix span { align-self: auto; white-space: nowrap; color: var(--body-copy); }
+.home .guides { background: var(--panel); border-bottom: 1px solid var(--rule); }
+.home .guides .portal-width { display: grid; grid-template-columns: 1fr minmax(16rem,32%); gap: 2rem; padding-block: 1rem; min-height: 0; }
+.home .guides .guide-content { width: auto; padding: .25rem 0; }
+.home .guides .guide-photo { position: relative; inset: auto; width: 100%; height: 100%; min-height: 11rem; margin: 0; }
+.home .guides .guide-photo .guide-art { width: 100%; height: 100%; mask-image: none; }
+.home .guide-message h1 { max-width: none; }
+.home .guide-place { color: var(--body-copy); }
+.home .guide-place::before { display: none; }
+.home .guide-links, .home .guides .slide-controls { margin-top: .65rem; }
+.home .guide-links a { min-height: 44px; }
+@media (max-width: 760px) {
+  .service-directory { grid-template-columns: minmax(0,1fr); }
+  .home .guides .portal-width { width: var(--portal-width); grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .home .guides .guide-photo { min-height: 0; height: 9rem; }
+  .service-directory .category-matrix { grid-template-columns: 1fr; }
+}
+
+/* Shared inner-page structure for catalogue records and forms. */
+.service-page .ns-breadcrumb { border-bottom: 1px solid var(--rule); padding-block: .375rem .625rem; margin-bottom: 1rem; }
+.service-page .directory-mast { padding: .75rem 1rem; border-inline-start: 4px solid var(--action); background: var(--panel); }
+.directory-filters { background: var(--panel); border-radius: 0; }
+.directory .result-list { gap: 0; border-block-start: 2px solid var(--action); }
+.directory .scheme-result { grid-template-columns: minmax(0,1fr) auto; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 1rem; }
+.directory .scheme-result h2 a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.directory .scheme-result p { max-inline-size: 72ch; }
+.directory .scheme-result .source-state { background: transparent; padding-inline: 0; color: var(--body-copy); }
+.service-page table th { text-align: start; }
+@media (max-width: 600px) {
+  .directory .scheme-result { grid-template-columns: minmax(0,1fr); }
+  .directory .result-open { grid-column: 1; }
+}

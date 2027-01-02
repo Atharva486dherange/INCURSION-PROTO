@@ -2,8 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useCaseProfile } from "../app/CaseContext";
-import { browserRequest } from "../lib/browserApi";
-import { usesBrowserApi } from "../lib/api";
+import { request } from "../lib/api";
 import { SCHEMES } from "../services/catalogueService";
 import type { EvidenceState } from "../lib/types";
 
@@ -17,13 +16,7 @@ interface Plan {
 }
 
 async function planFor(caseId: string, schemes: string[]): Promise<Plan> {
-  const path = `/api/cases/${caseId}/preparation`;
-  const body = { schemes };
-  const response = usesBrowserApi ? await browserRequest(path, "POST", body) : await fetch(
-    (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "") + path,
-    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
-  );
-  if (!response.ok) throw new Error("Preparation unavailable");
+  const response = await request(`/api/cases/${caseId}/preparation`, "POST", { schemes });
   const plan = await response.json() as Plan;
   if (!Array.isArray(plan.tasks) || !Array.isArray(plan.questions)) throw new Error("Invalid preparation response");
   return plan;
@@ -43,14 +36,9 @@ export function BenefitUnlockMap({ initial }: { initial: string }) {
   async function downloadPassport() {
     if (!serverCaseId) return;
     setDownloadError(false);
-    const path = `/api/cases/${serverCaseId}/passport`;
-    const body = { schemes: selected };
     try {
-      const response = usesBrowserApi ? await browserRequest(path, "POST", body) : await fetch(
-        (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "") + path,
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
-      );
-      if (!response.ok || !response.headers.get("Content-Type")?.startsWith("application/pdf")) throw new Error("PDF unavailable");
+      const response = await request(`/api/cases/${serverCaseId}/passport`, "POST", { schemes: selected });
+      if (!response.headers.get("Content-Type")?.startsWith("application/pdf")) throw new Error("PDF unavailable");
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;

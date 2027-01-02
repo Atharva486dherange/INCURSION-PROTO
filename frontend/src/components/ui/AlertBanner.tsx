@@ -49,7 +49,7 @@ export function AlertBanner({ variant, title, children, action }: AlertBannerPro
           <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${style.iconColor}`} aria-hidden="true" />
           <div className="space-y-0.5 min-w-0">
             <p className="text-sm font-semibold m-0">{title}</p>
-            {children && <div className="text-xs leading-relaxed">{children}</div>}
+            {children && <div className="text-sm">{children}</div>}
           </div>
         </div>
         {action && <div className="shrink-0">{action}</div>}

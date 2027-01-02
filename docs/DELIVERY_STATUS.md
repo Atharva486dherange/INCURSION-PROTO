@@ -20,21 +20,23 @@
 - [x] Inspect desktop and mobile homepage and profile access layouts in the browser.
 - [x] Record the catalogue's review and document-provenance gaps in [the audit](SOURCE_AUDIT.md).
 
-## Verification limits
+## Round 2 local verification · 1 January 2027
 
-The bundled government snapshots require curator review. The exercise uses fictional fixtures and reports measured results for those fixtures. Scheme rules and application windows can change.
+The organizer update allows a team-built myScheme-style catalogue and clearly labelled synthetic examples. The [Round 2 description](ROUND_2.md) gives the metrics, denominators and limitations. The team must still independently validate all 22 scheme snapshots and individual document references before any authoritative use.
 
-The local SQLite flow and production build have been exercised. Docker with live PostgreSQL and external hosting have not been verified in this environment. Desktop homepage and 390-pixel mobile previews of the homepage, finder, directory and checklist were inspected in Chrome. Interaction tests cover navigation, filtering and document progress.
+| Check | Observed |
+| --- | --- |
+| Native backend | 67 tests passed on Python 3.12 using a fresh environment with pinned direct requirements. SQLite migrations 0001 and 0002 applied and Alembic found no further schema changes. |
+| Frontend | 23 tests passed. TypeScript, native Vite build and Pages build succeeded. Vite warns about a large initial bundle. |
+| Packaged API | Tested the actual worker package with synthetic data. Case key enforcement, preparation, conflict decisions, replay, templates, report and passport passed. |
+| Browser | Chromium loaded the bundled Pages files from local disk with remote requests blocked. The farmer journey reached five prepared records and downloaded a two-page PDF. Incomplete, conflicting and student profiles worked. The student result survived reload. Home, demo, directory, checklist, readiness and sources fit a 390 px viewport. |
+| Security | Separate per-case tokens protect stored data. Validation redaction, request limits, development-only API docs and restricted CORS were exercised locally. See [remaining responsibilities](SECURITY_AND_PRIVACY.md). |
+| Docker | Compose configuration accepted a test password and rejected the missing value. The Docker engine was unavailable, so PostgreSQL runtime checks remain open. |
 
-The official event material references separate organizer rule packs and personas that were not available in the workspace. Confirm the final submission timer in the organizer portal.
+No real citizen data, payments or official applications were used. The live model was not exercised in this verification. The optional local model path was checked with controlled test responses. No GitHub publication or external access check is part of these results.
 
-## Competitive upgrade verification
+## Repeat locally
 
-- [x] Run the FastAPI citizen journey in the Pages worker, including conflict resolution and PDF export.
-- [x] Install and verify the official Ollama Windows distribution and Gemma 3 4B model on the local machine.
-- [x] Run SetuAI against a synthetic Maharashtra scholarship in English, Hindi and Marathi.
-- [x] Add SetuGuide transcripts and opt-in speech, shared preparation, ranked questions, recorded replay and multi-scheme passports.
-- [x] Add four judge scenarios, measured validation and an illustrated walkthrough.
-- [x] Run 54 backend tests, 11 frontend tests and the packaged Pages service checks.
+Follow the [README](../README.md). From backend run `python -m pytest -q`, `python -m alembic upgrade head` and `python -m alembic check` against a disposable local SQLite database. From frontend run `npm test`, `npm run build` and `npm run build:pages`. The last command replaces the generated site files. From the root run `python scripts/audit-catalogue.py` and `python scripts/preview_round2.py`.
 
-The local model runs through native FastAPI. The public Pages site uses deterministic multilingual explanations. Remote model inference is unavailable. Browser-based visual verification was blocked by the Windows computer-use URL policy. The published package was checked by downloading and executing the deployed Python files.
+Next review the walkthrough with the team and confirm publication permissions. Verify any eventual submission links separately in a signed-out session.

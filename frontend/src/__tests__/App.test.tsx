@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../app/App";
+import { assignAnswer } from "../components/SchemeQuestions";
 import { SCHEMES, documentPlan, EMPTY_PROFILE } from "../services/catalogueService";
 
 function renderApp(route = "/", signedIn = true) {
@@ -25,13 +26,20 @@ describe("NagrikSetu citizen journeys", () => {
     delete document.documentElement.dataset.theme;
     submitted = {};
     vi.stubGlobal("fetch", vi.fn(async (path: string, init?: RequestInit) => {
+      if (path.includes("/demo/exercise")) return { ok: true, json: async () => ({
+        scenarios: [{ id: "complete", label: "Complete answers", facts: { resident: true, residence_certificate: "AVAILABLE" } }],
+        eligibility_accuracy: { passed: 3, total: 4 },
+        checklist_completeness: { passed: 6, total: 7, order_passed: false },
+        uncertainty_handling: { passed: 1, total: 2 },
+      }) };
       if (path.includes("/preparation")) return { ok: true, json: async () => ({ questions: [], tasks: [] }) };
       if (path.includes("/replay")) return { ok: true, json: async () => [] };
       if (path.includes("/discover")) {
         return { ok: true, json: async () => SCHEMES.map((scheme) => ({
           scheme_slug: scheme.slug, aggregate_status: "MANUAL_REVIEW_REQUIRED",
-          candidate_status: "MORE_INFORMATION_REQUIRED", reason: "Still to check.",
-          results: [], ordered_documents: scheme.requiredDocuments.map((d) => d.id),
+          candidate_status: scheme.slug === "in-pm-kisan" && submitted.ageYears === 42
+            ? "POTENTIAL_MATCH" : "MORE_INFORMATION_REQUIRED", reason: "Still to check.",
+          results: [], ordered_documents: scheme.requiredDocuments.map((d) => d.id).reverse(),
           conditional_documents: [], documents_ready: false,
         })) };
       }
@@ -42,6 +50,55 @@ describe("NagrikSetu citizen journeys", () => {
     }));
   });
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+  it("clears only the answered question when a skipped field is revisited", () => {
+    const profile = { ...EMPTY_PROFILE, unsureFields: ["publicOffice", "ageYears"] };
+    const updated = assignAnswer(profile, "publicOffice", "no");
+    expect(updated.answers.publicOffice).toBe(false);
+    expect(updated.unsureFields).toEqual(["ageYears"]);
+    expect(assignAnswer(updated, "ageYears", "0").unsureFields).toEqual([]);
+    expect(profile.unsureFields).toHaveLength(2);
+  });
+
+  it("opens a synthetic farmer case from home without losing its answers at sign-in", async () => {
+    const user = userEvent.setup();
+    renderApp("/", false);
+    await user.click(screen.getByRole("link", { name: /GW-2 demo/i }));
+    expect(await screen.findByText(/3 of 4 matched/i)).toBeVisible();
+    expect(screen.getByText(/6 of 7 expected items listed. Order differed/i)).toBeVisible();
+    expect(screen.getByText(/1 of 2 handled as expected/i)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Open farmer scenario/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /Explore schemes/i })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: /Possible matches/i })).toBeVisible();
+    const firstMatch = screen.getAllByRole("article")[0];
+    await user.click(within(firstMatch).getByRole("link", { name: /PM-KISAN/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /PM-KISAN/i })).toBeVisible();
+    await waitFor(() => expect(submitted.farmerCultivableLand).toBe(true));
+    expect(submitted.ageYears).toBe(42);
+    expect(submitted.parentAnnualIncome).toBeNull();
+  });
+
+  it("shows the saved decision without inviting a second confirmation", () => {
+    sessionStorage.setItem("nagriksetu_case_v3", JSON.stringify({
+      profile: EMPTY_PROFILE,
+      conflicts: [{ id: "sample", status: "RESOLVED_CONFIRMED_B", resolvedValue: "₹1,80,000" }],
+    }));
+    renderApp("/conflicts");
+    expect(screen.getByText(/RESOLVED .*SOURCE B CONFIRMED/)).toBeVisible();
+    expect(screen.queryAllByRole("radio")).toHaveLength(0);
+    expect(screen.queryByText(/Please confirm which/)).not.toBeInTheDocument();
+    expect(screen.getByText(/₹1,80,000/)).not.toHaveTextContent("()");
+  });
+
+  it("keeps the current profile separate when demonstrating conflicting records", async () => {
+    const user = userEvent.setup();
+    renderApp("/demo");
+    await user.click(screen.getByRole("button", { name: /Open conflicting records scenario/i }));
+    expect(await screen.findByRole("heading", { name: /Review conflicting answers/i })).toBeVisible();
+    await waitFor(() => expect(submitted.conflict_sample).toBe("income"));
+    expect(sessionStorage.getItem("nagriksetu_active_demo_profile_v1")).toBe("2");
+    expect(sessionStorage.getItem("nagriksetu_demo_snapshot_1")).not.toContain("NS-DEMO-014");
+  });
 
   it("lands on home after registration and offers to reopen the scheme", async () => {
     const user = userEvent.setup();
@@ -103,18 +160,14 @@ describe("NagrikSetu citizen journeys", () => {
   });
 
   it("shows the landing page, live catalogue counts and interactive featured guides", async () => {
-    const user = userEvent.setup();
     renderApp();
     expect(screen.getByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();
     const stats = screen.getByRole("navigation", { name: /Maharashtra \/ Central/i });
     expect(within(stats).getByRole("link", { name: /22 Total schemes/i })).toHaveAttribute("href", "/schemes");
     expect(within(stats).getByRole("link", { name: /11 Maharashtra schemes/i })).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /Next slide/i }));
-    expect(screen.getByRole("heading", { name: /Preparing for college/i })).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /Next slide/i }));
-    expect(screen.getByRole("link", { name: /Explore PM-KISAN/i })).toHaveAttribute("href", "/schemes/in-pm-kisan");
-    await user.click(screen.getByRole("button", { name: /Previous slide/i }));
-    expect(screen.getByRole("heading", { name: /Preparing for college/i })).toBeVisible();
+    const banner = screen.getByRole("region", { name: /Featured guides/i });
+    expect(within(banner).queryByRole("button")).toBeNull();
+    expect(within(banner).queryByRole("link", {name: /GW-2 demo/i})).toBeNull();
   });
 
   it("switches browsing tabs and opens department results", async () => {
@@ -170,9 +223,17 @@ describe("NagrikSetu citizen journeys", () => {
     await user.click(screen.getByRole("button", { name: /Check eligibility/i }));
     await waitFor(() => expect(submitted.farmerCultivableLand).toBe(true));
     expect(await screen.findByText("Still to check.")).toBeVisible();
+    expect(screen.getByText("Manual review required")).toBeVisible();
     await user.click(screen.getByRole("link", { name: /Open checklist/i }));
     expect(await screen.findByRole("heading", { name: /Your document checklist/i })).toBeVisible();
     expect(screen.getByLabelText("Selected scheme")).toHaveValue("in-pm-kisan");
+    const scheme = SCHEMES.find((s) => s.slug === "in-pm-kisan")!;
+    expect(screen.getAllByLabelText(/Preparation status for/)[0]).toHaveAccessibleName(
+      "Preparation status for " + scheme.requiredDocuments.at(-1)!.name,
+    );
+    await user.click(screen.getByRole("link", { name: /Check readiness/i }));
+    expect(await screen.findByText("Manual review required")).toBeVisible();
+    expect(screen.getByRole("progressbar", { name: /Document preparation progress/i })).toBeVisible();
   });
 
   it("tracks document progress separately by document and filters ready items", async () => {
@@ -236,5 +297,23 @@ describe("NagrikSetu citizen journeys", () => {
     await user.click(menu);
     await user.click(within(screen.getByRole("navigation", { name: /Menu/i })).getByRole("link", { name: /Explore Schemes/i }));
     expect(await screen.findByRole("heading", { name: /Explore schemes/i })).toBeVisible();
+  });
+
+  it("moves keyboard focus to the requested section without changing the Pages route", async () => {
+    const user = userEvent.setup();
+    renderApp("/help", false);
+    await user.click(screen.getByRole("link", { name: /Skip to main content/i }));
+    expect(screen.getByRole("main")).toHaveFocus();
+    await user.click(screen.getByRole("link", { name: /FAQs/i }));
+    expect(screen.getByRole("region", { name: /Frequently Asked Questions/i })).toHaveFocus();
+    expect(window.location.hash).toBe("");
+  });
+
+  it("reopens the editable profile step for a scheme-specific answer", async () => {
+    const user = userEvent.setup();
+    renderApp("/profile/review");
+    const row = screen.getByRole("row", { name: /CAP Admission Route/i });
+    await user.click(within(row).getByRole("link", { name: /Edit/i }));
+    expect(await screen.findByRole("heading", { name: /Household & background details/i })).toBeVisible();
   });
 });

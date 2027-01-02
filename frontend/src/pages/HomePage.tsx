@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-  ArrowRight, Building2, ChevronDown, CircleHelp, ClipboardList, Compass, Landmark, LibraryBig,
+  ArrowRight, ChevronDown, CircleHelp, ClipboardList, Compass, Landmark,
   Search, X, PersonStanding, HandCoins, Accessibility,
 } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
@@ -48,9 +48,9 @@ function BrowseSchemes() {
   const dialog = useRef<HTMLDialogElement>(null);
   const tabs = [copy.browseTabCategories, copy.browseTabNeeds, text.dept];
   const stats = [
-    { label: text.all, icon: LibraryBig, items: SCHEMES, to: "/schemes" },
-    { label: text.state, icon: Building2, items: SCHEMES.filter((s) => s.jurisdiction === "Maharashtra"), to: "/schemes?jurisdiction=Maharashtra" },
-    { label: text.central, icon: Landmark, items: SCHEMES.filter((s) => s.jurisdiction === "Central"), to: "/schemes?jurisdiction=Central" },
+    { label: text.all, items: SCHEMES, to: "/schemes" },
+    { label: text.state, items: SCHEMES.filter((s) => s.jurisdiction === "Maharashtra"), to: "/schemes?jurisdiction=Maharashtra" },
+    { label: text.central, items: SCHEMES.filter((s) => s.jurisdiction === "Central"), to: "/schemes?jurisdiction=Central" },
   ];
 
   function count(n: number) {
@@ -63,16 +63,15 @@ function BrowseSchemes() {
 
   return (
     <>
-      <nav className="scheme-stats portal-width" aria-label={copy.browseTabJurisdiction}>
-        {stats.map(({ label, icon: Icon, to, items }) => (
+      <div className="service-directory portal-width"><nav className="jurisdiction-list" aria-label={copy.browseTabJurisdiction}>
+        <h2>{{ en: "Scheme directory", hi: "योजना निर्देशिका", mr: "योजना निर्देशिका" }[language]}</h2>
+        {stats.map(({ label, to, items }) => (
           <Link to={to} key={to} aria-label={items.length.toLocaleString(language + "-IN") + " " + label}>
-            <Icon aria-hidden="true" size={32} strokeWidth={1.7} />
-            <span><strong>{items.length.toLocaleString(language + "-IN")}</strong>
-              <span>{label}<ArrowRight aria-hidden="true" size={16} /></span></span>
+            <span>{label}</span><strong>{items.length.toLocaleString(language + "-IN")}</strong>
           </Link>
         ))}
       </nav>
-      <section className="explore portal-width" aria-labelledby="browse-section-heading">
+      <section className="explore" aria-labelledby="browse-section-heading">
         <div role="tablist" aria-label={copy.browseSectionTitle} onKeyDown={(event) => {
           const next = event.key === "ArrowLeft" ? (tab + 2) % 3 : event.key === "ArrowRight" ? (tab + 1) % 3
             : event.key === "Home" ? 0 : event.key === "End" ? 2 : undefined;
@@ -96,7 +95,7 @@ function BrowseSchemes() {
                 const label = topicTitle(category, language);
                 return (
                   <button key={category} aria-haspopup="dialog" onClick={() => open(label, schemes, "/schemes?category=" + encodeURIComponent(category))}>
-                    <TopicArt category={category} />
+
                     <span>{count(schemes.length)}</span>
                     <strong>{label}</strong>
                   </button>
@@ -146,7 +145,7 @@ function BrowseSchemes() {
             {preview.url && <Link className="all-schemes" to={preview.url}>{text.full}<ArrowRight size={17}/></Link>}
           </div>}
         </dialog>
-      </section>
+      </section></div>
     </>
   );
 }

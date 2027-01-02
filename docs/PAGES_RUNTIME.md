@@ -1,6 +1,6 @@
 # FastAPI on GitHub Pages
 
-The submission at [INCURSION-PROTO](https://atharva486dherange.github.io/INCURSION-PROTO/) serves the React application and a lazy-loaded copy of its Python API. A dedicated web worker calls the real FastAPI ASGI application. Pydantic, SQLAlchemy, SQLite, the Python rule engine, NetworkX and ReportLab run in the worker. The case and audit database is local to the tab. Closing the tab or resetting the profile removes the session. Only use synthetic information.
+The local Pages build for INCURSION-PROTO serves the React application and a lazy-loaded copy of its Python API. A dedicated web worker calls the real FastAPI ASGI application. Pydantic, SQLAlchemy, SQLite, the Python rule engine, NetworkX and ReportLab run in the worker. The case and audit database is local to the tab. Signing out retains profile snapshots in session storage. Use a fresh private browser session for each demonstration and close it afterward. Browser session recovery may restore tab data. Only use synthetic information.
 
 The first interactive check needs a modern WebAssembly browser and downloads about 22 MB before caching. Browse and search do not start the checker. With browser storage disabled, the active worker still works but cannot restore its database after reload. The worker cannot reach a visitor's Ollama instance. Its basic explanations use deterministic templates.
 

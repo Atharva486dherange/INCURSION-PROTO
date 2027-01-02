@@ -100,17 +100,22 @@ def test_synthetic_case_ledger_conflict_report(journey_api):
         assert db.scalar(select(func.count()).where(AuditEvent.case_id == UUID(case_id))) == 5
     pdf = client.post(f"{path}/report", params={"slug": slug, "format": "pdf"})
     assert pdf.status_code == 200 and pdf.content.startswith(b"%PDF-")
+    assert b"PublicSans" in pdf.content and b"/FontFile2" in pdf.content
     html = client.post(f"{path}/report", params={"slug": slug, "format": "html"})
+    assert html.text.count("data:font/ttf;base64,") == 2
     assert "independent informational guide" in html.text
+    assert "Manual review required" in html.text
+    assert "Source needs review" in html.text
+    assert "04 Nov 2026, 14:30 IST" in html.text
     assert client.post(f"{path}/discover").status_code == 200
 
 
 def test_organizer_demo_measurements(journey_api):
     client, _ = journey_api
     result = client.get("/api/demo/exercise").json()
-    assert result["eligibility_accuracy"] == {"passed": 2, "total": 2}
-    assert result["checklist_completeness"] == {"passed": 2, "total": 2, "order_passed": True}
-    assert result["uncertainty_handling"] == {"passed": 3, "total": 3}
+    assert result["eligibility_accuracy"] == {"passed": 44, "total": 44}
+    assert result["checklist_completeness"] == {"passed": 94, "total": 94, "order_passed": True}
+    assert result["uncertainty_handling"] == {"passed": 23, "total": 23}
     assert [scenario["status"] for scenario in result["scenarios"]] == [
         "PASS", "FAIL", "UNKNOWN", "NEEDS_EVIDENCE", "MANUAL_REVIEW",
     ]

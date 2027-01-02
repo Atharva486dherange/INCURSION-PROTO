@@ -9,10 +9,10 @@ import { catalogueService, documentPlan, SCHEMES } from "../services/catalogueSe
 
 export function DocumentChecklistPage() {
   const [params, setParams] = useSearchParams();
-  const { profile, documentStates, setDocumentState } = useCaseProfile();
+  const { profile, documentStates, setDocumentState, evaluationBySlug, syncStatus, retrySync } = useCaseProfile();
   const [pendingOnly, setPendingOnly] = useState(false);
   const scheme = catalogueService.getSchemeBySlug(params.get("scheme") ?? SCHEMES[0].slug) ?? SCHEMES[0];
-  const plan = documentPlan(scheme, profile);
+  const plan = documentPlan(scheme, profile, evaluationBySlug[scheme.slug]);
   const ready = plan.filter((doc) => documentStates[doc.id] === "AVAILABLE").length;
   return (
     <div className="checklist-page">
@@ -33,7 +33,9 @@ export function DocumentChecklistPage() {
           <progress value={ready} max={plan.length || 1} aria-label="Document preparation progress"/>
           <label><input type="checkbox" checked={pendingOnly} onChange={(e) => setPendingOnly(e.target.checked)}/> Show remaining only</label>
         </div>
-        <p className="muted">Some items depend on your answers. Mark what you have, and keep documents with you.</p>
+        <p className="muted">Use sample records only. This preparation list needs independent review. Confirm the current requirements with the issuing authority.</p>
+        {syncStatus === "loading" && <p role="status">Updating the checklist…</p>}
+        {syncStatus === "error" && <p role="alert">Showing a catalogue preview. Your changes could not be confirmed. <button className="text-link" onClick={retrySync}>Retry</button></p>}
         <ul className="document-list">
           {plan.filter((doc) => !pendingOnly || documentStates[doc.id] !== "AVAILABLE").map((doc) => (
             <li key={doc.id}>

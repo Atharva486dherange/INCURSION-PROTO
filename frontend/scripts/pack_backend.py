@@ -1,7 +1,7 @@
 """Build the self-contained Pages API from the same FastAPI source tree.
 
 The Pyodide release lock and explicit wheel digests pin every Python dependency.
-Only the named entry point, Python sources and catalogue are copied. No virtual
+Only the named entry point, Python sources, report fonts and catalogue are copied. No virtual
 environments, databases or local configuration are included.
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -82,6 +82,8 @@ def dependencies():
 def application():
     for path in sorted([*SOURCE.rglob("*.py"), SOURCE / "catalogue.json"]):
         yield path.relative_to(SOURCE.parent).as_posix(), path.read_text(encoding="utf-8").encode()
+    for name in ("PublicSans_400Regular.ttf", "PublicSans_600SemiBold.ttf", "LICENSE_FONT"):
+        yield f"app/report_fonts/{name}", (SOURCE / "report_fonts" / name).read_bytes()
     yield "browser_api.py", (SCRIPTS / "browser_api.py").read_text(encoding="utf-8").encode()
 
 

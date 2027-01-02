@@ -31,6 +31,7 @@ export interface PortalCopy {
   heroSubtext: string;
   heroImageAlt: string;
   searchPlaceholder: string;
+  searchHint: string;
   searchButton: string;
   searchExamplesLabel: string;
   searchExamples: { label: string; to: string }[];
@@ -100,25 +101,26 @@ export interface PortalCopy {
 
 const COPY: Record<LanguageCode, PortalCopy> = {
   en: {
-    topNotice: "Independent Citizen Assistance Portal · Not an official government website",
+    topNotice: "Independent citizen assistance portal · Not an official government website",
     languageLabel: "Language",
     tagline: "Discover welfare schemes and prepare required documents",
     navHome: "Home",
-    navFindSchemes: "Find Schemes",
-    navExploreSchemes: "Explore Schemes",
-    navHowItWorks: "How It Works",
+    navFindSchemes: "Find schemes",
+    navExploreSchemes: "Explore schemes",
+    navHowItWorks: "How it works",
     navHelp: "Help",
-    headerActionNew: "Find Schemes for Me",
-    savedAnswersLink: "My Saved Answers",
+    headerActionNew: "Find schemes for me",
+    savedAnswersLink: "My saved answers",
     skipToContent: "Skip to main content",
     menuButton: "Menu",
 
     heroEyebrow: "Maharashtra & Central schemes",
-    heroHeading: "Find government schemes for you.",
+    heroHeading: "Which schemes can I apply for?",
     heroSubtext:
       "Discover benefits you may qualify for and get a checklist of documents to prepare before you apply.",
     heroImageAlt: "Smiling Indian farmer standing near green agricultural crops",
     searchPlaceholder: "Search schemes by name or keyword",
+    searchHint: "Search schemes",
     searchButton: "Search",
     searchExamplesLabel: "Suggested searches",
     searchExamples: [
@@ -128,8 +130,8 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       { label: "Pension", to: "/schemes?q=pension" },
       { label: "Healthcare support", to: "/schemes?q=health" },
     ],
-    primaryCta: "Find Schemes for Me",
-    secondaryCta: "Browse All Schemes",
+    primaryCta: "Find schemes for me",
+    secondaryCta: "Browse all schemes",
     heroPreviewTitle: "Explore schemes",
     heroPreviewLabel: "Local preview",
     heroPreviewSource: "From the demonstration catalogue",
@@ -138,19 +140,19 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     heroImageTagline: "Understand schemes. Prepare with confidence.",
 
     entryHeading: "Get started in 3 easy steps",
-    entryFindTitle: "Find Schemes for Me",
+    entryFindTitle: "Find schemes for me",
     entryFindDesc: "Answer a few questions",
     entryFindCta: "Answer simple questions",
-    entrySearchTitle: "Search for a Scheme",
+    entrySearchTitle: "Search for a scheme",
     entrySearchDesc: "Know what you need",
     entrySearchCta: "Open scheme directory",
-    entryDocsTitle: "Get Help with Documents",
+    entryDocsTitle: "Get help with documents",
     entryDocsDesc: "Know what to prepare",
     entryDocsCta: "Open checklist",
 
     browseSectionTitle: "Explore schemes",
-    browseTabNeeds: "Citizen Needs",
-    browseTabCategories: "Scheme Categories",
+    browseTabNeeds: "Citizen needs",
+    browseTabCategories: "Scheme categories",
     browseTabJurisdiction: "Maharashtra / Central",
     needsSubtext: "Choose a group or category below to explore relevant schemes.",
     citizenNeeds: [
@@ -168,7 +170,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       },
       {
         id: "women",
-        label: "Women & Families",
+        label: "Women & families",
         description: "Family welfare & monthly support",
         to: "/schemes?category=Women+%26+Child+Welfare",
       },
@@ -180,60 +182,60 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       },
       {
         id: "seniors",
-        label: "Senior Citizens",
+        label: "Senior citizens",
         description: "Pension & elder support",
         to: "/schemes?q=pension",
       },
       {
         id: "pwd",
-        label: "Persons with Disabilities",
+        label: "Persons with disabilities",
         description: "Check tailored eligibility options",
         to: "/profile",
       },
       {
         id: "business",
-        label: "Small Business Owners",
+        label: "Small business owners",
         description: "Self-employment & training programs",
         to: "/schemes?category=Skill+%26+Livelihood",
       },
       {
         id: "general",
-        label: "Any Citizen / Not Sure",
+        label: "Any citizen / not sure",
         description: "Answer simple questions to discover options",
         to: "/profile",
       },
     ],
 
-    categoriesMaharashtra: "Maharashtra State Schemes",
-    categoriesCentral: "Central Government Schemes",
+    categoriesMaharashtra: "Maharashtra state schemes",
+    categoriesCentral: "Central government schemes",
 
     previewHeading: "Explore scheme information",
     previewNotice:
       "Browse a few entries from the directory. Check each source status and the linked official information before acting.",
-    previewColScheme: "Scheme Name",
-    previewColForWhom: "Who it is for & Jurisdiction",
-    previewColStatus: "Data Label",
-    previewColAction: "Next Step",
+    previewColScheme: "Scheme name",
+    previewColForWhom: "Who it is for & jurisdiction",
+    previewColStatus: "Data label",
+    previewColAction: "Next step",
     previewStatusSnapshot: "Source review pending",
-    previewStatusDemo: "Synthetic Demo Example",
+    previewStatusDemo: "Synthetic demo example",
     previewViewAction: "View details",
 
-    howWorksEyebrow: "HOW IT WORKS",
+    howWorksEyebrow: "How it works",
     howWorksHeading: "Easy steps to check schemes and prepare documents",
     howWorksSteps: [
       {
         num: "1",
-        title: "Enter Basic Details",
+        title: "Enter basic details",
         desc: "Create a demo profile to begin. Choose 'I don't know' for any detail you are unsure about.",
       },
       {
         num: "2",
-        title: "Discover Suitable Schemes",
+        title: "Discover suitable schemes",
         desc: "See which schemes may suit you and which simple detail or certificate is still needed.",
       },
       {
         num: "3",
-        title: "Prepare Documents & Apply",
+        title: "Prepare documents & apply",
         desc: "Review required documents in order, then visit the official government portal to apply.",
       },
     ],
@@ -241,7 +243,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     aboutHeading: "About NagrikSetu",
     aboutBody:
       "NagrikSetu is a citizen-first welfare discovery and pre-application preparation guide built for INCURSION 2027 (GW-2). It helps ordinary citizens, family members, and Common Service Centre (CSC) operators check potential eligibility and gather the right certificates before visiting official portals.",
-    faqHeading: "Frequently Asked Questions",
+    faqHeading: "Frequently asked questions",
     faqs: [
       {
         question: "Is NagrikSetu an official government website?",
@@ -265,22 +267,22 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       },
     ],
 
-    helpHeading: "Help & Citizen Support",
+    helpHeading: "Help & citizen support",
     helpBody:
       "Need help answering questions, assisting a family member, or checking what information is safe to enter?",
-    helpCta: "Visit Help & Support",
-    disclaimerHeading: "Privacy & Official Source Notice",
+    helpCta: "Visit help & support",
+    disclaimerHeading: "Privacy & official source notice",
     disclaimerBody:
       "Browsing is open to everyone. A tab-local demo profile is needed for scheme checks. Catalogue entries are source-linked screening snapshots and require review. Final approval belongs to the official department.",
 
     footerAboutTitle: "NagrikSetu",
     footerAboutBody:
       "An independent guide to Maharashtra and Central schemes, eligibility checks and document preparation.",
-    footerLinksTitle: "Quick Links",
-    footerPrivacyTitle: "Your Privacy",
+    footerLinksTitle: "Quick links",
+    footerPrivacyTitle: "Your privacy",
     footerPrivacyBody:
       "Use synthetic answers only. Never enter Aadhaar, PAN, bank account numbers, OTPs, or upload real certificates.",
-    footerNoticeTitle: "Official Disclaimer",
+    footerNoticeTitle: "Official disclaimer",
     footerNoticeBody:
       "Not affiliated with or endorsed by the Government of India or Government of Maharashtra. Official portals govern all applications.",
   },
@@ -304,6 +306,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       "सरकारी योजनाओं को खोजने और आवेदन करने का तरीका समझने के लिए कुछ आसान सवालों के जवाब दें।",
     heroImageAlt: "हरे खेत के पास मुस्कुराते हुए भारतीय किसान",
     searchPlaceholder: "योजना के नाम या अपनी ज़रूरत से खोजें...",
+    searchHint: "योजना खोजें",
     searchButton: "खोजें",
     searchExamplesLabel: "प्रमुख खोज:",
     searchExamples: [
@@ -486,6 +489,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
       "शासकीय योजना शोधण्यासाठी आणि अर्ज करण्याची पद्धत समजून घेण्यासाठी काही सोप्या प्रश्नांची उत्तरे द्या.",
     heroImageAlt: "हिरव्या शेताजवळ उभे असलेले भारतीय शेतकरी",
     searchPlaceholder: "योजनेचे नाव किंवा तुम्हाला हवी असलेली मदत शोधा...",
+    searchHint: "योजना शोधा",
     searchButton: "शोधा",
     searchExamplesLabel: "नेहमीचे शोध:",
     searchExamples: [

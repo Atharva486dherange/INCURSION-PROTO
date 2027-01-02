@@ -5,8 +5,8 @@
   margin: clamp(1rem, 5vw, 5rem) auto; padding: clamp(1rem, 3vw, 2.5rem);
 }
 .access-intro > img { margin-bottom: 1.5rem; }
-.access-intro h1 { font-size: clamp(2.35rem, 5vw, 4.2rem); letter-spacing: -.055em; line-height: 1.04; margin: .7rem 0 1rem; }
-.access-intro > p:not(.section-kicker) { font-size: 1.15rem; color: var(--body-copy); max-width: 32rem; }
+.access-intro h1 { margin: .7rem 0 1rem; }
+.access-intro > p:not(.section-kicker) { color: var(--body-copy); max-width: 32rem; }
 .access-intro ul { display: grid; gap: .85rem; margin-top: 2rem; }
 .access-intro li { display: flex; align-items: center; gap: .75rem; color: var(--ink); }
 .access-intro li svg { color: var(--action); flex-shrink: 0; }
@@ -16,28 +16,27 @@
   box-shadow: 0 12px 35px #183d3010;
 }
 .access-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: .25rem; gap: .2rem; border-radius: .65rem; background: var(--soft); }
-.access-tabs button { padding: .65rem; font-weight: 650; border-radius: .48rem; cursor: pointer; }
+.access-tabs button { padding: .65rem; border-radius: .48rem; cursor: pointer; }
 .access-tabs button[aria-pressed=true] { color: var(--ink); background: var(--panel); box-shadow: 0 1px 4px #12352822; }
-.access-card h2 { font-size: 1.55rem; letter-spacing: -.025em; margin: 1.6rem 0 .35rem; }
+.access-card h2 { margin: 1.6rem 0 .35rem; }
 .access-card p { color: var(--body-copy); }
 .access-card form { display: grid; gap: 1.15rem; margin-top: 1.5rem; }
-.access-card label, .menu-preference, .guide-panel label { display: grid; gap: .45rem; font-weight: 650; font-size: .94rem; }
+.access-card label, .menu-preference, .guide-panel label { display: grid; gap: .45rem; }
 .access-card select, .menu-preference select, .guide-panel select {
   width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--rule, #c8d7d0);
   border-radius: .5rem; background: var(--panel); color: var(--ink);
 }
 .access-submit { width: 100%; justify-content: center; min-height: 46px; }
-.access-note { display: flex; align-items: flex-start; gap: .65rem; border-top: 1px solid var(--rule,#d5dfdb); margin-top: 1.5rem; padding-top: 1rem; color: var(--body-copy); font-size: .86rem; }
+.access-note { display: flex; align-items: flex-start; gap: .65rem; border-top: 1px solid var(--rule,#d5dfdb); margin-top: 1.5rem; padding-top: 1rem; color: var(--body-copy); }
 .access-note svg { flex-shrink: 0; margin-top: .12rem; }
 .menu-preference { padding: .7rem .75rem; border-top: 1px solid var(--rule,#d5dfdb); margin-top: .3rem; }
-.portal-menu .menu-account { width: 100%; text-align: left; padding: .8rem; border-radius: .45rem; font-weight: 650; }
-.brand { gap: .55rem; letter-spacing: -.06em; }
+.portal-menu .menu-account { width: 100%; text-align: left; padding: .8rem; border-radius: .45rem; font-weight: 500; }
 .brand img { width: 47px; height: 42px; }
 .brand span span { color: #a45025; }
 .guide-panel, .guide-trigger, .guide-actions button { background: var(--panel); color: var(--ink); border-color: var(--rule,#bdd5c7); }
 .guide-panel { max-height: min(75dvh, 36rem); overflow-y: auto; border-radius: 1rem; }
 .guide-panel label { margin: .65rem 0; }
-.guide-panel select { min-height: 36px; font-size: .86rem; }
+.guide-panel select { min-height: 36px; }
 .guide-actions button:hover, .guide-trigger:hover { background: var(--soft); }
 html[data-theme=dark] .brand span span { color: #f4b479; }
 html[data-theme=dark] .service-page :is([class~="bg-white"],[class~="bg-[#F8FAFC]"],[class~="bg-[#ECF7F1]"],[class~="bg-[#EDF5FB]"],[class~="bg-[#FFF8EC]"]) { background: var(--panel); }
@@ -53,7 +52,7 @@ html[data-theme=dark] .guide-panel select { background: var(--panel); color: var
   .portal-head .dashboard-link { display: inline-flex; padding: .6rem; }
   .portal-head .dashboard-link span { display: none; }
   .setu-guide { right: .6rem; bottom: .6rem; }
-  .guide-trigger { font-size: .78rem; padding: .45rem .65rem; }
+  .guide-trigger { font-size: var(--type-small); padding: .45rem .65rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .access-card { animation: service-enter .22s ease-out; }

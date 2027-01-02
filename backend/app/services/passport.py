@@ -49,12 +49,13 @@ def passport_pdf(profile: JourneyInput, slugs: list[str], unresolved: bool, case
         result = evaluate(scheme, profile, unresolved)
         line(scheme["name"], "Heading2")
         line(f"{result.candidate_status.replace('_', ' ')}. {result.reason}")
+        line(result.aggregate_status.replace("_", " ").capitalize())
         line(f"Rule version {result.scheme_version_id} · {result.review_status.replace('_', ' ')}")
         for row in result.results:
             line(f"{row.label}: {row.status.value.replace('_', ' ')}. {row.expected_condition} {row.explanation}")
         link(scheme["officialUrl"], "Visit official service")
         for source in scheme["sourceReferences"]:
-            line(f'{source["title"]} · Checked {source["snapshotDate"]}')
+            line(f'{source["title"]} · Snapshot {source["snapshotDate"]}')
             link(source["officialUrl"], "Open official source")
     output = BytesIO()
     SimpleDocTemplate(output, title="NagrikSetu Citizen Readiness Passport").build(story)

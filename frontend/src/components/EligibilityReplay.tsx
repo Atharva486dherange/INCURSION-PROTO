@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCaseProfile } from "../app/CaseContext";
-import { browserRequest } from "../lib/browserApi";
-import { usesBrowserApi } from "../lib/api";
+import { request } from "../lib/api";
 
 interface Replay {
   id: string; at: string; action: string;
@@ -10,10 +9,7 @@ interface Replay {
     criteria: { code: string; label: string; before: string; after: string }[] }[];
 }
 async function loadReplay(id: string): Promise<Replay[]> {
-  const path = `/api/cases/${id}/replay`;
-  const response = usesBrowserApi ? await browserRequest(path, "GET") :
-    await fetch((import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "") + path);
-  if (!response.ok) throw new Error("History unavailable");
+  const response = await request(`/api/cases/${id}/replay`, "GET");
   const history: unknown = await response.json();
   if (!Array.isArray(history)) throw new Error("Invalid history response");
   return history as Replay[];

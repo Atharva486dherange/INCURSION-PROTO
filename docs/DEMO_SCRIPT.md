@@ -1,13 +1,17 @@
-# GW-2 demo walkthrough
+# GW-2 walkthrough
 
-Use synthetic information throughout the 3–5 minute demonstration.
+The separate Round 2 video runs approximately four minutes. The earlier 81-second illustration in this folder is a historical demo. For an interactive rehearsal, run the preview in the [README](../README.md) and choose **GW-2 demo** from the home page. Use synthetic information only.
 
-1. Open the landing page. Use the featured guides, browse tabs and theme switch to introduce the catalogue.
-2. Choose **Find schemes for me**, load the synthetic profile and continue to review. Select **Find Schemes** to see screening results.
-3. Open the Maharashtra Freeship record. Show the eligibility questions, the condition results and the explanation for an unknown answer. The source snapshot is marked for review.
-4. Open the document checklist. Mark a record ready and show the progress count. Return to the scheme and change a relevant answer to demonstrate conditional documents.
-5. From profile review, load the sample conflict. Compare the two income values, keep the issue open once, then confirm a value. The original values remain in the case history.
-6. Open readiness and download the PDF. Explain that the official authority makes the final decision.
-7. Open the synthetic demo exercise from Help & Support. Show its known, incomplete and conflicting cases and the measured fixture results.
+| Time | Show | What to explain |
+| --- | --- | --- |
+| 0:00 | Home and the four fictional profiles | Start without a scheme name. The team built a catalogue of 22 dated snapshots. |
+| 0:18 | Open farmer scenario | A fictional landholding family gets ranked matches. Open PM-KISAN under Possible matches. |
+| 0:50 | Scheme details and Why this result? | Check the answers, evidence status, date and public source. The authority decides. |
+| 1:28 | Open checklist | Mark the five example items ready. No ID, uploaded file or real transaction is required. |
+| 2:06 | Check readiness and Download PDF | Show five prepared items and the manual-review warning together. |
+| 2:26 | Return to the demo and open the incomplete profile | A missing answer produces a question about cultivable land. |
+| 2:45 | Open conflicting records | Compare the two household incomes. Keep unresolved, confirm the selection, then confirm B. Show both steps in history. |
+| 3:21 | Run validation again | Show 44/44 screening outcomes, 94/94 baseline document entries in order and 23/23 uncertainty checks. Explain the synthetic denominators. |
+| 3:35 | Check sample answers, then catalogue sources | The residence statement precedes the certificate in a separate fictional exercise. The real scheme snapshots still require review. |
 
-The bundled catalogue and exercise work locally without an AI provider. Government scheme snapshots require independent review.
+For a second example use the student scenario. Refresh once to show that the selected profile survives a reload in the current tab. Detailed screens retain some English text.

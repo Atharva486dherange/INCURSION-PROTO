@@ -29,6 +29,9 @@ assert.equal(health.database, "connected");
 const demo = await request("GET", "/demo/exercise");
 const schemes = await request("GET", "/schemes");
 assert.equal(schemes.length, 22);
+assert.deepEqual(demo.eligibility_accuracy, { passed: 44, total: 44 });
+assert.deepEqual(demo.checklist_completeness, { passed: 94, total: 94, order_passed: true });
+assert.deepEqual(demo.uncertainty_handling, { passed: 23, total: 23 });
 await request("POST", "/cases", { consent_flag: false }, 422);
 const input = { consent_flag: true, state: "Maharashtra", ageYears: 34, farmerCultivableLand: true,
   annualHouseholdIncome: 120000, conflict_sample: "income" };

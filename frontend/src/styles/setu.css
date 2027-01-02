@@ -41,7 +41,7 @@
   box-shadow: 0 10px 34px #102c3040;
 }
 .guide-panel-head { display:flex; align-items:center; gap:.65rem; margin-bottom:1rem; }
-.guide-panel-head h2 { flex:1; font-size:1.25rem; font-weight:750; }
+.guide-panel-head h2 { flex:1; font-size:var(--type-h3); }
 .guide-panel-icon {
   display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
   background:var(--soft); color:var(--ink);
@@ -50,25 +50,25 @@
   display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
   border:1px solid var(--rule); cursor:pointer;
 }
-.guide-panel label { display:grid; gap:.35rem; font-size:.9rem; font-weight:650; }
+.guide-panel label { display:grid; gap:.35rem; }
 .guide-panel select {
   min-height:42px; padding:.45rem .65rem; border:1px solid var(--rule);
   border-radius:.5rem; color:var(--ink); background:var(--panel);
 }
 .guide-tip { margin:1rem 0 .7rem; padding:.85rem; border-radius:.7rem; background:var(--soft); }
-.guide-tip small { font-weight:700; color:var(--body-copy); }
-.guide-tip p, .guide-transcript p { margin:.4rem 0 0; line-height:1.55; }
+.guide-tip small { font-weight:500; color:var(--body-copy); }
+.guide-tip p, .guide-transcript p { margin:.4rem 0 0; }
 .guide-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
 .guide-actions button, .guide-play {
   display:inline-flex; align-items:center; justify-content:center; gap:.35rem;
   min-height:40px; padding:.45rem .75rem; border:1px solid var(--rule);
-  border-radius:.55rem; background:var(--panel); color:var(--ink); font-weight:650; cursor:pointer;
+  border-radius:.55rem; background:var(--panel); color:var(--ink); cursor:pointer;
 }
 .guide-actions button:disabled { opacity:.45; cursor:default; }
 .guide-play { margin-top:.8rem; background:#17634d; color:#fff; border-color:#17634d; }
-.guide-panel .guide-note { font-size:.86rem; color:var(--body-copy); margin:.85rem 0; }
-.guide-transcript { margin-top:.8rem; font-size:.9rem; }
-.guide-transcript summary { cursor:pointer; font-weight:650; }
+.guide-panel .guide-note { font-size:var(--type-small); color:var(--body-copy); margin:.85rem 0; }
+.guide-transcript { margin-top:.8rem; font-size:var(--type-small); }
+.guide-transcript summary { cursor:pointer; font-weight:600; }
 .guide-highlight { outline:3px solid #d18a22 !important; outline-offset:4px; }
 .resume-strip { margin-top:1rem; padding:.8rem 1rem; background:var(--soft); border-radius:.6rem; }
 @media(max-width:760px) {

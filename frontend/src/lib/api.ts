@@ -80,7 +80,7 @@ export function buildJourneyInput(
   conflictSample: boolean,
 ) {
   const answer = (value: "yes" | "no" | "unknown") => value === "unknown" ? null : value === "yes";
-  return {
+  const input = {
     language,
     actor_mode: profile.actorMode,
     consent_flag: profile.consentFlag,
@@ -90,7 +90,6 @@ export function buildJourneyInput(
     annualHouseholdIncome: profile.incomeUnknown ? null : profile.annualHouseholdIncome,
     parentAnnualIncome: profile.parentAnnualIncome,
     answers: profile.answers,
-    unsure_fields: profile.unsureFields ?? [],
     currentlyEnrolledPostMatric: answer(profile.currentlyEnrolledPostMatric),
     sscPassed: answer(profile.sscPassed),
     institutionInMaharashtra: answer(profile.institutionInMaharashtra),
@@ -102,6 +101,8 @@ export function buildJourneyInput(
     document_states: documentStates,
     conflict_sample: conflictSample ? "income" : null,
   };
+  const fields: Record<string, unknown> = { ...input, ...profile.answers };
+  return { ...input, unsure_fields: (profile.unsureFields ?? []).filter((key) => fields[key] == null) };
 }
 
 export const TOKEN_KEY = "nagriksetu_case_token";

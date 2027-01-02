@@ -10,7 +10,7 @@ The native development service publishes request and response schemas at [OpenAP
 | GET | `/api/schemes` | List the catalogue with optional `q`, `jurisdiction`, `category` and `review_status` filters |
 | GET | `/api/schemes/{slug}` | Scheme rules, document notes and official sources |
 | GET | `/api/schemes/{slug}/documents` | Scheme document definitions |
-| GET | `/api/demo/exercise` | Results for the fictional GW-2 exercise |
+| GET | `/api/demo/exercise` | Synthetic catalogue metrics and five fictional teaching examples |
 
 ## Case access
 
@@ -31,6 +31,10 @@ The native API rejects oversized requests with 413, long queries with 414 and ex
 | POST | `/api/cases/{case_id}/evaluate/{slug}` | Persist one scheme evaluation |
 | GET | `/api/evaluations/{evaluation_id}` | Retrieve a stored evaluation |
 | POST | `/api/cases/{case_id}/report` | Generate a report with `slug` and `format=json|html|pdf` query parameters |
+| POST | `/api/cases/{case_id}/preparation` | Combined tasks and follow-ups for selected scheme slugs |
+| GET | `/api/cases/{case_id}/replay` | Changes from up to the latest 100 audit events |
+| POST | `/api/cases/{case_id}/passport` | Multi-scheme PDF |
+| POST | `/api/setuai/explain` | Catalogue explanation or protected case explanation |
 
 The profile uses nullable facts and boolean follow-up answers. The `consent_flag` must be true. Document states are keyed by catalogue document ID. The optional `conflict_sample=income` attaches a fictional comparison. Resolution accepts `CONFIRM_A`, `CONFIRM_B`, `CORRECTED_VALUE` or `KEEP_UNRESOLVED`, with `corrected_value` when applicable.
 

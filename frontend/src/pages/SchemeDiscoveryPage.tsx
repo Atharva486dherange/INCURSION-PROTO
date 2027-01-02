@@ -3,7 +3,7 @@ import { ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useCaseProfile } from "../app/CaseContext";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
-import { TopicArt, topicTitle } from "../components/TopicArt";
+import { topicTitle } from "../components/TopicArt";
 import { catalogueService, TOPICS } from "../services/catalogueService";
 import type { CandidateMatchStatus, Jurisdiction } from "../lib/types";
 
@@ -36,7 +36,7 @@ export function SchemeDiscoveryPage() {
   return (
     <div className="directory">
       <Breadcrumbs items={[{label:"Home",to:"/"},{label:"Explore schemes",to:"/schemes"}]}/>
-      <header className="directory-mast"><p className="section-kicker">Scheme directory</p>
+      <header className="directory-mast">
         <h1>Explore schemes</h1><p>Browse Maharashtra and Central programmes and check their requirements.</p>
         <Link className="text-link" to="/sources">About the catalogue and sources <ArrowRight size={16}/></Link></header>
       <div className="directory-search">
@@ -79,7 +79,6 @@ export function SchemeDiscoveryPage() {
           {group.label && <h2 className="section-kicker">{group.label}</h2>}
           <div className="result-list">{group.items.map((s) => (
             <article key={s.slug} className="scheme-result">
-              <TopicArt category={s.category}/>
               <div><p className="section-kicker">{s.jurisdiction} · {topicTitle(s.category,language)}</p>
                 <h2><Link to={"/schemes/" + s.slug}>{s.name}</Link></h2>
                 <small>{s.department}</small><p>{s.shortDescription}</p>

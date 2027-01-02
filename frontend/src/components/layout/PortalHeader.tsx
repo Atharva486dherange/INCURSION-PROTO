@@ -4,14 +4,14 @@ import {
   ArrowUpRight, ChevronDown, CircleUserRound, Compass, Files, HelpCircle, Home,
   Languages, LayoutGrid, Menu, Search, X, BookOpen, Moon, Sun,
 } from "lucide-react";
-import setuLogo from "../../assets/setu.svg";
-import setuDarkLogo from "../../assets/setu-dark.svg";
+import setuLogo from "../../assets/nagriksetu-mark.png";
 import { useCaseProfile } from "../../app/CaseContext";
 import { profileLabel, useLocalProfiles } from "../../app/LocalProfiles";
 import { applyTheme, getThemePreference, type ThemePreference } from "../../lib/theme";
 import { getPortalCopy } from "../../lib/i18n";
 import type { LanguageCode } from "../../lib/types";
 import { catalogueService } from "../../services/catalogueService";
+import { SectionLink } from "../ui/SectionLink";
 
 const labels = {
   en: { dashboard: "My Dashboard", documents: "Documents", empty: "No schemes found. Try a different keyword.", suggestions: "Search suggestions" },
@@ -61,7 +61,7 @@ function SchemeSearch({ language }: { language: LanguageCode }) {
         aria-controls="search-options"
         aria-autocomplete="list"
         aria-activedescendant={expanded && active >= 0 ? `suggestion-${active}` : undefined}
-        placeholder={copy.searchPlaceholder}
+        placeholder={copy.searchHint}
         autoComplete="off"
         onFocus={() => { setExpanded(true); setActive(-1); }}
         onClick={() => setExpanded(true)}
@@ -178,12 +178,12 @@ export function PortalHeader() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">{copy.skipToContent}</a>
+      <SectionLink id="main-content" className="skip-link">{copy.skipToContent}</SectionLink>
       <header className="portal-head">
         <div className="portal-width">
-          <Link to="/" className="brand" onClick={() => window.scrollY && window.scrollTo(0, 0)}>
-            <img className="brand-light" src={setuLogo} alt="" width="48" height="42" />
-            <img className="brand-dark" src={setuDarkLogo} alt="" width="48" height="42" />
+          <Link to="/" className="brand" aria-label="NagrikSetu" onClick={() => window.scrollY && window.scrollTo(0, 0)}>
+            <img className="official-mark" src={setuLogo} alt="" width="48" height="48" />
+
             <span>Nagrik<span>Setu</span></span>
           </Link>
           {pathname !== "/schemes" && <SchemeSearch key={pathname} language={language} />}
@@ -222,6 +222,13 @@ export function PortalHeader() {
             </div>
           </div>
         </div>
+        <nav className="service-navigation" aria-label={{ en: "Primary navigation", hi: "मुख्य नेविगेशन", mr: "मुख्य नेव्हिगेशन" }[language]}>
+          <div className="portal-width">
+            {navItems.map(({ to, label }) => (
+              <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>
+            ))}
+          </div>
+        </nav>
       </header>
     </>
   );

@@ -23,32 +23,40 @@ export function DemoExercisePage() {
   const selected = data?.scenarios.find((scenario) => scenario.id === selectedId);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="demo-exercise max-w-4xl mx-auto space-y-5">
       <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#15803D]">GW-2 demonstration</p>
-        <h1 id="page-title" className="text-3xl font-bold text-[#0F294A]">Try a sample case</h1>
-        <p className="text-sm text-slate-600">Follow a fictional case from the first scheme question through its document checklist.</p>
+        <p className="text-sm font-semibold text-[#15803D]">GW-2 demonstration</p>
+        <h1 id="page-title" className="text-[#0F294A]">From a profile to a document checklist</h1>
+        <p className="muted">Start with a fictional applicant, check the screening result and prepare for an official application.</p>
       </header>
 
       <JudgeScenarios />
 
-      <AlertBanner variant="info" title="Synthetic exercise">
-        These test cases have known answers and use a fictional scheme and documents. NagrikSetu provides independent guidance. Official authorities decide actual eligibility and applications.
-      </AlertBanner>
+      <section className="detail-section space-y-3" aria-labelledby="validation-heading">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 id="validation-heading">Results against known answers</h2>
+          <button className="text-link" onClick={() => void exercise.refetch()} disabled={exercise.isFetching}>
+            {exercise.isFetching ? "Running validation…" : "Run validation again"}
+          </button>
+        </div>
+        <p className="muted">These checks compare synthetic profiles with expected results for the <Link className="text-link" to="/sources">dated scheme catalogue</Link>. They measure how the prototype handles these examples. Official rules still need independent review.</p>
+        {exercise.isPending && <p role="status">Loading the sample cases…</p>}
+        {exercise.isError && <p role="alert">The demo service is unavailable. Try running validation again.</p>}
+        {data && !exercise.isError && <dl className="grid gap-4 sm:grid-cols-3" aria-live="polite" aria-busy={exercise.isFetching}>
+          <div><dt className="font-semibold">Eligibility accuracy</dt><dd>{data.eligibility_accuracy.passed} of {data.eligibility_accuracy.total} matched</dd></div>
+          <div><dt className="font-semibold">Checklist completeness</dt><dd>{data.checklist_completeness.passed} of {data.checklist_completeness.total} expected items listed. {data.checklist_completeness.order_passed ? "Order matched." : "Order differed."}</dd></div>
+          <div><dt className="font-semibold">Missing or conflicting answers</dt><dd>{data.uncertainty_handling.passed} of {data.uncertainty_handling.total} handled as expected</dd></div>
+        </dl>}
+      </section>
 
-      <button className="action-button" onClick={() => void exercise.refetch()} disabled={exercise.isFetching}>
-        {exercise.isFetching ? "Running validation…" : "Run Validation"}
-      </button>
-      {exercise.isPending && <p role="status" className="text-sm">Loading the sample cases…</p>}
-      {exercise.isError && (
-        <p role="alert" className="text-sm">The demo service is unavailable. <button type="button" className="underline" onClick={() => void exercise.refetch()}>Retry</button></p>
-      )}
-
-      {selected && data && (
+      {selected && data && !exercise.isError && (
         <>
+          <AlertBanner variant="info" title="Separate fictional exercise">
+            Try a single residence rule with sample documents. This exercise is separate from the catalogue results above. Only the issuing authority can decide actual eligibility.
+          </AlertBanner>
           <section className="rounded border border-slate-200 bg-white p-5 space-y-4" aria-labelledby="sample-heading">
-            <h2 id="sample-heading" className="text-lg font-bold text-[#0F294A]">Sample community support scheme</h2>
-            <label htmlFor="sample-case" className="block text-sm font-semibold">Choose a synthetic case</label>
+            <h2 id="sample-heading" className="text-[#0F294A]">Sample community support scheme</h2>
+            <label htmlFor="sample-case" className="block">Choose a synthetic case</label>
             <select
               id="sample-case" value={selectedId} className="ns-select w-full sm:max-w-sm px-3"
               onChange={(event) => { setSelectedId(event.target.value); setVisibleResult(false); }}
@@ -65,19 +73,19 @@ export function DemoExercisePage() {
                 <dd>{selected.facts.residence_certificate === "AVAILABLE" ? "Yes" : "Unconfirmed"}</dd>
               </div>
             </dl>
-            <button type="button" onClick={() => setVisibleResult(true)} className="min-h-11 px-4 rounded bg-[#15803D] text-white text-sm font-semibold">
+            <button type="button" onClick={() => setVisibleResult(true)} className="min-h-11 px-4 rounded bg-[#15803D] text-white">
               Check sample answers
             </button>
           </section>
 
           {visibleResult && (
-            <section aria-live="polite" className="rounded border border-slate-200 bg-white p-5 space-y-4">
+            <section aria-live="polite" className="sample-checklist rounded border border-slate-200 bg-white p-5 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-xl font-bold text-[#0F294A]">{OUTCOMES[selected.outcome]}</h2>
+                <h2 className="text-[#0F294A]">{OUTCOMES[selected.outcome]}</h2>
                 <RuleStatusBadge status={selected.status} />
               </div>
               <p className="text-sm text-slate-700">{selected.next}</p>
-              <h3 className="font-semibold text-[#0F294A]">Sample document checklist</h3>
+              <h3 className="text-[#0F294A]">Sample document checklist</h3>
               <ol className="divide-y divide-slate-200 border border-slate-200 rounded list-none p-0">
                 {selected.documents.map((doc) => (
                   <li key={doc.name} className="flex flex-wrap gap-2 items-center px-3 py-2.5 text-sm">
@@ -87,23 +95,16 @@ export function DemoExercisePage() {
                   </li>
                 ))}
               </ol>
-              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 text-sm font-semibold underline">
+              <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-2 underline">
                 <Printer className="size-4" aria-hidden /> Print sample checklist
               </button>
+              <p className="hidden print:block text-sm">NagrikSetu · Synthetic example · Independent guidance only</p>
             </section>
           )}
 
-          <details className="rounded border border-slate-200 bg-white p-5">
-            <summary className="font-semibold cursor-pointer text-[#0F294A]">Results against known answers</summary>
-            <dl className="grid gap-3 sm:grid-cols-3 mt-4 text-sm">
-              <div><dt className="font-semibold">Eligibility outcomes</dt><dd>{data.eligibility_accuracy.passed} of {data.eligibility_accuracy.total} matched</dd></div>
-              <div><dt className="font-semibold">Checklist completeness</dt><dd>{data.checklist_completeness.passed} of {data.checklist_completeness.total} expected items listed. {data.checklist_completeness.order_passed ? "Order matched." : "Order differed."}</dd></div>
-              <div><dt className="font-semibold">Uncertain cases</dt><dd>{data.uncertainty_handling.passed} of {data.uncertainty_handling.total} handled as expected</dd></div>
-            </dl>
-          </details>
         </>
       )}
-      <Link to="/" className="text-sm font-semibold underline">Back to NagrikSetu</Link>
+      <Link to="/" className="text-action font-semibold underline">Back to NagrikSetu</Link>
     </div>
   );
 }

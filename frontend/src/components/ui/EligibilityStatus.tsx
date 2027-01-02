@@ -9,6 +9,14 @@ import {
 } from "lucide-react";
 
 import type { CandidateMatchStatus, ConflictStatus, RuleStatus, VerificationStatus } from "../../lib/types";
+import type { ServerEvaluation } from "../../lib/api";
+
+export const readinessLabels: Record<ServerEvaluation["aggregate_status"], string> = {
+  READY_FOR_OFFICIAL_HANDOVER: "Ready for official review",
+  MORE_INFORMATION_REQUIRED: "More information required",
+  MANUAL_REVIEW_REQUIRED: "Manual review required",
+  NOT_A_MATCH_BASED_ON_KNOWN_FACTS: "A listed condition does not match",
+};
 
 interface CandidateStatusBadgeProps {
   status: CandidateMatchStatus;
@@ -46,7 +54,7 @@ export function EligibilityStatus({ status }: CandidateStatusBadgeProps) {
 
   return (
     <span
-      className={`ns-badge inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-semibold border rounded-xs ${cfg.classes}`}
+      className={`ns-badge inline-flex items-center gap-1.5 px-2 py-0.5 text-sm font-semibold border rounded-xs ${cfg.classes}`}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>{cfg.label}</span>
@@ -97,7 +105,7 @@ export function RuleStatusBadge({ status }: RuleStatusBadgeProps) {
 
   return (
     <span
-      className={`ns-badge inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold border rounded-xs whitespace-nowrap ${cfg.classes}`}
+      className={`ns-badge inline-flex items-center gap-1 px-2 py-0.5 text-sm font-semibold border rounded-xs ${cfg.classes}`}
     >
       <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
       <span>{cfg.label}</span>
@@ -133,7 +141,7 @@ export function VerificationStatusBadge({ status }: { status: VerificationStatus
 
   return (
     <span
-      className={`ns-badge inline-flex items-center px-2 py-0.5 text-xs font-medium border rounded-xs whitespace-nowrap ${cfg.classes}`}
+      className={`ns-badge inline-flex items-center px-2 py-0.5 text-sm font-medium border rounded-xs ${cfg.classes}`}
     >
       {cfg.label}
     </span>
@@ -167,7 +175,7 @@ export function ConflictStatusBadge({ status }: { status: ConflictStatus }) {
   const cfg = CONFLICT_MAP[status];
   return (
     <span
-      className={`ns-badge inline-flex items-center px-2 py-0.5 text-xs font-semibold border rounded-xs whitespace-nowrap ${cfg.classes}`}
+      className={`ns-badge inline-flex items-center px-2 py-0.5 text-sm font-semibold border rounded-xs ${cfg.classes}`}
     >
       {cfg.label}
     </span>

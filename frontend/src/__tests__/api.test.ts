@@ -1,7 +1,14 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { request, setCaseToken } from "../lib/api";
+import { buildJourneyInput, request, setCaseToken } from "../lib/api";
+import { EMPTY_PROFILE } from "../services/catalogueService";
 
 afterEach(() => { setCaseToken(); vi.unstubAllGlobals(); });
+
+it("removes uncertainty when the wizard supplies a value, including zero and no", () => {
+  const profile = { ...EMPTY_PROFILE, annualHouseholdIncome: 0, answers: { hosteller: false },
+    unsureFields: ["annualHouseholdIncome", "hosteller", "ageYears"] };
+  expect(buildJourneyInput(profile, "en", {}, false).unsure_fields).toEqual(["ageYears"]);
+});
 
 it("only sends the active token with case-specific requests", async () => {
   const sent: (string | null)[] = [];

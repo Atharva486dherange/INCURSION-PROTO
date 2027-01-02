@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 import { useCaseProfile } from "../app/CaseContext";
 import family from "../assets/citizen-learning.webp";
@@ -46,10 +45,9 @@ export function FeaturedGuides() {
   const copy = getPortalCopy(language);
   const text = messages[language];
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  const [hover, setHover] = useState(false);
+  const [playing] = useState(() => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
   const [hidden, setHidden] = useState(document.hidden);
-  const start = useRef<{ x: number; y: number } | null>(null);
   const slides = [
     { title: copy.heroHeading, description: copy.heroSubtext, action: copy.primaryCta, to: "/profile", image: family, alt: text.altFirst },
     { title: text.studyTitle, description: text.studyText, action: copy.entryDocsCta, to: "/documents?scheme=mh-post-matric-freeship-sc", image: people, alt: text.alt },
@@ -58,7 +56,14 @@ export function FeaturedGuides() {
   const count = slides.length;
   const slide = slides[index];
   const credit = photoCredits[index];
-  const rotating = playing && !hover && !hidden;
+  const [motionPaused, setMotionPaused] = useState(false);
+  useEffect(() => {
+    const sync = () => setMotionPaused((document.documentElement.dataset.reading || "").split(" ").includes("pause"));
+    sync();
+    window.addEventListener("nagriksetu:reading", sync);
+    return () => window.removeEventListener("nagriksetu:reading", sync);
+  }, []);
+  const rotating = playing && !hidden && !motionPaused;
   useEffect(() => {
     const onVisibilityChange = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -66,59 +71,23 @@ export function FeaturedGuides() {
   }, []);
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => setIndex((old) => (old + 1) % count), 12000);
+    const timer = window.setTimeout(() => setIndex((old) => (old + 1) % count), 3000);
     return () => window.clearTimeout(timer);
   }, [index, rotating, count]);
 
-  function select(position: number) {
-    setPlaying(false);
-    setIndex((position + count) % count);
-  }
-
-  return (
-    <section className={"guides guide-" + index} aria-label={text.slides} aria-roledescription="carousel"
-      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      onFocus={(event) => { if (!event.target.closest(".play-control")) setPlaying(false); }}
-      onTouchStart={(event) => {
-        const touch = event.touches[0];
-        start.current = { x: touch.clientX, y: touch.clientY };
-      }}
-      onTouchEnd={(event) => {
-        if (!start.current) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - start.current.x;
-        const dy = touch.clientY - start.current.y;
-        if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) select(index + (dx < 0 ? 1 : -1));
-        start.current = null;
-      }}
-    >
+  return ( <> 
+    <section className={"guides guide-" + index} aria-label={text.slides} aria-roledescription="carousel">
       <div className="portal-width">
         <div className="guide-content">
           <p className="guide-place">{copy.heroEyebrow}</p>
           <div aria-live={rotating ? "off" : "polite"} aria-atomic="true">
             <div className="guide-message" key={index}>
-              <h1 id="page-title" tabIndex={-1}>
-                {index === 0 && language === "en" ? <>Which schemes{" "}<br /><em>can I apply for?</em></> : slide.title}
-              </h1>
+              <h1 id="page-title" tabIndex={-1}>{slide.title}</h1>
               <p>{slide.description}</p>
-              <div className="guide-links">
-                <Link className="primary-action" to={slide.to}>{slide.action}<ArrowRight size={20} /></Link>
-                <Link to={index === 0 ? "/schemes" : "/profile"}>{index === 0 ? copy.secondaryCta : copy.primaryCta}</Link>
-              </div>
+              
             </div>
           </div>
-          <div className="slide-controls">
-            <button aria-label={text.previous} onClick={() => select(index - 1)}><ChevronLeft size={19} /></button>
-            {slides.map((item, position) => (
-              <button key={item.to} className="slide-dot" aria-current={index === position ? "true" : undefined}
-                aria-label={item.title} onClick={() => select(position)} />
-            ))}
-            <button aria-label={text.next} onClick={() => select(index + 1)}><ChevronRight size={19} /></button>
-            <button className="play-control" aria-label={playing ? text.pause : text.play}
-              onClick={() => { setPlaying(!playing); setHover(false); }}>
-              {playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
-            </button>
-          </div>
+
         </div>
         <figure className="guide-photo" key={slide.image}>
           <img className="guide-art" src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "auto"} />
@@ -130,5 +99,12 @@ export function FeaturedGuides() {
         </figure>
       </div>
     </section>
+<nav className="portal-width featured-actions" aria-label={text.slides}>
+                <Link className="primary-action" to={slide.to}>{slide.action}</Link>
+                <Link to={index === 0 ? "/schemes" : "/profile"}>{index === 0 ? copy.secondaryCta : copy.primaryCta}</Link>
+                <Link to="/scholarship-guide">{{en:"MahaDBT student guide",hi:"महाडीबीटी छात्र मार्गदर्शिका",mr:"महाडीबीटी विद्यार्थी मार्गदर्शिका"}[language]}</Link>
+                <Link to="/demo">{{ en: "GW-2 demo", hi: "GW-2 डेमो", mr: "GW-2 डेमो" }[language]}</Link>
+              </nav>
+    </>
   );
 }

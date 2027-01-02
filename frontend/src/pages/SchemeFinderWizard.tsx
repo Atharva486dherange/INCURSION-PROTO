@@ -56,15 +56,15 @@ const COPY: Record<
     step1Subtitle: "This helps us find schemes that may be suitable for you.",
     step2Title: "Household & background details",
     step2Subtitle: "Select \"I don't know\" whenever you are unsure about any figure or document.",
-    basic: "Basic Info",
-    profile: "Your Profile",
+    basic: "Basic info",
+    profile: "Your profile",
     review: "Review",
     stateLabel: "State",
     districtLabel: "District",
     selectDistrict: "Select a district",
     residenceQuestion: "Where do you live?",
-    ruralArea: "Rural Area",
-    urbanArea: "Urban Area",
+    ruralArea: "Rural area",
+    urbanArea: "Urban area",
     ageLabel: "Age (in years)",
     unknownHint: "You can select \"I don't know\" if you are unsure about any information.",
     unknownLabel: "I don't know",
@@ -84,7 +84,7 @@ const COPY: Record<
     no: "No",
     back: "Back",
     continueBtn: "Continue",
-    reviewBtn: "Continue to Review",
+    reviewBtn: "Continue to review",
     reset: "Reset",
     loadDemo: "Load synthetic demo profile",
     privacyNote: "Use synthetic answers only. Never enter Aadhaar, PAN, bank account numbers, OTPs, or street addresses.",
@@ -292,7 +292,7 @@ export function SchemeFinderWizard() {
   ) {
     return (
       <div className="space-y-1.5">
-        <p className="text-sm font-semibold text-[#18344F] m-0">{label}</p>
+        <p className="font-medium text-[#18344F] m-0">{label}</p>
         <div role="group" aria-label={label} className="grid grid-cols-3 gap-2">
           {(
             [
@@ -306,7 +306,7 @@ export function SchemeFinderWizard() {
               type="button"
               aria-pressed={val === opt.key}
               onClick={() => form.setValue(field, opt.key, { shouldValidate: true })}
-              className={`px-3 py-2 min-h-10 text-xs sm:text-sm font-medium border rounded-sm cursor-pointer transition-colors ${
+              className={`px-3 py-2 min-h-10 border rounded-sm cursor-pointer transition-colors ${
                 val === opt.key
                   ? "border-[#168447] bg-[#ECF7F1] text-[#18344F] font-semibold"
                   : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#168447]"
@@ -335,7 +335,7 @@ export function SchemeFinderWizard() {
           <div className="p-6 sm:p-8 space-y-6">
             <div className="service-mast finder-mast flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
-                <h1 id="page-title" tabIndex={-1} className="text-2xl font-bold text-[#18344F] m-0">
+                <h1 id="page-title" tabIndex={-1} className="text-[#18344F] m-0">
                   {step === 1 ? t.step1Title : t.step2Title}
                 </h1>
                 <p className="text-sm text-[#5B6875] m-0">
@@ -350,7 +350,7 @@ export function SchemeFinderWizard() {
                   form.reset(demo);
                   setProfile(demo, false);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168447] bg-[#ECF7F1] border border-[#CFE8D9] px-3 py-1.5 rounded-sm cursor-pointer hover:bg-[#DFF2E7]"
+                className="inline-flex items-center gap-1.5 text-[#168447] bg-[#ECF7F1] border border-[#CFE8D9] px-3 py-1.5 rounded-sm cursor-pointer hover:bg-[#DFF2E7]"
               >
                 <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.loadDemo}</span>
@@ -362,7 +362,7 @@ export function SchemeFinderWizard() {
                 {/* 2-Column State & District Row matching Panel 2 */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="wizard-state" className="block text-sm font-semibold text-[#18344F] mb-1.5">
+                    <label htmlFor="wizard-state" className="block text-[#18344F] mb-1.5">
                       {t.stateLabel} <span className="text-[#B42318]">*</span>
                     </label>
                     <select
@@ -384,7 +384,7 @@ export function SchemeFinderWizard() {
                   {values.state !== "unknown" && (
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label htmlFor="wizard-district" className="block text-sm font-semibold text-[#18344F]">
+                        <label htmlFor="wizard-district" className="block text-[#18344F]">
                           {t.districtLabel} <span className="text-[#B42318]">*</span>
                         </label>
                         <button
@@ -394,7 +394,7 @@ export function SchemeFinderWizard() {
                             form.setValue("districtUnknown", !values.districtUnknown, { shouldValidate: true });
                             form.setValue("district", "", { shouldValidate: true });
                           }}
-                          className="text-xs font-semibold text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
+                          className="text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
                         >
                           {values.districtUnknown ? "Enter district" : t.unknownLabel}
                         </button>
@@ -431,7 +431,7 @@ export function SchemeFinderWizard() {
                         />
                       )}
                       {form.formState.errors.district && (
-                        <p role="alert" className="text-xs text-[#B42318] mt-1 mb-0">
+                        <p role="alert" className="text-sm text-[#B42318] mt-1 mb-0">
                           {form.formState.errors.district.message}
                         </p>
                       )}
@@ -442,11 +442,11 @@ export function SchemeFinderWizard() {
                 {/* Inline Radio Residence Question + Age Input */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   <fieldset className="border-0 p-0 m-0 space-y-2">
-                    <legend className="text-sm font-semibold text-[#18344F] mb-1">
+                    <legend className="text-[#18344F] mb-1">
                       {t.residenceQuestion}
                     </legend>
                     <div className="flex flex-wrap items-center gap-5 pt-1">
-                      <label className="inline-flex items-center gap-2 text-sm text-[#253746] cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-[#253746] cursor-pointer">
                         <input
                           type="radio"
                           name="residenceType"
@@ -458,7 +458,7 @@ export function SchemeFinderWizard() {
                         />
                         <span>{t.ruralArea}</span>
                       </label>
-                      <label className="inline-flex items-center gap-2 text-sm text-[#253746] cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-[#253746] cursor-pointer">
                         <input
                           type="radio"
                           name="residenceType"
@@ -475,7 +475,7 @@ export function SchemeFinderWizard() {
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="wizard-age" className="block text-sm font-semibold text-[#18344F]">
+                      <label htmlFor="wizard-age" className="block text-[#18344F]">
                         {t.ageLabel} <span className="text-[#B42318]">*</span>
                       </label>
                       <button
@@ -485,7 +485,7 @@ export function SchemeFinderWizard() {
                           form.setValue("ageUnknown", !values.ageUnknown, { shouldValidate: true });
                           form.setValue("ageYears", null, { shouldValidate: true });
                         }}
-                        className="text-xs font-semibold text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
+                        className="text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
                       >
                         {values.ageUnknown ? "Enter age" : t.unknownLabel}
                       </button>
@@ -510,7 +510,7 @@ export function SchemeFinderWizard() {
                       className="ns-input w-full px-3"
                     />
                     {form.formState.errors.ageYears && (
-                      <p role="alert" className="text-xs text-[#B42318] mt-1 mb-0">
+                      <p role="alert" className="text-sm text-[#B42318] mt-1 mb-0">
                         {form.formState.errors.ageYears.message}
                       </p>
                     )}
@@ -519,11 +519,11 @@ export function SchemeFinderWizard() {
 
                 {/* Soft Blue "I don't know" Guidance Box matching Panel 2 */}
                 <div className="bg-[#EDF5FB] border border-[#D1E3F0] rounded-sm p-4 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm text-[#18344F]">
+                  <div className="flex items-center gap-2 text-sm text-[#18344F]">
                     <Info className="w-4 h-4 text-[#1E4E79] shrink-0" aria-hidden="true" />
                     <span>{t.unknownHint}</span>
                   </div>
-                  <label className="inline-flex items-center gap-2 text-sm font-medium text-[#18344F] cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-[#18344F] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={step1AnyUnknown}
@@ -538,7 +538,7 @@ export function SchemeFinderWizard() {
               <div className="space-y-5">
                 {/* Occupation Selector */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-semibold text-[#18344F]">
+                  <label className="block text-[#18344F]">
                     {t.occupationLabel} <span className="text-[#B42318]">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -563,7 +563,7 @@ export function SchemeFinderWizard() {
                               shouldValidate: true,
                             });
                           }}
-                          className={`px-3.5 py-2.5 min-h-11 text-left text-xs sm:text-sm border rounded-sm cursor-pointer transition-colors ${
+                          className={`px-3.5 py-2.5 min-h-11 text-left border rounded-sm cursor-pointer transition-colors ${
                             active
                               ? "border-[#168447] bg-[#ECF7F1] text-[#18344F] font-semibold"
                               : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#168447]"
@@ -575,7 +575,7 @@ export function SchemeFinderWizard() {
                     })}
                   </div>
                   {form.formState.errors.occupation && (
-                    <p role="alert" className="text-xs text-[#B42318] m-0">
+                    <p role="alert" className="text-sm text-[#B42318] m-0">
                       {form.formState.errors.occupation.message}
                     </p>
                   )}
@@ -585,7 +585,7 @@ export function SchemeFinderWizard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="wizard-income" className="block text-sm font-semibold text-[#18344F]">
+                      <label htmlFor="wizard-income" className="block text-[#18344F]">
                         {t.incomeLabel} <span className="text-[#B42318]">*</span>
                       </label>
                       <button
@@ -595,7 +595,7 @@ export function SchemeFinderWizard() {
                           form.setValue("incomeUnknown", !values.incomeUnknown, { shouldValidate: true });
                           form.setValue("annualHouseholdIncome", null, { shouldValidate: true });
                         }}
-                        className="text-xs font-semibold text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
+                        className="text-[#168447] underline bg-transparent border-0 p-0 cursor-pointer"
                       >
                         {values.incomeUnknown ? "Enter income" : t.unknownLabel}
                       </button>
@@ -619,14 +619,14 @@ export function SchemeFinderWizard() {
                       className="ns-input w-full px-3"
                     />
                     {form.formState.errors.annualHouseholdIncome && (
-                      <p role="alert" className="text-xs text-[#B42318] mt-1 mb-0">
+                      <p role="alert" className="text-sm text-[#B42318] mt-1 mb-0">
                         {form.formState.errors.annualHouseholdIncome.message}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="wizard-category" className="block text-sm font-semibold text-[#18344F] mb-1.5">
+                    <label htmlFor="wizard-category" className="block text-[#18344F] mb-1.5">
                       {t.categoryLabel} <span className="text-[#B42318]">*</span>
                     </label>
                     <select
@@ -648,7 +648,7 @@ export function SchemeFinderWizard() {
                       <option value="unknown">{t.unknownLabel}</option>
                     </select>
                     {form.formState.errors.categoryGroup && (
-                      <p role="alert" className="text-xs text-[#B42318] mt-1 mb-0">
+                      <p role="alert" className="text-sm text-[#B42318] mt-1 mb-0">
                         {form.formState.errors.categoryGroup.message}
                       </p>
                     )}
@@ -687,7 +687,7 @@ export function SchemeFinderWizard() {
                     </div>
 
                     <div>
-                      <label htmlFor="wizard-income-cert" className="block text-sm font-semibold text-[#18344F] mb-1.5">
+                      <label htmlFor="wizard-income-cert" className="block text-[#18344F] mb-1.5">
                         {t.incomeCertLabel}
                       </label>
                       <select
@@ -703,16 +703,16 @@ export function SchemeFinderWizard() {
                       >
                         <option value="unknown">{t.unknownLabel}</option>
                         <option value="AVAILABLE">Available</option>
-                        <option value="IN_PROGRESS">In Progress</option>
-                        <option value="NOT_AVAILABLE">Not Available</option>
-                        <option value="NOT_REQUESTED">Not Requested Yet</option>
-                        <option value="NEED_HELP">Need Help Getting It</option>
+                        <option value="IN_PROGRESS">In progress</option>
+                        <option value="NOT_AVAILABLE">Not available</option>
+                        <option value="NOT_REQUESTED">Not requested yet</option>
+                        <option value="NEED_HELP">Need help getting it</option>
                       </select>
                     </div>
                   </div>
                 )}
 
-                <p className="text-xs text-[#5B6875] m-0">{t.privacyNote}</p>
+                <p className="text-sm text-[#5B6875] m-0">{t.privacyNote}</p>
               </div>
             )}
           </div>
@@ -722,7 +722,7 @@ export function SchemeFinderWizard() {
             <button
               type="button"
               onClick={handleBack}
-              className="min-h-10 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold border border-[#CBD5E1] bg-white text-[#18344F] rounded-sm hover:bg-[#F1F5F9] cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-1.5 px-4 py-2 border border-[#CBD5E1] bg-white text-[#18344F] rounded-sm hover:bg-[#F1F5F9] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>{t.back}</span>
@@ -731,7 +731,7 @@ export function SchemeFinderWizard() {
             <button
               type="button"
               onClick={() => setShowResetDialog(true)}
-              className="inline-flex items-center gap-1 text-xs text-[#5B6875] hover:text-[#18344F] bg-transparent border-0 cursor-pointer"
+              className="inline-flex items-center gap-1 text-[#5B6875] hover:text-[#18344F] bg-transparent border-0 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.reset}</span>
@@ -740,7 +740,7 @@ export function SchemeFinderWizard() {
             <button
               type="button"
               onClick={handleContinue}
-              className="min-h-10 inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold bg-[#168447] hover:bg-[#116B3A] text-white rounded-sm cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-1.5 px-5 py-2 bg-[#168447] hover:bg-[#116B3A] text-white rounded-sm cursor-pointer"
             >
               <span>{step === 1 ? t.continueBtn : t.reviewBtn}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -757,7 +757,7 @@ export function SchemeFinderWizard() {
             aria-labelledby="reset-dialog-title"
             className="bg-white border border-[#E2E8F0] rounded-md shadow-lg p-6 max-w-sm w-full space-y-4"
           >
-            <h2 id="reset-dialog-title" className="text-lg font-bold text-[#18344F] m-0">
+            <h2 id="reset-dialog-title" className="text-[#18344F] m-0">
               Reset answers?
             </h2>
             <p className="text-sm text-[#5B6875] m-0">
@@ -767,14 +767,14 @@ export function SchemeFinderWizard() {
               <button
                 type="button"
                 onClick={() => setShowResetDialog(false)}
-                className="px-3 py-2 text-sm border border-[#CBD5E1] rounded-sm bg-white cursor-pointer"
+                className="px-3 py-2 border border-[#CBD5E1] rounded-sm bg-white cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-3 py-2 text-sm font-semibold bg-[#168447] text-white rounded-sm cursor-pointer"
+                className="px-3 py-2 bg-[#168447] text-white rounded-sm cursor-pointer"
               >
                 Clear answers
               </button>

@@ -1,4 +1,6 @@
 """Exercise preparation, replay, passports and multilingual explanations."""
+from datetime import datetime, timedelta
+
 from app.core.config import get_settings
 
 
@@ -18,6 +20,7 @@ def test_preparation_replay_and_passport(journey_api):
     updated = client.patch(path + "/profile", json={**profile, "farmerCultivableLand": True})
     assert updated.status_code == 200
     replay = client.get(path + "/replay").json()
+    assert datetime.fromisoformat(replay[0]["at"]).utcoffset() == timedelta(0)
     assert replay and any(e["changes"] for e in replay)
     assert client.post(path + "/passport", json=selected).content.startswith(b"%PDF-")
 

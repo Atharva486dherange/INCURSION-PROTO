@@ -1,3 +1,4 @@
+import { AccessibilitySettings } from "./AccessibilitySettings";
 import { SetuGuide } from "./SetuGuide";
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
@@ -41,13 +42,14 @@ export function PortalLayout({ children }: PortalLayoutProps) {
       )}
 
       <main key={location.pathname}
-        id="main-content"
+        id="main-content" tabIndex={-1}
         className={isHome ? "flex-1 w-full" : "service-page flex-1 max-w-6xl w-full mx-auto px-4 py-6"}
       >
         {children}
       </main>
 
       <PortalFooter />
+      <AccessibilitySettings />
       <SetuGuide />
     </div>
   );

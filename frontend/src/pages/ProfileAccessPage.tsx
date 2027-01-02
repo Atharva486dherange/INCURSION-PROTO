@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpenCheck, Check, CircleUserRound, Info, UserRoundPlus } from "lucide-react";
 import { personas, profileLabel, useLocalProfiles } from "../app/LocalProfiles";
 import { usesBrowserApi } from "../lib/api";
-import logo from "../assets/setu.svg";
+import logo from "../assets/nagriksetu-mark.png";
 
 export function ProfileAccessPage() {
   const { profiles, active, register, logIn } = useLocalProfiles();
@@ -23,7 +23,7 @@ export function ProfileAccessPage() {
   }
   return <div className="access-layout">
     <section className="access-intro">
-      <img src={logo} alt="" width="72" height="62"/>
+      <img src={logo} alt="" width="72" height="72" className="official-mark"/>
       <p className="section-kicker">NagrikSetu workspace</p>
       <h1>Start with a profile</h1>
       <p>Keep your scheme checks and document checklist together while you explore.</p>

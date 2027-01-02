@@ -22,6 +22,7 @@ def test_case_access(journey_api):
     owner = {"Authorization": "Bearer " + token}
     read = client.get(path, headers=owner)
     assert read.status_code == 200 and token not in read.text
+    assert read.json()["conflicts"][0]["source_b_date"].endswith("09:00:00Z")
     slug = "in-pm-kisan"
     result = client.post(path + "/evaluate/" + slug, headers=owner).json()
     evaluation = "/api/evaluations/" + result["evaluation_id"]

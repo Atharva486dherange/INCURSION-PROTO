@@ -27,7 +27,7 @@ export function JourneyProgress({ currentStep, labels }: JourneyProgressProps) {
               )}
               <span
                 aria-current={isCurrent ? "step" : undefined}
-                className={`relative z-10 inline-flex w-7 h-7 items-center justify-center rounded-full border text-xs font-bold ${
+                className={`relative z-10 inline-flex w-7 h-7 items-center justify-center rounded-full border text-sm font-semibold ${
                   isCurrent || isComplete
                     ? "bg-[#168447] border-[#168447] text-white"
                     : "bg-white border-[#C7D1CC] text-[#59636D]"
@@ -35,7 +35,7 @@ export function JourneyProgress({ currentStep, labels }: JourneyProgressProps) {
               >
                 {number}
               </span>
-              <span className={`text-[11px] sm:text-xs font-semibold leading-tight ${isCurrent ? "text-[#20283A]" : "text-[#69737D]"}`}>
+              <span className={`text-sm font-medium wrap-anywhere ${isCurrent ? "text-[#20283A]" : "text-[#69737D]"}`}>
                 {label}
               </span>
             </li>

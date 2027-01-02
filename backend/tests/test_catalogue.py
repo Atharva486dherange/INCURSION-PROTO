@@ -6,67 +6,12 @@ import pytest
 
 from app.catalogue import CATALOGUE, DOCUMENT_IDS, FOLLOW_UP_KEYS, SCHEMES
 from app.schemas.journey import JourneyInput
+from app.services.demo_profiles import CHECKLISTS, PROFILES, passing_profile
 from app.services.journey import evaluate
-
-# Baseline profile, yes/no follow-ups and a single change that should fail each screen.
-STUDENT = dict(state="Maharashtra", categoryGroup="SC", sscPassed=True, currentlyEnrolledPostMatric=True)
-BANK = dict(ageYears=32, hasEligibleBankAccount=True)
-
-PROFILES = {
-    "mh-post-matric-freeship-sc": (
-        dict(STUDENT, parentAnnualIncome=250001, institutionInMaharashtra=True, professionalCourse=False),
-        "-hosteller -fatherRecord", {"parentAnnualIncome": 250000}),
-    "mh-post-matric-scholarship-sc": (
-        dict(STUDENT, parentAnnualIncome=250000, professionalCourse=True),
-        "withinCourseLimit -repeatedClassTwice -fatherRecord -hosteller -studyGap -marriedStudent",
-        {"parentAnnualIncome": 250001}),
-    "mh-shahu-merit": (STUDENT, "juniorCollege sscMerit", {"categoryGroup": "General"}),
-    "mh-post-matric-st": (
-        dict(STUDENT, categoryGroup="ST", annualHouseholdIncome=240000, professionalCourse=True),
-        "-twoYearDrop -renewalST", {"categoryGroup": "SC"}),
-    "mh-construction-worker": ({"ageYears": 18}, "constructionTrade constructionDays", {"ageYears": 17}),
-    "mh-construction-school": ({}, "bocwRegistered firstTwoChildren classOneTen schoolAttendance",
-                               {"schoolAttendance": False}),
-    "mh-construction-marriage": ({}, "bocwRegistered workerFirstMarriage", {"workerFirstMarriage": False}),
-    "mh-shravan-bal": (dict(state="Maharashtra", ageYears=65, annualHouseholdIncome=20999),
-                       "-listedBpl", {"ageYears": 64}),
-    "mh-sanjay-gandhi": (dict(state="Maharashtra", annualHouseholdIncome=21000),
-                         "niradharGroup -listedBpl -medicalClaim", {"annualHouseholdIncome": 21001}),
-    "mh-farm-mechanisation": (dict(categoryGroup="General"),
-                              "mahaFarmer singleComponent -recentSubsidy -tractorEquipment", {"recentSubsidy": True}),
-    "in-pm-kisan": (dict(farmerCultivableLand=True, incomeTaxPayerInHousehold=False),
-                    "-institutionalLand -publicOffice -govEmployee -pension10k -registeredProfession",
-                    {"incomeTaxPayerInHousehold": True}),
-    "mh-majhi-ladki-bahin": (dict(ageYears=65, state="Maharashtra", annualHouseholdIncome=200000),
-                             "womanApplicant ladkiFamily personalLinked -ladkiTax -ladkiEmployee -ladkiBenefit "
-                             "-ladkiOffice -ladkiVehicle -useMarriageCard", {"ladkiVehicle": True}),
-    "in-pm-ujjwala": (dict(ageYears=18), "womanApplicant -existingLpg deprivation -addressDiffers",
-                      {"existingLpg": True}),
-    "in-ayushman-70": (dict(ageYears=70), "indianCitizen", {"ageYears": 69}),
-    "in-pmsby": (BANK, "pmsbyProvider -pmsbyDuplicate pmsbyDebit", {"ageYears": 71}),
-    "in-pmjjby": (BANK, "pmjjbyProvider -pmjjbyDuplicate pmjjbyDebit", {"ageYears": 51}),
-    "in-e-shram": (dict(ageYears=59), "unorganised -epfoEsic -personalTaxpayer -govNps -governmentWorker",
-                   {"ageYears": 60}),
-    "in-pm-sym": (dict(ageYears=40), "unorganised monthlyLimit -personalTaxpayer -epfoEsic -npsMember -governmentPension",
-                  {"npsMember": True}),
-    "in-atal-pension": (dict(BANK, ageYears=40), "indianCitizen birthday40 savingsAccount -everTaxpayer -existingApy",
-                        {"birthday40": False}),
-    "in-pm-surya-ghar": ({}, "indianCitizen suitableRoof powerConnection -otherSolarSupport", {"otherSolarSupport": True}),
-    "in-vishwakarma": (dict(ageYears=18), "traditionalCraft -otherArtisan -govFamily -creditOverlap",
-                       {"govFamily": True}),
-    "in-sukanya": ({}, "girlGuardian girlUnderTen -existingSukanya -twoAccounts", {"girlUnderTen": False}),
-}
-
-
-def passing_profile(slug):
-    basics, answers, _ = PROFILES[slug]
-    return dict(consent_flag=True, **basics, answers={
-        key.lstrip("-"): not key.startswith("-") for key in answers.split()
-    })
 
 
 def test_all_schemes_have_independent_examples_and_sources():
-    assert set(PROFILES) == set(SCHEMES)
+    assert set(PROFILES) == set(CHECKLISTS) == set(SCHEMES)
     assert len(SCHEMES) == len(CATALOGUE)
     assert FOLLOW_UP_KEYS.isdisjoint(JourneyInput.model_fields)
     assert len(DOCUMENT_IDS) < 200

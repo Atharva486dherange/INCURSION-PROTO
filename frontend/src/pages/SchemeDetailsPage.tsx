@@ -3,13 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileCheck2 } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
+import { readinessLabels } from "../components/ui/EligibilityStatus";
 import { SchemeQuestions } from "../components/SchemeQuestions";
 import { TopicArt, topicTitle } from "../components/TopicArt";
 import { catalogueService } from "../services/catalogueService";
 
 export function SchemeDetailsPage() {
   const { slug = "" } = useParams();
-  const { evaluationBySlug, hasSubmittedProfile, syncStatus, language } = useCaseProfile();
+  const { evaluationBySlug, hasSubmittedProfile, syncStatus, retrySync, language } = useCaseProfile();
   const scheme = catalogueService.getSchemeBySlug(slug, evaluationBySlug);
   if (!scheme) return <section><h1>Scheme not found</h1><Link to="/schemes">Browse schemes</Link></section>;
   const result = evaluationBySlug[scheme.slug];
@@ -22,7 +23,7 @@ export function SchemeDetailsPage() {
           <p className="section-kicker">{scheme.jurisdiction} · {topicTitle(scheme.category, language)}</p>
           <h1>{scheme.name}</h1>
           <p>{scheme.department}</p>
-          <p className="review-label">Source status · {scheme.verificationStatus.replaceAll("_", " ").toLowerCase()}</p>
+          <p className="review-label">Rule version {scheme.versionLabel} · Source {scheme.verificationStatus.replaceAll("_", " ").toLowerCase()}</p>
         </div>
       </header>
       <div className="detail-layout">
@@ -40,11 +41,12 @@ export function SchemeDetailsPage() {
                 result.candidate_status === "NOT_A_MATCH_BASED_ON_KNOWN_FACTS" ? "A listed condition does not match" :
                 result.candidate_status === "MANUAL_REVIEW" ? "Confirm a condition" : "More information needed"}</h2>
               <p>{result.reason}</p>
-              <p className="muted">The issuing authority makes the final decision.</p>
+              <p><strong>{readinessLabels[result.aggregate_status]}</strong> · The issuing authority makes the final decision.</p>
             </section>
           )}
           <SchemeQuestions key={scheme.slug + ":" + (hasSubmittedProfile ? "saved" : "new")} scheme={scheme} />
-          {hasSubmittedProfile && syncStatus === "error" && <p role="alert">The evaluator is unavailable. Please retry your answers.</p>}
+          {syncStatus === "loading" && <p role="status">Checking the saved answers…</p>}
+          {syncStatus === "error" && <p role="alert">The evaluator is unavailable. <button className="text-link" onClick={retrySync}>Retry evaluation</button></p>}
           <SetuAI key={scheme.slug} scheme={scheme.slug} />
           <section className="detail-section">
             <h2>Eligibility conditions</h2>
@@ -74,7 +76,7 @@ export function SchemeDetailsPage() {
             <h2>Official sources</h2>
             <ul className="source-list">{scheme.sourceReferences.map((source) => (
               <li key={source.sourceId}><a href={source.officialUrl} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={14}/></a>
-                <small>{source.issuingAuthority} · Checked {source.snapshotDate}</small></li>
+                <small>{source.issuingAuthority} · Snapshot {source.snapshotDate} · {source.verificationStatus.replaceAll("_", " ").toLowerCase()}</small></li>
             ))}</ul>
           </section>
         </div>

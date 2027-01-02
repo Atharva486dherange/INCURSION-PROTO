@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.services.preparation import replay_delta
 from app.models.journey import CaseConflict, CitizenCase
 from app.repositories.journey import append_audit, conflicts_for
-from app.schemas.journey import CaseView, ConflictDecision, ConflictView, JourneyInput
+from app.schemas.journey import CaseView, ConflictDecision, ConflictView, JourneyInput, as_utc
 
 OPEN = {"UNRESOLVED", "KEPT_FOR_MANUAL_REVIEW"}
 
@@ -17,7 +17,7 @@ def case_view(db: Session, case: CitizenCase) -> CaseView:
         case_id=case.id, case_ref=f"NS-{case.id.hex[:12].upper()}",
         profile=JourneyInput.model_validate(case.profile_json),
         conflicts=[ConflictView.model_validate(row, from_attributes=True) for row in conflicts_for(db, case.id)],
-        created_at_utc=case.created_at.replace(tzinfo=UTC),
+        created_at_utc=as_utc(case.created_at),
     )
 
 
@@ -34,21 +34,24 @@ def save_profile(db: Session, profile: JourneyInput, case: CitizenCase | None = 
     else:
         case.profile_json = snapshot
         case.updated_at = now
-    was_open = bool(case.id and any(row.status in OPEN for row in conflicts_for(db, case.id)))
-    replay = replay_delta(previous, snapshot, was_open, was_open)
-    append_audit(db, case, "PROFILE_SAVED", previous, {**snapshot, **({"eligibility_replay": replay} if replay else {})})
+    existing = conflicts_for(db, case.id)
+    was_open = any(row.status in OPEN for row in existing)
     income = profile.annualHouseholdIncome
-    if profile.conflict_sample == "income" and income is not None and income != 180000:
-        existing = conflicts_for(db, case.id)
-        if not any(row.value_a == income for row in existing):
-            conflict = CaseConflict(
-                case_id=case.id, value_a=income, value_b=180000,
-                source_a="Entered demo profile", source_b="Synthetic sample record",
-                source_a_date=now, source_b_date=datetime(2026, 11, 4, 9, tzinfo=UTC),
-                status="UNRESOLVED",
-            )
-            db.add(conflict)
-            append_audit(db, case, "CONFLICT_DETECTED", {}, {"entered": income, "sample": 180000})
+    new_conflict = (
+        profile.conflict_sample == "income" and income is not None and income != 180000
+        and not any(row.value_a == income and row.status in OPEN for row in existing)
+    )
+    replay = replay_delta(previous, snapshot, was_open, was_open or new_conflict)
+    append_audit(db, case, "PROFILE_SAVED", previous, {**snapshot, **({"eligibility_replay": replay} if replay else {})})
+    if new_conflict:
+        conflict = CaseConflict(
+            case_id=case.id, value_a=income, value_b=180000,
+            source_a="Entered demo profile", source_b="Synthetic sample record",
+            source_a_date=now, source_b_date=datetime(2026, 11, 4, 9, tzinfo=UTC),
+            status="UNRESOLVED",
+        )
+        db.add(conflict)
+        append_audit(db, case, "CONFLICT_DETECTED", {}, {"entered": income, "sample": 180000})
     db.flush()
     return case
 
@@ -68,8 +71,12 @@ def resolve(db: Session, case: CitizenCase, conflict: CaseConflict, decision: Co
     conflict.resolved_value = value
     previous_profile = dict(case.profile_json)
     if value is not None:
-        case.profile_json = {**case.profile_json, "annualHouseholdIncome": value, "conflict_sample": None}
+        unsure = [key for key in previous_profile.get("unsure_fields", []) if key != "annualHouseholdIncome"]
+        case.profile_json = {
+            **previous_profile, "annualHouseholdIncome": value, "conflict_sample": None, "unsure_fields": unsure,
+        }
         case.updated_at = datetime.now(UTC)
-    replay = replay_delta(previous_profile, case.profile_json, True, value is None)
+    is_open = any(row.status in OPEN for row in conflicts_for(db, case.id))
+    replay = replay_delta(previous_profile, case.profile_json, True, is_open)
     append_audit(db, case, decision.action, before, {"status": status, "resolved_value": value,
                  **({"eligibility_replay": replay} if replay else {})})
