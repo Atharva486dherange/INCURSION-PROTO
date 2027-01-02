@@ -2,6 +2,16 @@
 
 The guide offers captions and on-demand speech in English, Hindi and Marathi. The JSON file at [voiceScripts.json](../frontend/src/config/voiceScripts.json) contains 15 topics and all 45 translations. Captions and audio generation use the same text. The panel remembers its language in the current tab.
 
+## Follow the guide
+
+Open the round voice button on the home page. The first topic explains how to find a scheme. Press **Play** for audio or use the caption and buttons directly. Select **Find schemes for me** to answer questions, or **Browse all schemes** to search by name or filter the directory.
+
+A first-time visitor can create a synthetic demo profile. After sign-in the home page opens. When a visitor started from a scheme, the guide can reopen that scheme. In the finder the guide points to the relevant question and leaves answers and submission under the visitor’s control.
+
+From a scheme, open the eligibility conditions or checklist. Mark the sample records you have, select **Show remaining only** to review missing records, and choose **Check application readiness**. The guide carries the selected scheme through these pages. The issuing department makes the final decision.
+
+The route actions and labels live in [guideActions.ts](../frontend/src/config/guideActions.ts). The links, captions and controls work without playing audio. The existing clips are synthesized and the text and buttons change with the selected guide language.
+
 ## Regenerate recordings
 
 Use Python 3.12 and FFmpeg for the compressed website files. Create a dedicated Python environment for the voice tools. Mithi's English dependency Misaki requires a Python version earlier than 3.13. Install the free dependencies and download the model once. Run these commands from the repository root.
@@ -25,6 +35,8 @@ The model license has no licensing charge. Generation uses local compute. Websit
 - Open the guide on Home and confirm audio starts only after pressing Play. Pause, resume, replay, mute and stop.
 - Change language and topic while playing. Confirm that the previous clip stops and captions update. Navigate to another page and confirm playback stops.
 - Check the landing page, both scheme finder steps, results, scheme details, checklist, readiness and Help. Try touch and keyboard navigation at mobile and desktop widths.
+- Start signed out, select a scheme, create a synthetic profile and use the guide to return to the same scheme. Confirm the browser focuses the requested field when you use the guide.
+- Exercise the document list at 320 px, 390 px, tablet and desktop widths. Check dark mode, the largest text setting and the keyboard-accessible slider names. Verify that the guide opens readiness for the scheme chosen in the checklist.
 - Ask fluent speakers to review pronunciation, pace and meaning in English, Hindi and Marathi before calling the recordings language-reviewed.
 
 ## Attribution

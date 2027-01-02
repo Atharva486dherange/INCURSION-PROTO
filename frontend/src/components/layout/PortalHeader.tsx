@@ -201,6 +201,7 @@ export function PortalHeader() {
             <Link to={active ? "/dashboard" : "/login"} className="dashboard-link" aria-label={active ? dashboard : "Sign in or register"}>
               <CircleUserRound size={19} /><span>{active ? dashboard : "Sign in"}</span>
             </Link>
+            <span id="mobile-reading-slot" />
             <ThemeSwitch language={language} />
             <div ref={menu} className="portal-menu" onKeyDown={(event) => {
               if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }

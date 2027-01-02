@@ -56,6 +56,7 @@ html:not([data-theme="dark"]) :is(.action-button, .result-open):hover {
   outline-offset: 3px;
 }
 
+.checklist-page { container: documents / inline-size; }
 .checklist-page .detail-mast { align-items: center; padding-block: .9rem 1.25rem; }
 .checklist-page .document-icon { border-radius: .75rem; }
 .checklist-card .question-field { font-weight: 600; }
@@ -207,7 +208,7 @@ html:not([data-theme="dark"]) :is(.action-button, .result-open):hover {
 .voice-next-secondary { color: var(--action); border: 1px solid var(--rule); }
 .voice-next-secondary:hover { background: var(--soft); }
 
-@media (max-width: 600px) {
+@container documents (max-width: 36rem) {
   .checklist-card .check-progress { grid-template-columns: minmax(0, 1fr); }
   .checklist-card .document-list .document-row { grid-template-columns: 1.6rem minmax(0, 1fr); padding: .75rem; }
   .document-row-icon { inline-size: 1.6rem; block-size: 1.6rem; }
@@ -260,4 +261,87 @@ html[data-theme="dark"]:not([data-reading~="contrast"]) #root .setu-guide {
 
 html[data-theme="dark"]:not([data-reading~="contrast"]) #root .guide-trigger {
   background-color: #17634d !important;
+}
+
+/* On phones the reading control shares the sticky header, clear of the text. */
+#mobile-reading-slot { display: contents; }
+@media (max-width: 760px) {
+  #mobile-reading-slot .reading-launcher {
+    position: static;
+    display: grid;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--rule);
+    box-shadow: none;
+    background: var(--surface-tint);
+    color: var(--action);
+  }
+  #mobile-reading-slot svg { width: 21px; height: 21px; }
+  html[data-reading~="left"] #mobile-reading-slot .reading-launcher { order: -1; }
+  html[data-reading~="size"] #mobile-reading-slot .reading-launcher { width: 50px; height: 50px; }
+  html[data-reading~="size"] #mobile-reading-slot svg { width: 28px; height: 28px; }
+  .access-card :is(select, .access-submit) { scroll-margin-block: 8rem 9rem; }
+}
+@media (max-width: 500px) {
+  .portal-head .brand > span { display: none; }
+}
+@media (max-height: 760px) {
+  .setu-guide .guide-panel { padding: .75rem; max-height: calc(100dvh - 5.5rem); }
+  .guide-panel-head { margin-bottom: .4rem; }
+  .voice-locale { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .55rem; }
+  .setu-guide .voice-locale label { margin: 0; max-width: 8.5rem; }
+  .voice-stage { margin: .4rem 0; padding: .25rem .5rem; }
+  .voice-controls, .voice-next-actions { margin-top: .45rem; }
+  .voice-status { margin: .35rem 0; }
+  .voice-caption { padding: .45rem .6rem; line-height: 1.45; }
+}
+@media (max-width: 375px) {
+  .guide-panel-head { grid-template-columns: minmax(0, 1fr) 44px; }
+  .guide-panel-icon { display: none; }
+  .guide-panel-head h2 { text-wrap: wrap; }
+  .access-card { padding: 1rem; }
+}
+
+/* Respond to the space the text actually has, including the text size setting. */
+.checklist-card .check-progress progress { min-inline-size: 0; }
+.checklist-card .document-state { grid-template-columns: minmax(0, 1fr); }
+.checklist-card .document-state span { overflow-wrap: anywhere; }
+@container documents (max-width: 18rem) {
+  .checklist-page .detail-mast .document-icon, .checklist-card .document-row-icon { display: none; }
+  .checklist-card { padding: 10px; }
+  .checklist-card .document-list .document-row { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .checklist-card .document-state { grid-column: 1; }
+  .checklist-card .check-progress { padding: 12px; }
+  .checklist-card .detail-actions { padding-inline-end: 0; }
+  .checklist-card .document-state select { padding-inline: .3rem; }
+}
+@media (min-width: 761px) and (max-width: 1220px) {
+  html[data-reading-levels~="large"] .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1220px) {
+  html[data-reading-levels~="large"] .portal-head .dashboard-link span { display: none; }
+  html[data-reading-levels~="large"] .portal-head .brand > span { display: none; }
+  html[data-reading-levels~="large"] .portal-head .portal-actions { gap: 6px; }
+}
+@media (max-width: 760px) {
+  html[data-reading-levels~="large"] { --portal-gutter: 12px; }
+  html[data-reading-levels~="large"] .portal-head .portal-actions { gap: 4px; }
+  html[data-reading-levels~="large"] .portal-head .brand img { min-width: 28px; }
+  html[data-reading-levels~="large"] .portal-language select { padding-inline-end: 12px; }
+  html[data-reading-levels~="large"] .setu-guide { inset-inline-end: 10px; bottom: 10px; }
+  html[data-reading-levels~="large"] .setu-guide .guide-panel {
+    width: min(24rem, calc(100vw - 20px));
+    max-height: calc(100dvh - 90px);
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  html[data-reading-levels~="large"] .voice-locale { display: block; }
+  html[data-reading-levels~="large"] .voice-locale label { max-width: none; }
+  html[data-reading-levels~="large"] .guide-panel-head { grid-template-columns: minmax(0, 1fr) 44px; }
+  html[data-reading-levels~="large"] .guide-panel-icon { display: none; }
+}
+@media (max-width: 390px) {
+  html[data-reading-levels~="large"] .voice-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  html[data-reading-levels~="large"] .voice-controls .voice-play { grid-column: 1 / -1; }
 }

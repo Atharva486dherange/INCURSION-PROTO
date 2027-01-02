@@ -35,6 +35,14 @@ The organizer update allows a team-built myScheme-style catalogue and clearly la
 
 No real citizen data, payments or official applications were used. The live model was not exercised in this verification. The optional local model path was checked with controlled test responses. No GitHub publication or external access check is part of these results.
 
+## Guide and document checklist · 2 January 2027
+
+- [x] Keep the existing 45 audio clips and add actions in English, Hindi and Marathi for search, profile questions, eligibility, documents and readiness.
+- [x] Check registration and sign-in with synthetic profiles, including returning to a scheme selected before sign-in.
+- [x] Align document names, issuing authorities and status controls. Check all 22 catalogue schemes at 390 px and exercise the remaining-items filter in light and dark themes.
+- [x] Label the five reading sliders for keyboard and screen reader users and move the accessibility control into the mobile header.
+- [x] Run 26 frontend tests and the Pages package checks. All 44 eligibility fixtures, 94 checklist checks and 23 uncertainty cases passed. These tests check the bundled examples. Source verification remains a separate task.
+
 ## Repeat locally
 
 Follow the [README](../README.md). From backend run `python -m pytest -q`, `python -m alembic upgrade head` and `python -m alembic check` against a disposable local SQLite database. From frontend run `npm test`, `npm run build` and `npm run build:pages`. The last command replaces the generated site files. From the root run `python scripts/audit-catalogue.py` and `python scripts/preview_round2.py`.

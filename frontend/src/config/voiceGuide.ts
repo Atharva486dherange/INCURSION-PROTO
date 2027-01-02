@@ -8,7 +8,7 @@ export const voiceTopic = (topic: VoiceTopic, language: GuideLanguage) =>
   import.meta.env.BASE_URL + "audio/" + topic + "_" + language + ".mp3";
 
 export function topicsFor(path: string, search: string): readonly VoiceTopic[] {
-  if (path === "/") return ["welcome", "introduction", "faq"];
+  if (path === "/") return ["introduction", "welcome", "faq"];
   if (path === "/profile") {
     const step = new URLSearchParams(search).get("step");
     return step === "2" ? ["personal", "occupation", "income", "matching"] : ["personal", "location", "age"];

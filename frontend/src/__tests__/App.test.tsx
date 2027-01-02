@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../app/App";
+import { ReadingLevels } from "../components/ReadingLevels";
 import { assignAnswer } from "../components/SchemeQuestions";
 import { SCHEMES, documentPlan, EMPTY_PROFILE } from "../services/catalogueService";
 
@@ -144,6 +145,15 @@ describe("NagrikSetu citizen journeys", () => {
     expect(localStorage.getItem("setu-theme")).toBe("system");
   });
 
+  it("names the reading sliders separately from their changing values", () => {
+    const { rerender } = render(<ReadingLevels languageIndex={0} />);
+    for (const name of ["Contrast", "Text size", "Letter spacing", "Line height", "Colour saturation"]) {
+      expect(screen.getByRole("slider", { name })).toHaveAttribute("aria-valuetext");
+    }
+    rerender(<ReadingLevels languageIndex={2} />);
+    expect(screen.getByRole("slider", { name: "अक्षर आकार" })).toHaveValue("100");
+  });
+
   it("opens the guide without playing and remembers the guide language", async () => {
     const user = userEvent.setup();
     renderApp();
@@ -152,8 +162,11 @@ describe("NagrikSetu citizen journeys", () => {
     const panel = screen.getByRole("region", { name: /Citizen Voice Guide/i });
     expect(within(panel).getByRole("status")).toHaveTextContent("Ready to play");
     expect(panel.querySelector("audio")).not.toHaveAttribute("autoplay");
+    expect(within(panel).getByLabelText("Guidance topic")).toHaveValue("introduction");
     await user.selectOptions(within(panel).getByLabelText("Guide language"), "mr");
     const translatedPanel = screen.getByRole("region", { name: "नागरिक आवाज मार्गदर्शक" });
+    await user.selectOptions(within(translatedPanel).getByLabelText("मार्गदर्शनाचा विषय"), "welcome");
+    expect(translatedPanel.querySelector("audio")).toHaveAttribute("src", expect.stringContaining("welcome_mr.mp3"));
     await user.selectOptions(within(translatedPanel).getByLabelText("मार्गदर्शनाचा विषय"), "introduction");
     expect(translatedPanel.querySelector("audio")).toHaveAttribute("src", expect.stringContaining("introduction_mr.mp3"));
     expect(translatedPanel.querySelector("audio")).toHaveAttribute("preload", "none");
@@ -163,6 +176,23 @@ describe("NagrikSetu citizen journeys", () => {
     expect(launcher).toHaveAttribute("aria-expanded", "false");
     await user.click(launcher);
     expect(screen.getByLabelText("मार्गदर्शकाची भाषा")).toHaveValue("mr");
+  });
+
+  it("guides a first-time visitor back to the selected scheme after profile creation", async () => {
+    const user = userEvent.setup();
+    renderApp("/schemes/in-pm-kisan", false);
+    const openGuide = () => user.click(screen.getByRole("button", { name: /open citizen voice guide/i }));
+    await screen.findByRole("heading", { name: "Start with a profile" });
+    await openGuide();
+    await user.click(screen.getByRole("button", { name: "Create or reopen a demo profile" }));
+    expect(screen.getByLabelText("Starting persona")).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Create profile" }));
+    await screen.findByRole("heading", { level: 1, name: /Which schemes can I apply for/i });
+    await openGuide();
+    const resume = screen.getByRole("link", { name: "Return to your selected scheme" });
+    expect(resume).toHaveAttribute("href", "/schemes/in-pm-kisan");
+    await user.click(resume);
+    expect(screen.getByRole("heading", { name: "Eligibility conditions" })).toBeVisible();
   });
 
   it("lets the voice guide point to scheme conditions and carry the chosen scheme to readiness", async () => {

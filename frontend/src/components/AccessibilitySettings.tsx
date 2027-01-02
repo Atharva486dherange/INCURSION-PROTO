@@ -1,5 +1,6 @@
 import { ReadingLevels, levelIds } from "./ReadingLevels";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Accessibility, X } from "lucide-react";
 import { useCaseProfile } from "../app/CaseContext";
 
@@ -37,6 +38,15 @@ export function AccessibilitySettings() {
   const dialog = useRef<HTMLDialogElement>(null);
   const footer = useRef<HTMLButtonElement>(null);
   const [tip, setTip] = useState("");
+  const [mobileSlot, setMobileSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const mobile = window.matchMedia?.("(max-width: 760px)");
+    if (!mobile) return;
+    const moveLauncher = () => setMobileSlot(mobile.matches ? document.getElementById("mobile-reading-slot") : null);
+    moveLauncher();
+    mobile.addEventListener("change", moveLauncher);
+    return () => mobile.removeEventListener("change", moveLauncher);
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.reading = settings.join(" ");
     window.dispatchEvent(new Event("nagriksetu:reading"));
@@ -67,9 +77,11 @@ export function AccessibilitySettings() {
       document.removeEventListener("pointerout", clear); document.removeEventListener("focusout", clear);
     };
   }, [settings]);
+  const launcher = <button type="button" className="reading-launcher" aria-label={title} title={title}
+    aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><Accessibility aria-hidden="true"/></button>;
   return <div className="reading-tools">
     <button className="reading-entry" ref={footer} onClick={() => dialog.current?.showModal()}>{title}</button>
-    {!settings.includes("hide") && <button className="reading-launcher" aria-label={title} title={title} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}><Accessibility aria-hidden="true"/></button>}
+    {!settings.includes("hide") && (mobileSlot ? createPortal(launcher, mobileSlot) : launcher)}
     {settings.includes("tips") && tip && <span className="reading-tip">{tip}</span>}
     <dialog ref={dialog} aria-labelledby="reading-title" className="reading-panel" onClose={() => { if (settings.includes("hide")) footer.current?.focus(); }}>
       <header><h2 id="reading-title">{title}</h2><button autoFocus aria-label={["Close","बंद करें","बंद करा"][i]} onClick={() => dialog.current?.close()}><X/></button></header>

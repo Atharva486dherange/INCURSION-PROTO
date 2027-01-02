@@ -68,7 +68,8 @@ function PageGuidance({ topics, language, path, search, muted, onMute, close }: 
 }) {
   const [topic, setTopic] = useState(topics[0]);
   const copy = voiceLabels[language];
-  const actions = guideActions(path, search, topic, language);
+  const { state } = useLocation();
+  const actions = guideActions(path, search, topic, language, state?.resume);
   const stage = guideStage(path, language);
   return <>
     {stage && <p className="voice-stage">{stage}</p>}
@@ -139,16 +140,18 @@ export function VoiceGuide() {
         </div>
         <button type="button" onClick={() => close()} aria-label={copy.close}><X size={20} aria-hidden="true"/></button>
       </header>
-      <label htmlFor="voice-language">{copy.language}</label>
-      <select id="voice-language" value={locale} onChange={(event) => {
-        const next = event.target.value as GuideLanguage;
-        setLocale(next);
-        try { sessionStorage.setItem(languageKey, next); } catch { /* The open guide retains the selection. */ }
-      }}>
-        <option lang="en" value="en">English</option>
-        <option lang="hi" value="hi">हिन्दी</option>
-        <option lang="mr" value="mr">मराठी</option>
-      </select>
+      <div className="voice-locale">
+        <label htmlFor="voice-language">{copy.language}</label>
+        <select id="voice-language" value={locale} onChange={(event) => {
+          const next = event.target.value as GuideLanguage;
+          setLocale(next);
+          try { sessionStorage.setItem(languageKey, next); } catch { /* The open guide retains the selection. */ }
+        }}>
+          <option lang="en" value="en">English</option>
+          <option lang="hi" value="hi">हिन्दी</option>
+          <option lang="mr" value="mr">मराठी</option>
+        </select>
+      </div>
       <PageGuidance key={route} topics={topicsFor(pathname, search)} path={pathname} search={search}
         language={locale} muted={muted} onMute={() => setMuted((value) => !value)} close={() => close(false)}/>
     </section>}

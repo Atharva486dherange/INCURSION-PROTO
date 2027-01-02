@@ -30,6 +30,6 @@ export function ReadingLevels({languageIndex}:{languageIndex:number}) {
     root.dataset.readingLevels=controls.filter(c=>values[c.id]!==c.default).map(c=>c.id).join(" ");
     try{localStorage.setItem(levelsKey,JSON.stringify(values));}catch{/* local session */}
   },[values]);
-  return <div className="reading-levels">{controls.map(c=><label key={c.id}><span>{c.names[languageIndex]} <output>{values[c.id]}%</output></span>
-    <input type="range" min={c.min} max={c.max} step={c.step} value={values[c.id]} aria-valuetext={values[c.id]+"%"} onChange={e=>setValues({...values,[c.id]:Number(e.target.value)})}/></label>)}</div>;
+  return <div className="reading-levels">{controls.map(c=><label key={c.id} htmlFor={"reading-" + c.id}><span>{c.names[languageIndex]} <span aria-hidden="true">{values[c.id]}%</span></span>
+    <input id={"reading-" + c.id} type="range" min={c.min} max={c.max} step={c.step} value={values[c.id]} aria-valuetext={values[c.id]+"%"} onChange={e=>setValues({...values,[c.id]:Number(e.target.value)})}/></label>)}</div>;
 }

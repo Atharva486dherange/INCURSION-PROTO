@@ -25,7 +25,7 @@ export function ProfileAccessPage() {
     <section className="access-intro">
       <img src={logo} alt="" width="72" height="72" className="official-mark"/>
       <p className="section-kicker">NagrikSetu workspace</p>
-      <h1 id="guide-profile-access" tabIndex={-1}>Start with a profile</h1>
+      <h1>Start with a profile</h1>
       <p>Keep your scheme checks and document checklist together while you explore.</p>
       <ul>
         <li><CircleUserRound size={21}/> Answer questions at your own pace</li>
@@ -35,18 +35,18 @@ export function ProfileAccessPage() {
     </section>
     <section className="access-card" aria-label="Profile access">
       <div className="access-tabs" role="group" aria-label="Profile access options">
-        <button type="button" aria-pressed={mode === "register"} onClick={() => setMode("register")}>Register</button>
+        <button id="guide-register-tab" type="button" aria-pressed={mode === "register"} onClick={() => setMode("register")}>Register</button>
         <button type="button" aria-pressed={mode === "login"} onClick={() => setMode("login")}>Log in</button>
       </div>
       <h2>{mode === "register" ? "Create a demo profile" : "Log in to a demo profile"}</h2>
       <p>{mode === "register" ? "Choose a starting persona. You can answer or skip each scheme question later." : "Select a profile created in this tab."}</p>
       <form onSubmit={submit}>
         {mode === "register" ? <label>Starting persona
-          <select value={persona} onChange={(e) => setPersona(e.target.value as typeof persona)}>
+          <select id="guide-profile-access" value={persona} onChange={(e) => setPersona(e.target.value as typeof persona)}>
             {personas.map((p) => <option key={p}>{p}</option>)}
           </select>
         </label> : profiles.length ? <label>Demo profile
-          <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <select id="guide-profile-access" value={selected} onChange={(e) => setSelected(e.target.value)}>
             {profiles.map((p) => <option key={p.id} value={p.id}>{profileLabel(p)}</option>)}
           </select>
         </label> : <p role="status">No profiles in this tab yet. Register to create one.</p>}

@@ -4,6 +4,7 @@ import { catalogueService, SCHEMES } from "../services/catalogueService";
 const labels = {
   find: { en: "Find schemes for me", hi: "मेरे लिए योजनाएँ खोजें", mr: "माझ्यासाठी योजना शोधा" },
   browse: { en: "Browse all schemes", hi: "सभी योजनाएँ देखें", mr: "सर्व योजना पाहा" },
+  resume: { en: "Return to your selected scheme", hi: "चुनी हुई योजना पर वापस जाएँ", mr: "निवडलेल्या योजनेवर परत जा" },
   profile: { en: "Create or reopen a demo profile", hi: "डेमो प्रोफ़ाइल बनाएँ या खोलें", mr: "नमुना प्रोफाइल तयार करा किंवा उघडा" },
   location: { en: "Go to state and district", hi: "राज्य और ज़िले पर जाएँ", mr: "राज्य आणि जिल्ह्यावर जा" },
   age: { en: "Go to the age question", hi: "उम्र के सवाल पर जाएँ", mr: "वयाच्या प्रश्नावर जा" },
@@ -24,12 +25,17 @@ const labels = {
 
 type Action = { label: string } & ({ to: string } | { targets: string[] });
 
-export function guideActions(path: string, search: string, topic: VoiceTopic, language: GuideLanguage): Action[] {
+export function guideActions(path: string, search: string, topic: VoiceTopic, language: GuideLanguage, resume?: unknown): Action[] {
   const link = (label: keyof typeof labels, to: string): Action => ({ label: labels[label][language], to });
   const show = (label: keyof typeof labels, ...targets: string[]): Action => ({ label: labels[label][language], targets });
   const params = new URLSearchParams(search);
 
-  if (path === "/login") return [show("profile", "guide-profile-access")];
+  if (topic === "faq") return path === "/help" ? [show("faq", "faq-section")] : [link("faq", "/help")];
+  if (path === "/" && typeof resume === "string" && resume.startsWith("/schemes/")) {
+    const scheme = catalogueService.getSchemeBySlug(resume.slice("/schemes/".length).split("?")[0]);
+    if (scheme) return [link("resume", "/schemes/" + scheme.slug), link("find", "/profile"), link("browse", "/schemes")];
+  }
+  if (path === "/login") return [show("profile", "guide-profile-access", "guide-register-tab")];
   if (path === "/profile") {
     if (params.get("step") !== "2") {
       return topic === "age" ? [show("age", "wizard-age", "wizard-age-heading")]
@@ -57,7 +63,6 @@ export function guideActions(path: string, search: string, topic: VoiceTopic, la
     return topic === "documents" ? [show("status", "checklist-items"), next] : [next];
   }
   if (path === "/readiness") return [show("summary", "readiness-next")];
-  if (topic === "faq") return path === "/help" ? [show("faq", "faq-section")] : [link("faq", "/help")];
   return [link("find", "/profile"), link("browse", "/schemes")];
 }
 
