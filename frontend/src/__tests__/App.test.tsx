@@ -144,19 +144,25 @@ describe("NagrikSetu citizen journeys", () => {
     expect(localStorage.getItem("setu-theme")).toBe("system");
   });
 
-  it("opens the circular guide and shows translated tips without synthetic speech", async () => {
+  it("opens the guide without playing and remembers the guide language", async () => {
     const user = userEvent.setup();
     renderApp();
-    const trigger = screen.getByRole("button", { name: /Open Setu Guide/i });
-    await user.click(trigger);
-    expect(screen.getByRole("region", { name: /Setu Guide/i })).toBeVisible();
-    expect(screen.getByText(/human recording has not been added/i)).toBeVisible();
-    await user.selectOptions(screen.getByLabelText(/Guide language/i), "mr");
-    expect(screen.getByText(/मानवी ध्वनिमुद्रण अजून जोडलेले नाही/i)).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /पुढील सूचना/i }));
-    expect(within(screen.getByRole("region", { name: /सेतू मार्गदर्शक/i })).getByText("श्रेणी किंवा सरकारी स्तरानुसार योजना पाहा. अटी आणि स्रोत पाहण्यासाठी योजना उघडा.")).toBeVisible();
+    const launcher = screen.getByRole("button", { name: /Open Citizen Voice Guide/i });
+    await user.click(launcher);
+    const panel = screen.getByRole("region", { name: /Citizen Voice Guide/i });
+    expect(within(panel).getByRole("status")).toHaveTextContent("Ready to play");
+    expect(panel.querySelector("audio")).not.toHaveAttribute("autoplay");
+    await user.selectOptions(within(panel).getByLabelText("Guide language"), "mr");
+    const translatedPanel = screen.getByRole("region", { name: "नागरिक आवाज मार्गदर्शक" });
+    await user.selectOptions(within(translatedPanel).getByLabelText("मार्गदर्शनाचा विषय"), "introduction");
+    expect(translatedPanel.querySelector("audio")).toHaveAttribute("src", expect.stringContaining("introduction_mr.mp3"));
+    expect(translatedPanel.querySelector("audio")).toHaveAttribute("preload", "none");
+    await user.click(within(translatedPanel).getByRole("button", { name: "आवाज बंद करा" }));
+    expect(translatedPanel.querySelector("audio")?.muted).toBe(true);
     await user.keyboard("{Escape}");
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(launcher).toHaveAttribute("aria-expanded", "false");
+    await user.click(launcher);
+    expect(screen.getByLabelText("मार्गदर्शकाची भाषा")).toHaveValue("mr");
   });
 
   it("shows the landing page, live catalogue counts and interactive featured guides", async () => {

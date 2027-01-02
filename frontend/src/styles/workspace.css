@@ -49,6 +49,4 @@ html[data-theme=dark] .source-state { background:#493a26; color:#ffe0ab; }
   .access-intro > img { width:42px; height:37px; margin-bottom:.4rem; }
   .access-intro h1 { margin:.4rem 0 .6rem; }
   .guide-trigger-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .setu-guide .guide-trigger { width:42px; height:42px; padding:0; justify-content:center; border-radius:50%; }
-  .setu-guide .guide-panel { bottom:3.25rem; }
 }

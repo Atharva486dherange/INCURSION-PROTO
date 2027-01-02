@@ -1,82 +1,121 @@
-/* A compact guide that stays available across the portal. */
+/* The guide stays non-modal so visitors can use the page while listening. */
 .setu-guide {
   position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 40;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 42;
 }
+
 .setu-guide .guide-trigger {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   padding: 0;
-  border: 2px solid #cce5d5;
+  border: 2px solid #d4e7dc;
   border-radius: 50%;
   background: #17634d;
-  color: #fff8e9;
-  box-shadow: 0 5px 18px #163f3540;
+  color: #fff;
+  box-shadow: 0 3px 12px #163f3540;
   cursor: pointer;
 }
+
 .setu-guide .guide-trigger:hover,
 .setu-guide .guide-trigger[aria-expanded="true"] { background: #104b3a; }
-.setu-guide .guide-trigger:focus-visible,
-.setu-guide button:focus-visible,
-.setu-guide select:focus-visible {
-  outline: 3px solid #d18a22;
-  outline-offset: 3px;
-}
+
 .setu-guide .guide-panel {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + .8rem);
-  width: min(23rem, calc(100vw - 2rem));
-  max-height: min(75dvh, calc(100dvh - 6rem));
+  inset-inline-end: 0;
+  bottom: calc(100% + .65rem);
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6.5rem);
   overflow-y: auto;
-  padding: 1.1rem;
-  border: 1px solid var(--rule, #cbdad0);
-  border-radius: 1.1rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 10px 34px #102c3040;
+  box-shadow: 0 8px 24px #142b352e;
 }
-.guide-panel-head { display:flex; align-items:center; gap:.65rem; margin-bottom:1rem; }
-.guide-panel-head h2 { flex:1; font-size:var(--type-h3); }
+
+.guide-panel-head {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: .85rem;
+}
+
+.guide-panel-head h2 { font-size: var(--type-h3); margin: 0; }
+.guide-panel-head small { color: var(--body-copy); font-size: var(--type-small); }
 .guide-panel-icon {
-  display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
-  background:var(--soft); color:var(--ink);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: .55rem;
+  background: var(--soft);
 }
-.guide-panel-head button {
-  display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
-  border:1px solid var(--rule); cursor:pointer;
+
+.guide-panel-head button,
+.voice-controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: .45rem;
+  cursor: pointer;
 }
-.guide-panel label { display:grid; gap:.35rem; }
-.guide-panel select {
-  min-height:42px; padding:.45rem .65rem; border:1px solid var(--rule);
-  border-radius:.5rem; color:var(--ink); background:var(--panel);
+
+.guide-panel :is(button, select):focus-visible,
+.setu-guide .guide-trigger:focus-visible {
+  outline: 3px solid #d18a22;
+  outline-offset: 2px;
 }
-.guide-tip { margin:1rem 0 .7rem; padding:.85rem; border-radius:.7rem; background:var(--soft); }
-.guide-tip small { font-weight:500; color:var(--body-copy); }
-.guide-tip p, .guide-transcript p { margin:.4rem 0 0; }
-.guide-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
-.guide-actions button, .guide-play {
-  display:inline-flex; align-items:center; justify-content:center; gap:.35rem;
-  min-height:40px; padding:.45rem .75rem; border:1px solid var(--rule);
-  border-radius:.55rem; background:var(--panel); color:var(--ink); cursor:pointer;
+
+.setu-guide .guide-panel label { margin: .5rem 0 .22rem; font-size: var(--type-small); font-weight: 650; }
+.setu-guide .guide-panel select { width: 100%; min-height: 44px; padding: .4rem .6rem; }
+.voice-controls { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 44px); gap: .45rem; margin-top: .85rem; }
+.voice-controls .voice-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding-inline: .4rem;
+  background: #17634d;
+  border-color: #17634d;
+  color: #fff;
+  font-weight: 650;
 }
-.guide-actions button:disabled { opacity:.45; cursor:default; }
-.guide-play { margin-top:.8rem; background:#17634d; color:#fff; border-color:#17634d; }
-.guide-panel .guide-note { font-size:var(--type-small); color:var(--body-copy); margin:.85rem 0; }
-.guide-transcript { margin-top:.8rem; font-size:var(--type-small); }
-.guide-transcript summary { cursor:pointer; font-weight:600; }
-.guide-highlight { outline:3px solid #d18a22 !important; outline-offset:4px; }
-.resume-strip { margin-top:1rem; padding:.8rem 1rem; background:var(--soft); border-radius:.6rem; }
-@media(max-width:760px) {
-  .setu-guide { right:max(.75rem, env(safe-area-inset-right)); bottom:max(.75rem, env(safe-area-inset-bottom)); }
-  .setu-guide .guide-trigger { width:52px; height:52px; padding:0; }
-  .setu-guide .guide-panel { bottom:calc(100% + .65rem); }
+
+.voice-controls button:disabled { opacity: .5; cursor: default; }
+.voice-controls button:not(.voice-play, :disabled):hover,
+.guide-panel-head button:hover { background: var(--soft); }
+
+.voice-status {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .65rem 0 .35rem;
+  color: var(--body-copy);
+  font-size: var(--type-small);
 }
-@media(prefers-reduced-motion:no-preference) {
-  .setu-guide .guide-trigger { transition:background .18s ease, transform .18s ease; }
-  .setu-guide .guide-trigger:hover { transform:scale(1.05); }
+
+.voice-wave { display: flex; align-items: center; gap: 2px; height: 16px; flex: none; }
+.voice-wave i { width: 2px; height: 8px; background: currentColor; border-radius: 2px; }
+.voice-wave i:nth-child(even) { height: 13px; animation-delay: .14s; }
+.voice-caption {
+  padding: .7rem .8rem;
+  background: var(--soft);
+  border-radius: .5rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.voice-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .65rem; text-decoration: underline; }
+.resume-strip { margin-top: 1rem; padding: .8rem 1rem; background: var(--soft); border-radius: .6rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes voice-wave { to { transform: scaleY(.4); } }
+  .voice-wave[data-playing="true"] i { animation-name: voice-wave; animation-duration: .45s; animation-direction: alternate; animation-iteration-count: infinite; }
 }

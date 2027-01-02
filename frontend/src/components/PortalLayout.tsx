@@ -1,5 +1,5 @@
 import { AccessibilitySettings } from "./AccessibilitySettings";
-import { SetuGuide } from "./SetuGuide";
+import { VoiceGuide } from "./VoiceGuide";
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -50,7 +50,7 @@ export function PortalLayout({ children }: PortalLayoutProps) {
 
       <PortalFooter />
       <AccessibilitySettings />
-      <SetuGuide />
+      <VoiceGuide />
     </div>
   );
 }

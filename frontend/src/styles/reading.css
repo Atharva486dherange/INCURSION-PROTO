@@ -47,7 +47,7 @@ html[data-reading~=size] .reading-launcher { width:60px; height:60px; }
 html:not([data-theme=dark]) { --action:#28689d; --ink:#333; --body-copy:#333; --ns-navy:#333; }
 html:not([data-theme=dark]) :is(.service-navigation,.jurisdiction-list h2,.portal-footer) { background:#337ab7; color:white; }
 html:not([data-theme=dark]) .service-navigation a:is(:hover,[aria-current=page]) { background:#286090; }
-.home .guides { min-height:calc(100svh - 7.75rem); display:grid; align-content:end; isolation:isolate; }
+.home .guides { min-height:clamp(22rem, 58svh, 36rem); display:grid; align-content:end; isolation:isolate; }
 .home .guides .portal-width { position:static; display:block; min-height:0; padding-block:1.5rem; }
 .home .guides .guide-photo { position:absolute; inset:0; height:100%; width:100%; z-index:-1; }
 .home .guides .guide-photo .guide-art { inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; }
@@ -62,7 +62,7 @@ html:not([data-theme=dark]) .service-navigation a:is(:hover,[aria-current=page])
 .home .guides .slide-dot::before { background:#c9ced2; }
 .home .guides .slide-dot[aria-current]::before { background:white; }
 html[data-theme=dark] #root .home .guides :is(.portal-width,.guide-content,.guide-content div,.guide-content p,.guide-content h1,.guide-links a + a,.guide-photo) { background-color:transparent!important; }
-@media(max-width:760px){.home .guides { min-height:calc(100svh - 6rem); padding-top:12rem; }.home .guides .portal-width{padding-block:.75rem;}}
+@media(max-width:760px){.home .guides { min-height:clamp(19rem, 46svh, 28rem); padding-top:8rem; }.home .guides .portal-width{padding-block:.75rem;}}
 .reading-levels label { display:grid; gap:.35rem; padding:.55rem 0; }
 .reading-levels label span { display:flex; justify-content:space-between; }
 .reading-levels input { width:100%; accent-color:#286090; }
@@ -82,6 +82,7 @@ html:is([data-reading-levels~=contrast],[data-reading-levels~=saturation]) :is(#
   @keyframes slide-photo-in { from { transform:translateX(2%); opacity:.7; } to { transform:none; opacity:1; } }
 }
 .featured-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.5rem; padding-block:.75rem; border-bottom:1px solid var(--rule); }
+.featured-actions button { min-height:44px; text-decoration:underline; cursor:pointer; }
 .featured-actions a { color:var(--action); text-decoration:underline; padding-block:.4rem; }
 .home .guides .guide-photo figcaption { top:auto; bottom:.5rem; right:var(--portal-gutter); color:white; background:transparent; border:0; box-shadow:none; }
 .home .guides .guide-photo figcaption a { color:inherit; }

@@ -18,7 +18,7 @@ See [project details, dataset and measurements](docs/ROUND_2.md), the [four-minu
 - Answer general and scheme-specific questions. The backend evaluates the published screening conditions and explains missing or conflicting information.
 - Track conditional document preparation, review a selected scheme and download a PDF readiness report.
 - Explore the guided profile, synthetic conflict resolution and GW-2 exercise.
-- Open the circular Setu Guide for contextual English, Hindi and Marathi tips. Add licensed human recordings using the [recording guide](docs/GUIDE_RECORDINGS.md). Audio is available once recordings are added; transcripts work immediately.
+- Open the Citizen Voice Guide for page guidance in English, Hindi and Marathi. [Voice generation and testing](docs/GUIDE_RECORDINGS.md)
 - Combine selected schemes in the Benefit Unlock Map, answer prioritised questions and inspect recorded eligibility changes.
 - Download a multi-scheme Citizen Readiness Passport and use SetuAI with a local Gemma 3 4B model.
 - Register or log in to a synthetic demo profile in the current tab. Sign-in returns to the landing page, with an optional link back to the page you opened. Scheme details, the finder and checklists require a profile. These profiles do not verify identity or provide real accounts.

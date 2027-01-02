@@ -18,9 +18,9 @@ class Preview(SimpleHTTPRequestHandler):
         url = unquote(urlsplit(path).path)
         if url in ("/", BASE, BASE + "index.html"):
             return str(ROOT / "index.html")
-        if url.startswith(BASE + "pages-assets/"):
+        if url.startswith((BASE + "pages-assets/", BASE + "audio/")):
             target = (ROOT / url.removeprefix(BASE)).resolve()
-            if target.is_relative_to(ROOT / "pages-assets") and target.is_file():
+            if any(target.is_relative_to(ROOT / folder) for folder in ("pages-assets", "audio")) and target.is_file():
                 return str(target)
         return str(ROOT / "pages-assets" / ".unavailable")
 

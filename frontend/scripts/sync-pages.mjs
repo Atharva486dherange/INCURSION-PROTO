@@ -1,4 +1,4 @@
-import { cp, copyFile, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = new URL("../../", import.meta.url);
@@ -9,5 +9,7 @@ const publishedAssets = new URL("pages-assets/", projectRoot);
 await rm(fileURLToPath(publishedAssets), { recursive: true, force: true });
 await mkdir(fileURLToPath(publishedAssets), { recursive: true });
 await cp(new URL("pages-assets/", build), publishedAssets, { recursive: true });
-await copyFile(new URL("index.html", build), new URL("index.html", projectRoot));
+await cp(new URL("audio/", build), new URL("audio/", projectRoot), { recursive: true });
+const html = await readFile(new URL("index.html", build), "utf8");
+await writeFile(new URL("index.html", projectRoot), html.replace(/\r+\n/g, "\n"));
 console.log("Updated the root Pages entry point and generated assets.");

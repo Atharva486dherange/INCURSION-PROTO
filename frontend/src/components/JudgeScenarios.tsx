@@ -54,7 +54,7 @@ export function JudgeScenarios() {
         <li>Document preparation and dependencies · Farmer checklist</li>
         <li>Conflicts and audit history · Conflicting records</li>
         <li>Readiness reports and official sources · Scheme details and passport</li>
-        <li>Accessibility · SetuGuide with English, Hindi and Marathi</li>
+        <li>Accessibility · Citizen Voice Guide with English, Hindi and Marathi</li>
       </ul>
     </details>
   </section>;

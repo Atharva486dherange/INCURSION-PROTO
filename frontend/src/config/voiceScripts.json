@@ -1,0 +1,212 @@
+{
+  "welcome": {
+    "en": {
+      "title": "Welcome",
+      "text": "Welcome to Nagrik Setu. Tap play whenever you want to hear a guide. You can change the language at any time."
+    },
+    "hi": {
+      "title": "स्वागत",
+      "text": "नमस्ते। नागरिक सेतु में आपका स्वागत है। जब चाहें, चलाएँ बटन दबाकर मार्गदर्शन सुनें। आप किसी भी समय भाषा बदल सकते हैं।"
+    },
+    "mr": {
+      "title": "स्वागत",
+      "text": "नमस्कार। नागरिक सेतूमध्ये तुमचे स्वागत आहे. मार्गदर्शन ऐकण्यासाठी चालू करा हे बटण दाबा. तुम्ही भाषा कधीही बदलू शकता."
+    }
+  },
+  "introduction": {
+    "en": {
+      "title": "Find schemes",
+      "text": "Browse schemes by category or search by name. For a guided search, choose Find Schemes for Me and create a demo profile."
+    },
+    "hi": {
+      "title": "योजनाएँ खोजें",
+      "text": "श्रेणी के अनुसार योजनाएँ देखें या नाम से खोजें। मदद के साथ खोजने के लिए मेरे लिए योजनाएँ खोजें चुनें और एक डेमो प्रोफ़ाइल बनाएँ।"
+    },
+    "mr": {
+      "title": "योजना शोधा",
+      "text": "श्रेणीनुसार योजना पाहा किंवा नावाने शोधा. मार्गदर्शनासह शोध घेण्यासाठी माझ्यासाठी योजना शोधा हा पर्याय निवडा आणि नमुना प्रोफाइल तयार करा."
+    }
+  },
+  "personal": {
+    "en": {
+      "title": "Personal information",
+      "text": "Answer the questions shown on the form. Use sample information in this demo. If you are unsure, choose I don’t know."
+    },
+    "hi": {
+      "title": "व्यक्तिगत जानकारी",
+      "text": "फ़ॉर्म में दिख रहे सवालों के जवाब दें। इस डेमो में नमूना जानकारी भरें। जवाब मालूम न हो तो मुझे नहीं पता चुनें।"
+    },
+    "mr": {
+      "title": "वैयक्तिक माहिती",
+      "text": "फॉर्ममध्ये दिसणाऱ्या प्रश्नांची उत्तरे द्या. या डेमोसाठी नमुना माहिती वापरा. उत्तर माहीत नसेल तर मला माहीत नाही निवडा."
+    }
+  },
+  "age": {
+    "en": {
+      "title": "Age",
+      "text": "Enter the applicant’s age in completed years. If you do not know the age, use the option beside the age field."
+    },
+    "hi": {
+      "title": "उम्र",
+      "text": "आवेदक की उम्र पूरे हुए वर्षों में भरें। उम्र पता न हो तो उम्र के खाने के पास दिया विकल्प चुनें।"
+    },
+    "mr": {
+      "title": "वय",
+      "text": "अर्जदाराचे पूर्ण झालेले वय वर्षांत लिहा. वय माहीत नसेल तर वयाच्या रकान्याजवळचा पर्याय निवडा."
+    }
+  },
+  "occupation": {
+    "en": {
+      "title": "Occupation",
+      "text": "Choose the option that best describes what the applicant does. Select I don’t know if you are unsure."
+    },
+    "hi": {
+      "title": "काम",
+      "text": "आवेदक के काम से सबसे ज़्यादा मेल खाने वाला विकल्प चुनें। संदेह हो तो मुझे नहीं पता चुनें।"
+    },
+    "mr": {
+      "title": "व्यवसाय",
+      "text": "अर्जदाराच्या कामाशी सर्वांत जुळणारा पर्याय निवडा. खात्री नसेल तर मला माहीत नाही निवडा."
+    }
+  },
+  "income": {
+    "en": {
+      "title": "Household income",
+      "text": "Enter the household’s total yearly income in rupees. If you are unsure of the amount, choose I don’t know."
+    },
+    "hi": {
+      "title": "परिवार की आय",
+      "text": "परिवार की कुल सालाना आय रुपये में भरें। रकम का पता न हो तो मुझे नहीं पता चुनें।"
+    },
+    "mr": {
+      "title": "कुटुंबाचे उत्पन्न",
+      "text": "कुटुंबाचे एकूण वार्षिक उत्पन्न रुपयांत भरा. रक्कम माहीत नसेल तर मला माहीत नाही निवडा."
+    }
+  },
+  "location": {
+    "en": {
+      "title": "State and district",
+      "text": "Choose the applicant’s state and district. Use the available options if the location is unclear."
+    },
+    "hi": {
+      "title": "राज्य और ज़िला",
+      "text": "आवेदक का राज्य और ज़िला चुनें। जगह की जानकारी स्पष्ट न हो तो दिए गए विकल्प देखें।"
+    },
+    "mr": {
+      "title": "राज्य आणि जिल्हा",
+      "text": "अर्जदाराचे राज्य आणि जिल्हा निवडा. ठिकाणाची खात्री नसेल तर दिलेले पर्याय पाहा."
+    }
+  },
+  "matching": {
+    "en": {
+      "title": "How matching works",
+      "text": "Review your answers before opening the results. The site compares the information you enter with the conditions in its scheme catalogue."
+    },
+    "hi": {
+      "title": "मिलान कैसे होता है",
+      "text": "नतीजे देखने से पहले अपने जवाब जाँचें। वेबसाइट आपके जवाबों की तुलना योजना सूची की शर्तों से करती है।"
+    },
+    "mr": {
+      "title": "योजना कशा जुळतात",
+      "text": "निकाल पाहण्यापूर्वी तुमची उत्तरे तपासा. वेबसाइट तुम्ही दिलेली माहिती योजना सूचीतील अटींशी तुलना करते."
+    }
+  },
+  "results": {
+    "en": {
+      "title": "Scheme results",
+      "text": "Look through the results and open a scheme that may fit. A possible match is a starting point. The issuing department makes the final decision."
+    },
+    "hi": {
+      "title": "योजनाओं के नतीजे",
+      "text": "नतीजे देखें और अपने लिए उपयोगी हो सकने वाली योजना खोलें। संभावित मेल से शुरुआत करें। अंतिम निर्णय संबंधित विभाग लेता है।"
+    },
+    "mr": {
+      "title": "योजनांचे निकाल",
+      "text": "निकाल पाहा आणि तुमच्यासाठी उपयुक्त ठरू शकेल अशी योजना उघडा. संभाव्य जुळणी हा पहिला टप्पा आहे. अंतिम निर्णय संबंधित विभाग घेतो."
+    }
+  },
+  "eligibility": {
+    "en": {
+      "title": "Eligibility conditions",
+      "text": "Read the listed conditions and check which ones need more information. Confirm the latest rules with the department before applying."
+    },
+    "hi": {
+      "title": "पात्रता की शर्तें",
+      "text": "दी गई शर्तें पढ़ें और देखें कि किन शर्तों के लिए और जानकारी चाहिए। आवेदन से पहले विभाग से मौजूदा नियमों की पुष्टि करें।"
+    },
+    "mr": {
+      "title": "पात्रतेच्या अटी",
+      "text": "दिलेल्या अटी वाचा आणि कोणत्या अटींसाठी अधिक माहिती लागेल ते पाहा. अर्ज करण्यापूर्वी विभागाकडून सध्याचे नियम तपासा."
+    }
+  },
+  "documents": {
+    "en": {
+      "title": "Document checklist",
+      "text": "Open the checklist for your chosen scheme. Mark the documents you have and make a note of anything you still need."
+    },
+    "hi": {
+      "title": "दस्तावेज़ सूची",
+      "text": "चुनी हुई योजना की दस्तावेज़ सूची खोलें। जो दस्तावेज़ आपके पास हैं, उन्हें चिह्नित करें और बाकी की सूची बना लें।"
+    },
+    "mr": {
+      "title": "कागदपत्रांची यादी",
+      "text": "निवडलेल्या योजनेची कागदपत्रांची यादी उघडा. तुमच्याकडे असलेल्या कागदपत्रांची नोंद करा आणि बाकी कोणती लागतील ते लिहून ठेवा."
+    }
+  },
+  "procedure": {
+    "en": {
+      "title": "Application steps",
+      "text": "Open the official source shown in the scheme details. Follow that department’s instructions to complete and submit the application."
+    },
+    "hi": {
+      "title": "आवेदन के चरण",
+      "text": "योजना के विवरण में दिया आधिकारिक स्रोत खोलें। आवेदन भरने और जमा करने के लिए विभाग के निर्देशों का पालन करें।"
+    },
+    "mr": {
+      "title": "अर्जाचे टप्पे",
+      "text": "योजनेच्या तपशिलात दिलेला अधिकृत स्रोत उघडा. अर्ज भरण्यासाठी आणि सादर करण्यासाठी त्या विभागाच्या सूचनांचे पालन करा."
+    }
+  },
+  "application": {
+    "en": {
+      "title": "Before you apply",
+      "text": "Before applying, check whether applications are open and which documents the department currently accepts. Keep your prepared information handy."
+    },
+    "hi": {
+      "title": "आवेदन से पहले",
+      "text": "आवेदन से पहले देखें कि आवेदन खुले हैं या नहीं और विभाग अभी कौन से दस्तावेज़ स्वीकार करता है। तैयार जानकारी अपने पास रखें।"
+    },
+    "mr": {
+      "title": "अर्ज करण्यापूर्वी",
+      "text": "अर्ज करण्यापूर्वी अर्ज घेणे सुरू आहे का आणि विभाग सध्या कोणती कागदपत्रे स्वीकारतो ते तपासा. तयार केलेली माहिती जवळ ठेवा."
+    }
+  },
+  "faq": {
+    "en": {
+      "title": "Common questions",
+      "text": "Open Help and choose a question to read the answer. For details about a particular scheme, use the department’s official source."
+    },
+    "hi": {
+      "title": "आम सवाल",
+      "text": "सहायता पृष्ठ खोलें और जवाब पढ़ने के लिए कोई सवाल चुनें। किसी खास योजना के लिए संबंधित विभाग का आधिकारिक स्रोत देखें।"
+    },
+    "mr": {
+      "title": "नेहमीचे प्रश्न",
+      "text": "मदत पान उघडा आणि उत्तर वाचण्यासाठी एखादा प्रश्न निवडा. एखाद्या योजनेच्या तपशिलासाठी संबंधित विभागाचा अधिकृत स्रोत पाहा."
+    }
+  },
+  "confirmation": {
+    "en": {
+      "title": "Final review",
+      "text": "Review your readiness report and any remaining tasks. When you are ready, continue on the official service to submit your application."
+    },
+    "hi": {
+      "title": "आख़िरी जाँच",
+      "text": "तैयारी रिपोर्ट और बाकी काम देखें। तैयार होने पर आवेदन जमा करने के लिए आधिकारिक सेवा पर जाएँ।"
+    },
+    "mr": {
+      "title": "अंतिम तपासणी",
+      "text": "तयारीचा अहवाल आणि उरलेली कामे तपासा. तयारी झाल्यावर अर्ज सादर करण्यासाठी अधिकृत सेवेवर जा."
+    }
+  }
+}

@@ -45,7 +45,7 @@ export function FeaturedGuides() {
   const copy = getPortalCopy(language);
   const text = messages[language];
   const [index, setIndex] = useState(0);
-  const [playing] = useState(() => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const [playing, setPlaying] = useState(() => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
   const [hidden, setHidden] = useState(document.hidden);
   const slides = [
@@ -71,7 +71,7 @@ export function FeaturedGuides() {
   }, []);
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => setIndex((old) => (old + 1) % count), 3000);
+    const timer = window.setTimeout(() => setIndex((old) => (old + 1) % count), 9000);
     return () => window.clearTimeout(timer);
   }, [index, rotating, count]);
 
@@ -104,6 +104,7 @@ export function FeaturedGuides() {
                 <Link to={index === 0 ? "/schemes" : "/profile"}>{index === 0 ? copy.secondaryCta : copy.primaryCta}</Link>
                 <Link to="/scholarship-guide">{{en:"MahaDBT student guide",hi:"महाडीबीटी छात्र मार्गदर्शिका",mr:"महाडीबीटी विद्यार्थी मार्गदर्शिका"}[language]}</Link>
                 <Link to="/demo">{{ en: "GW-2 demo", hi: "GW-2 डेमो", mr: "GW-2 डेमो" }[language]}</Link>
+                {!motionPaused && <button type="button" onClick={() => setPlaying(!playing)}>{playing ? text.pause : text.play}</button>}
               </nav>
     </>
   );

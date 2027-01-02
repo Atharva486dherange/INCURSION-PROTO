@@ -144,9 +144,13 @@ def create_app() -> FastAPI:
     if index:
         application.mount("/assets", StaticFiles(directory=index.parent / "assets"), name="frontend-assets")
 
+        audio_dir = index.parent / "audio"
+        if audio_dir.is_dir():
+            application.mount("/audio", StaticFiles(directory=audio_dir), name="voice-guide-audio")
+
         @application.get("/{path:path}", include_in_schema=False)
         def frontend(path: str):
-            if path.split("/", 1)[0] in {"api", "docs", "redoc", "openapi.json"}:
+            if path.split("/", 1)[0] in {"api", "audio", "docs", "redoc", "openapi.json"}:
                 raise HTTPException(404)
             return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
