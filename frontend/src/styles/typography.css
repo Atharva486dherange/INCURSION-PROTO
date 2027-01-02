@@ -16,7 +16,7 @@
 }
 
 @theme {
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "Noto Sans Devanagari", sans-serif;
+  --font-sans: "Open Sans", Arial, "Noto Sans Devanagari", sans-serif;
   --font-devanagari: "Noto Sans Devanagari", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text-action: 0.9375rem;
   --text-action--line-height: 1.4;

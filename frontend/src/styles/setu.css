@@ -12,16 +12,16 @@
   width: 54px;
   height: 54px;
   padding: 0;
-  border: 2px solid #d4e7dc;
+  border: 2px solid var(--control-rule);
   border-radius: 50%;
-  background: #17634d;
-  color: #fff;
+  background: var(--button-green);
+  color: var(--ink);
   box-shadow: 0 3px 12px #163f3540;
   cursor: pointer;
 }
 
 .setu-guide .guide-trigger:hover,
-.setu-guide .guide-trigger[aria-expanded="true"] { background: #104b3a; }
+.setu-guide .guide-trigger[aria-expanded="true"] { background: var(--button-green-hover); }
 
 .setu-guide .guide-panel {
   position: absolute;
@@ -83,9 +83,9 @@
   justify-content: center;
   gap: .4rem;
   padding-inline: .4rem;
-  background: #17634d;
-  border-color: #17634d;
-  color: #fff;
+  background: var(--button-green);
+  border-color: var(--control-rule);
+  color: var(--ink);
   font-weight: 650;
 }
 

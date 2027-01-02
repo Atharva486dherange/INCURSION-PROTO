@@ -4,7 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../app/App";
-import { ReadingLevels } from "../components/ReadingLevels";
 import { assignAnswer } from "../components/SchemeQuestions";
 import { SCHEMES, documentPlan, EMPTY_PROFILE } from "../services/catalogueService";
 
@@ -24,7 +23,6 @@ describe("NagrikSetu citizen journeys", () => {
   beforeEach(() => {
     sessionStorage.clear();
     localStorage.clear();
-    delete document.documentElement.dataset.theme;
     submitted = {};
     vi.stubGlobal("fetch", vi.fn(async (path: string, init?: RequestInit) => {
       if (path.includes("/demo/exercise")) return { ok: true, json: async () => ({
@@ -135,23 +133,15 @@ describe("NagrikSetu citizen journeys", () => {
     expect(sessionStorage.getItem("nagriksetu_case_v3")).toContain('"farmerCultivableLand":"yes"');
   });
 
-  it("shows catalogue provenance and allows device appearance", async () => {
+  it("shows catalogue provenance without the appearance and accessibility controls", async () => {
     const user = userEvent.setup();
     renderApp("/sources", false);
     expect(screen.getByRole("heading", { name: /Where the scheme information comes from/i })).toBeVisible();
     expect(screen.getByText(/not a government data feed/i)).toBeVisible();
     await user.click(screen.getByRole("button", { name: /Menu/i }));
-    await user.selectOptions(screen.getByLabelText(/Appearance/i), "system");
-    expect(localStorage.getItem("setu-theme")).toBe("system");
-  });
-
-  it("names the reading sliders separately from their changing values", () => {
-    const { rerender } = render(<ReadingLevels languageIndex={0} />);
-    for (const name of ["Contrast", "Text size", "Letter spacing", "Line height", "Colour saturation"]) {
-      expect(screen.getByRole("slider", { name })).toHaveAttribute("aria-valuetext");
-    }
-    rerender(<ReadingLevels languageIndex={2} />);
-    expect(screen.getByRole("slider", { name: "अक्षर आकार" })).toHaveValue("100");
+    expect(screen.queryByLabelText(/Appearance|Dark mode/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Accessibility settings/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Open Citizen Voice Guide/i })).toBeVisible();
   });
 
   it("opens the guide without playing and remembers the guide language", async () => {
@@ -214,23 +204,41 @@ describe("NagrikSetu citizen journeys", () => {
     expect(screen.getByLabelText("Selected scheme")).toHaveValue("in-pm-kisan");
   });
 
-  it("shows the landing page, live catalogue counts and interactive featured guides", async () => {
+  it("rotates featured guides by request and links directly to filtered schemes", async () => {
+    const user = userEvent.setup();
     renderApp();
     expect(screen.getByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();
     const stats = screen.getByRole("navigation", { name: /Maharashtra \/ Central/i });
     expect(within(stats).getByRole("link", { name: /22 Total schemes/i })).toHaveAttribute("href", "/schemes");
     expect(within(stats).getByRole("link", { name: /11 Maharashtra schemes/i })).toBeVisible();
-    const banner = screen.getByRole("region", { name: /Featured guides/i });
-    expect(within(banner).queryByRole("button")).toBeNull();
-    expect(within(banner).queryByRole("link", {name: /GW-2 demo/i})).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Application guides" })).not.toBeInTheDocument();
+    const banner = within(screen.getByRole("region", { name: "Featured schemes and guides" }));
+    expect(banner.getByRole("link", { name: "Find schemes for me" })).toHaveAttribute("href", "/profile");
+    await user.click(banner.getByRole("button", { name: "Next slide" }));
+    expect(banner.getByRole("heading", { level: 1 })).toHaveTextContent("Preparing for college?");
+    expect(banner.getByRole("link", { name: "MahaDBT student guide" })).toHaveAttribute("href", "/scholarship-guide");
+    await user.keyboard("{ArrowRight}");
+    expect(banner.getByRole("heading", { level: 1 })).toHaveTextContent("Support for farmers");
+    expect(banner.getByRole("link", { name: "Explore PM-KISAN" })).toHaveAttribute("href", "/schemes/in-pm-kisan");
+    expect(banner.queryByRole("link", { name: "MahaDBT student guide" })).not.toBeInTheDocument();
+    await user.click(banner.getByRole("button", { name: "Previous slide" }));
+    expect(banner.getByRole("heading", { level: 1 })).toHaveTextContent("Preparing for college?");
+    await user.click(screen.getByRole("link", { name: /Agriculture & Farmers/i }));
+    expect(screen.getByText("2 of 22 schemes")).toBeVisible();
+    expect(screen.getByRole("checkbox", { name: "Agriculture & Farmers" })).toBeChecked();
   });
 
   it("switches browsing tabs and opens department results", async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getByRole("tab", { name: /Citizen Needs/i }));
-    expect(screen.getByRole("heading", { name: /Who are you looking for/i })).toBeVisible();
-    await user.click(screen.getByRole("tab", { name: /Departments/i }));
+    await user.click(screen.getByRole("tab", { name: "By goal" }));
+    expect(screen.getByRole("heading", { name: "What would you like help with?" })).toBeVisible();
+    const retirement = screen.getByText("Plan for retirement").closest("details");
+    expect(retirement).not.toHaveAttribute("open");
+    await user.click(screen.getByText("Plan for retirement"));
+    expect(retirement).toHaveAttribute("open");
+    expect(screen.getByRole("link", { name: /Atal Pension Yojana/i })).toHaveAttribute("href", "/schemes/in-atal-pension");
+    await user.click(screen.getByRole("tab", { name: "By department" }));
     const links = within(screen.getByRole("tabpanel")).getAllByRole("link");
     expect(links.length).toBeGreaterThan(5);
     const department = links[0].textContent?.split("schemes")[0] ?? "";
@@ -241,18 +249,12 @@ describe("NagrikSetu citizen journeys", () => {
     expect(department.length).toBeGreaterThan(0);
   });
 
-  it("changes language and remembers the display theme", async () => {
+  it("changes the language of the homepage and featured slides", async () => {
     const user = userEvent.setup();
     renderApp();
-    const theme = screen.getByRole("switch", { name: /Dark mode/i });
-    await user.click(theme);
-    expect(theme).toHaveAttribute("aria-checked", "true");
-    expect(localStorage.getItem("setu-theme")).toBe("dark");
-    expect(document.documentElement.dataset.theme).toBe("dark");
     await user.selectOptions(screen.getByRole("combobox", { name: /Language/i }), "mr");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("शासकीय योजना");
-    await user.click(screen.getByRole("switch", { name: /गडद मोड/i }));
-    expect(localStorage.getItem("setu-theme")).toBe("light");
+    expect(screen.getByRole("region", { name: "निवडक योजना आणि मार्गदर्शिका" })).toBeVisible();
   });
 
   it("searches, filters and clears the real catalogue", async () => {

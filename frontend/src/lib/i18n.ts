@@ -5,13 +5,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface CitizenNeedLink {
-  id: string;
-  label: string;
-  description: string;
-  to: string;
-}
-
 export interface PortalCopy {
   topNotice: string;
   languageLabel: string;
@@ -56,11 +49,7 @@ export interface PortalCopy {
   entryDocsCta: string;
 
   browseSectionTitle: string;
-  browseTabNeeds: string;
-  browseTabCategories: string;
   browseTabJurisdiction: string;
-  needsSubtext: string;
-  citizenNeeds: CitizenNeedLink[];
 
   categoriesMaharashtra: string;
   categoriesCentral: string;
@@ -139,7 +128,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     heroPreviewFind: "Find schemes for me",
     heroImageTagline: "Understand schemes. Prepare with confidence.",
 
-    entryHeading: "Get started in 3 easy steps",
+    entryHeading: "From finding a scheme to preparing documents",
     entryFindTitle: "Find schemes for me",
     entryFindDesc: "Answer a few questions",
     entryFindCta: "Answer simple questions",
@@ -151,60 +140,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     entryDocsCta: "Open checklist",
 
     browseSectionTitle: "Explore schemes",
-    browseTabNeeds: "Citizen needs",
-    browseTabCategories: "Scheme categories",
     browseTabJurisdiction: "Maharashtra / Central",
-    needsSubtext: "Choose a group or category below to explore relevant schemes.",
-    citizenNeeds: [
-      {
-        id: "farmers",
-        label: "Farmers",
-        description: "Farm income & land record support",
-        to: "/schemes?category=Agriculture+%26+Farmers",
-      },
-      {
-        id: "students",
-        label: "Students",
-        description: "Scholarships & tuition fee support",
-        to: "/schemes?category=Education+%26+Scholarships",
-      },
-      {
-        id: "women",
-        label: "Women & families",
-        description: "Family welfare & monthly support",
-        to: "/schemes?category=Women+%26+Child+Welfare",
-      },
-      {
-        id: "workers",
-        label: "Workers & trainees",
-        description: "Skill training & livelihood support",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "seniors",
-        label: "Senior citizens",
-        description: "Pension & elder support",
-        to: "/schemes?q=pension",
-      },
-      {
-        id: "pwd",
-        label: "Persons with disabilities",
-        description: "Check tailored eligibility options",
-        to: "/profile",
-      },
-      {
-        id: "business",
-        label: "Small business owners",
-        description: "Self-employment & training programs",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "general",
-        label: "Any citizen / not sure",
-        description: "Answer simple questions to discover options",
-        to: "/profile",
-      },
-    ],
 
     categoriesMaharashtra: "Maharashtra state schemes",
     categoriesCentral: "Central government schemes",
@@ -281,10 +217,10 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     footerLinksTitle: "Quick links",
     footerPrivacyTitle: "Your privacy",
     footerPrivacyBody:
-      "Use synthetic answers only. Never enter Aadhaar, PAN, bank account numbers, OTPs, or upload real certificates.",
+      "Use sample answers only. Keep Aadhaar, PAN, bank details, OTPs and real certificates private.",
     footerNoticeTitle: "Official disclaimer",
     footerNoticeBody:
-      "Not affiliated with or endorsed by the Government of India or Government of Maharashtra. Official portals govern all applications.",
+      "Independent of the Government of India and the Government of Maharashtra. Apply through the issuing department.",
   },
   hi: {
     topNotice: "स्वतंत्र नागरिक सहायता पोर्टल · यह आधिकारिक सरकारी वेबसाइट नहीं है",
@@ -325,7 +261,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     heroPreviewFind: "मेरे लिए योजनाएँ खोजें",
     heroImageTagline: "योजनाओं को समझें। तैयारी के साथ आगे बढ़ें।",
 
-    entryHeading: "3 आसान चरणों में शुरुआत करें",
+    entryHeading: "योजना खोजने से दस्तावेज़ तैयार करने तक",
     entryFindTitle: "मेरे लिए योजनाएँ खोजें",
     entryFindDesc: "कुछ आसान सवालों के जवाब दें",
     entryFindCta: "आसान सवाल शुरू करें",
@@ -337,60 +273,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     entryDocsCta: "दस्तावेज़ गाइड देखें",
 
     browseSectionTitle: "अपनी आवश्यकता और श्रेणियों के आधार पर योजनाएँ खोजें",
-    browseTabNeeds: "नागरिक आवश्यकताएँ",
-    browseTabCategories: "योजना श्रेणियाँ",
     browseTabJurisdiction: "महाराष्ट्र / केंद्र",
-    needsSubtext: "संबंधित योजनाएँ देखने के लिए नीचे कोई वर्ग या श्रेणी चुनें।",
-    citizenNeeds: [
-      {
-        id: "farmers",
-        label: "किसान और कृषि श्रमिक",
-        description: "किसान सहायता और भूमि रिकॉर्ड जानकारी",
-        to: "/schemes?category=Agriculture+%26+Farmers",
-      },
-      {
-        id: "students",
-        label: "छात्र एवं विद्यार्थी",
-        description: "छात्रवृत्ति, शिक्षण शुल्क और पढ़ाई सहायता",
-        to: "/schemes?category=Education+%26+Scholarships",
-      },
-      {
-        id: "women",
-        label: "महिलाएँ और परिवार",
-        description: "परिवार कल्याण और वित्तीय सहायता",
-        to: "/schemes?category=Women+%26+Child+Welfare",
-      },
-      {
-        id: "workers",
-        label: "दिहाड़ी और श्रमिक",
-        description: "कौशल प्रशिक्षण और आजीविका सहायता",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "seniors",
-        label: "वरिष्ठ नागरिक",
-        description: "पेंशन और वरिष्ठ नागरिक सहायता",
-        to: "/schemes?q=pension",
-      },
-      {
-        id: "pwd",
-        label: "दिव्यांगजन",
-        description: "सरल प्रश्नों द्वारा उपयुक्त विकल्प देखें",
-        to: "/profile",
-      },
-      {
-        id: "business",
-        label: "छोटे व्यवसाय और स्वरोज़गार",
-        description: "प्रशिक्षण और स्वरोज़गार सहायता",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "general",
-        label: "कोई भी नागरिक / अनिश्चित",
-        description: "विकल्प देखने के लिए कुछ आसान सवालों के जवाब दें",
-        to: "/profile",
-      },
-    ],
 
     categoriesMaharashtra: "महाराष्ट्र राज्य योजनाएँ",
     categoriesCentral: "केंद्र सरकार की योजनाएँ",
@@ -508,7 +391,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     heroPreviewFind: "माझ्यासाठी योजना शोधा",
     heroImageTagline: "योजना समजून घ्या. आत्मविश्वासाने तयारी करा.",
 
-    entryHeading: "3 सोप्या टप्प्यांत सुरुवात करा",
+    entryHeading: "योजना शोधण्यापासून कागदपत्रे तयार करण्यापर्यंत",
     entryFindTitle: "माझ्यासाठी योजना शोधा",
     entryFindDesc: "काही सोप्या प्रश्नांची उत्तरे द्या",
     entryFindCta: "सोपे प्रश्न सुरू करा",
@@ -520,60 +403,7 @@ const COPY: Record<LanguageCode, PortalCopy> = {
     entryDocsCta: "कागदपत्र यादी पहा",
 
     browseSectionTitle: "तुमच्या गरजेनुसार व प्रकारानुसार योजना शोधा",
-    browseTabNeeds: "नागरिक गरजा",
-    browseTabCategories: "योजना प्रकार",
     browseTabJurisdiction: "महाराष्ट्र / केंद्र",
-    needsSubtext: "संबंधित योजना पाहण्यासाठी खालील गट किंवा प्रकार निवडा.",
-    citizenNeeds: [
-      {
-        id: "farmers",
-        label: "शेतकरी व शेतमजूर",
-        description: "शेतकरी मदत व जमीन नोंदी सहाय्य",
-        to: "/schemes?category=Agriculture+%26+Farmers",
-      },
-      {
-        id: "students",
-        label: "विद्यार्थी",
-        description: "शिष्यवृत्ती व शिक्षण शुल्क सहाय्य",
-        to: "/schemes?category=Education+%26+Scholarships",
-      },
-      {
-        id: "women",
-        label: "महिला व कुटुंबे",
-        description: "आर्थिक मदत व कुटुंब कल्याण योजना",
-        to: "/schemes?category=Women+%26+Child+Welfare",
-      },
-      {
-        id: "workers",
-        label: "रोजंदारी व कामगार",
-        description: "कौशल्य प्रशिक्षण व उपजीविका मदत",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "seniors",
-        label: "ज्येष्ठ नागरिक",
-        description: "पेन्शन व ज्येष्ठ नागरिक सहाय्य",
-        to: "/schemes?q=pension",
-      },
-      {
-        id: "pwd",
-        label: "दिव्यांग व्यक्ती",
-        description: "सोप्या प्रश्नांद्वारे योग्य पर्याय पहा",
-        to: "/profile",
-      },
-      {
-        id: "business",
-        label: "लघु व्यवसाय व स्वयंरोजगार",
-        description: "प्रशिक्षण व व्यवसाय सहाय्य",
-        to: "/schemes?category=Skill+%26+Livelihood",
-      },
-      {
-        id: "general",
-        label: "सर्वसामान्य नागरिक / खात्री नाही",
-        description: "पर्याय पाहण्यासाठी काही सोप्या प्रश्नांची उत्तरे द्या",
-        to: "/profile",
-      },
-    ],
 
     categoriesMaharashtra: "महाराष्ट्र राज्य योजना",
     categoriesCentral: "केंद्र सरकारच्या योजना",

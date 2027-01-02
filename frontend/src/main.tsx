@@ -8,8 +8,8 @@ import "./styles/refinements.css";
 import "./styles/sources.css";
 import "./styles/workspace.css";
 import "./styles/portal-layout.css";
-import "./styles/reading.css";
 import "./styles/service-polish.css";
+import "./styles/homepage.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode><App /></StrictMode>,

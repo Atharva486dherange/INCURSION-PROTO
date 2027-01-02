@@ -22,7 +22,7 @@ See [project details, dataset and measurements](docs/ROUND_2.md), the [four-minu
 - Combine selected schemes in the Benefit Unlock Map, answer prioritised questions and inspect recorded eligibility changes.
 - Download a multi-scheme Citizen Readiness Passport and use SetuAI with a local Gemma 3 4B model.
 - Register or log in to a synthetic demo profile in the current tab. Sign-in returns to the landing page, with an optional link back to the page you opened. Scheme details, the finder and checklists require a profile. These profiles do not verify identity or provide real accounts.
-- Switch between light, dark and device themes and use responsive layouts. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
+- Use the portal on desktop and mobile. The landing page and navigation offer English, Hindi and Marathi. Detailed scheme content and some service screens remain in English.
 
 All government scheme snapshots are marked for review. A potential match is a screening result, and official confirmation remains necessary. Use synthetic data for demonstrations.
 

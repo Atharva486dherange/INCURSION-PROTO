@@ -21,15 +21,14 @@
 .access-card h2 { margin: 1.6rem 0 .35rem; }
 .access-card p { color: var(--body-copy); }
 .access-card form { display: grid; gap: 1.15rem; margin-top: 1.5rem; }
-.access-card label, .menu-preference, .guide-panel label { display: grid; gap: .45rem; }
-.access-card select, .menu-preference select, .guide-panel select {
+.access-card label, .guide-panel label { display: grid; gap: .45rem; }
+.access-card select, .guide-panel select {
   width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--rule, #c8d7d0);
   border-radius: .5rem; background: var(--panel); color: var(--ink);
 }
 .access-submit { width: 100%; justify-content: center; min-height: 46px; }
 .access-note { display: flex; align-items: flex-start; gap: .65rem; border-top: 1px solid var(--rule,#d5dfdb); margin-top: 1.5rem; padding-top: 1rem; color: var(--body-copy); }
 .access-note svg { flex-shrink: 0; margin-top: .12rem; }
-.menu-preference { padding: .7rem .75rem; border-top: 1px solid var(--rule,#d5dfdb); margin-top: .3rem; }
 .portal-menu .menu-account { width: 100%; text-align: left; padding: .8rem; border-radius: .45rem; font-weight: 500; }
 .brand img { width: 47px; height: 42px; }
 .brand span span { color: #a45025; }
@@ -38,12 +37,6 @@
 .guide-panel label { margin: .65rem 0; }
 .guide-panel select { min-height: 36px; }
 .guide-actions button:hover, .guide-trigger:hover { background: var(--soft); }
-html[data-theme=dark] .brand span span { color: #f4b479; }
-html[data-theme=dark] .service-page :is([class~="bg-white"],[class~="bg-[#F8FAFC]"],[class~="bg-[#ECF7F1]"],[class~="bg-[#EDF5FB]"],[class~="bg-[#FFF8EC]"]) { background: var(--panel); }
-html[data-theme=dark] .service-page :is([class*="border-[#E2E8F0]"],[class*="border-[#CBD5E1]"],[class*="border-[#CFE8D9]"]) { border-color: var(--rule); }
-html[data-theme=dark] .service-page [class*="text-white"] { color: white; }
-html[data-theme=dark] .service-page :is(.action-button,.result-open) { color: white; }
-html[data-theme=dark] .guide-panel select { background: var(--panel); color: var(--ink); }
 @media (max-width: 760px) {
   .access-layout { grid-template-columns: 1fr; gap: 1.5rem; margin: .5rem auto; padding: .5rem; }
   .access-intro > img { width: 52px; height: 46px; margin-bottom: .7rem; }
