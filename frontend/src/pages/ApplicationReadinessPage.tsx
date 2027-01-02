@@ -30,7 +30,7 @@ export function ApplicationReadinessPage() {
       {hasUnresolvedConflict && <Link className="text-link" to={"/conflicts?scheme=" + scheme.slug}>Review conflicting answers</Link>}
       <p><strong>{ready} of {plan.length} preparation items ready</strong></p>
       <progress value={ready} max={plan.length || 1} aria-label="Document preparation progress"/>
-      <h3>Next step</h3>
+      <h3 id="readiness-next" tabIndex={-1}>Next step</h3>
       <p>Rule version {scheme.versionLabel} · Source {scheme.verificationStatus.replaceAll("_", " ").toLowerCase()}</p>
       <p>NagrikSetu provides independent guidance. Confirm requirements and apply through the issuing authority.</p>
       <div className="detail-actions">

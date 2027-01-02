@@ -165,6 +165,25 @@ describe("NagrikSetu citizen journeys", () => {
     expect(screen.getByLabelText("मार्गदर्शकाची भाषा")).toHaveValue("mr");
   });
 
+  it("lets the voice guide point to scheme conditions and carry the chosen scheme to readiness", async () => {
+    const user = userEvent.setup();
+    renderApp("/schemes/in-pm-kisan");
+    const openGuide = () => user.click(screen.getByRole("button", { name: /open citizen voice guide/i }));
+
+    await openGuide();
+    await user.click(screen.getByRole("button", { name: "Show eligibility conditions" }));
+    expect(screen.getByRole("heading", { name: "Eligibility conditions" })).toHaveFocus();
+
+    await openGuide();
+    await user.click(screen.getByRole("link", { name: "Open document checklist" }));
+    expect(screen.getByLabelText("Selected scheme")).toHaveValue("in-pm-kisan");
+
+    await openGuide();
+    await user.click(screen.getByRole("link", { name: "Check application readiness" }));
+    expect(screen.getByRole("heading", { name: "Your application readiness" })).toBeVisible();
+    expect(screen.getByLabelText("Selected scheme")).toHaveValue("in-pm-kisan");
+  });
+
   it("shows the landing page, live catalogue counts and interactive featured guides", async () => {
     renderApp();
     expect(screen.getByRole("heading", { level: 1, name: /Which schemes can I apply for/i })).toBeVisible();

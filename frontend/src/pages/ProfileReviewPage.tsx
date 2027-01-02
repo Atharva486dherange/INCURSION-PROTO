@@ -319,6 +319,7 @@ export function ProfileReviewPage() {
 
         <button
           type="button"
+          id="finder-results"
           onClick={handleContinueToDiscovery}
           className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#168447] text-white rounded-sm hover:bg-[#116B3A] cursor-pointer"
         >

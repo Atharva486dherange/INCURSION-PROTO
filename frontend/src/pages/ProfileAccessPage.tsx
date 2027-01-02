@@ -25,7 +25,7 @@ export function ProfileAccessPage() {
     <section className="access-intro">
       <img src={logo} alt="" width="72" height="72" className="official-mark"/>
       <p className="section-kicker">NagrikSetu workspace</p>
-      <h1>Start with a profile</h1>
+      <h1 id="guide-profile-access" tabIndex={-1}>Start with a profile</h1>
       <p>Keep your scheme checks and document checklist together while you explore.</p>
       <ul>
         <li><CircleUserRound size={21}/> Answer questions at your own pace</li>

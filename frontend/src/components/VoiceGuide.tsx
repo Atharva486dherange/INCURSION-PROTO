@@ -4,13 +4,18 @@ import { AudioLines, ArrowRight, Pause, Play, RotateCcw, Square, Volume2, Volume
 import { useCaseProfile } from "../app/CaseContext";
 import { topicsFor, voiceLabels, voiceScripts, voiceTopic, type GuideLanguage, type VoiceTopic } from "../config/voiceGuide";
 import { useVoicePlayback } from "../lib/useVoicePlayback";
+import { guideActions, guideStage } from "../config/guideActions";
 
 const languageKey = "nagriksetu_voice_language";
-const topicLinks: Partial<Record<VoiceTopic, string>> = {
-  introduction: "/profile",
-  results: "/schemes",
-  faq: "/help",
-};
+function focusGuideTarget(targets: string[]) {
+  for (const id of targets) {
+    const element = document.getElementById(id);
+    if (!element || element.matches(":disabled") || element.checkVisibility?.() === false) continue;
+    element.focus({ preventScroll: true });
+    element.scrollIntoView?.({ block: "nearest" });
+    return;
+  }
+}
 
 function preferredLanguage(fallback: GuideLanguage): GuideLanguage {
   try {
@@ -52,26 +57,39 @@ function VoiceClip({ topic, language, muted, onMute }: {
   </>;
 }
 
-function PageGuidance({ topics, language, path, muted, onMute, close }: {
+function PageGuidance({ topics, language, path, search, muted, onMute, close }: {
   topics: readonly VoiceTopic[];
   language: GuideLanguage;
   path: string;
+  search: string;
   muted: boolean;
   onMute: () => void;
   close: () => void;
 }) {
   const [topic, setTopic] = useState(topics[0]);
   const copy = voiceLabels[language];
-  const target = topicLinks[topic];
+  const actions = guideActions(path, search, topic, language);
+  const stage = guideStage(path, language);
   return <>
+    {stage && <p className="voice-stage">{stage}</p>}
     <label htmlFor="voice-topic">{copy.topic}</label>
     <select id="voice-topic" value={topic} onChange={(event) => setTopic(event.target.value as VoiceTopic)}>
       {topics.map((item) => <option key={item} value={item}>{voiceScripts[item][language].title}</option>)}
     </select>
     <VoiceClip key={topic + ":" + language} topic={topic} language={language} muted={muted} onMute={onMute}/>
-    {target && target !== path && <Link className="voice-link" to={target} onClick={close}>
-      {voiceScripts[topic][language].title} <ArrowRight size={16} aria-hidden="true"/>
-    </Link>}
+    <div className="voice-next-actions">
+      {actions.map((action, index) => {
+        const className = index === 0 ? "voice-next-primary" : "voice-next-secondary";
+        const content = <>{action.label} <ArrowRight size={16} aria-hidden="true"/></>;
+        if ("to" in action) {
+          return <Link key={action.label} className={className} to={action.to} onClick={close}>{content}</Link>;
+        }
+        return <button key={action.label} type="button" className={className} onClick={() => {
+          focusGuideTarget(action.targets);
+          close();
+        }}>{content}</button>;
+      })}
+    </div>
   </>;
 }
 
@@ -131,7 +149,7 @@ export function VoiceGuide() {
         <option lang="hi" value="hi">हिन्दी</option>
         <option lang="mr" value="mr">मराठी</option>
       </select>
-      <PageGuidance key={route} topics={topicsFor(pathname, search)} path={pathname}
+      <PageGuidance key={route} topics={topicsFor(pathname, search)} path={pathname} search={search}
         language={locale} muted={muted} onMute={() => setMuted((value) => !value)} close={() => close(false)}/>
     </section>}
   </div>;

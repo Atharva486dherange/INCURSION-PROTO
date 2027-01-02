@@ -9,6 +9,7 @@ import "./styles/sources.css";
 import "./styles/workspace.css";
 import "./styles/portal-layout.css";
 import "./styles/reading.css";
+import "./styles/service-polish.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode><App /></StrictMode>,

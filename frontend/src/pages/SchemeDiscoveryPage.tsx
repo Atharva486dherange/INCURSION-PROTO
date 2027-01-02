@@ -41,14 +41,14 @@ export function SchemeDiscoveryPage() {
         <Link className="text-link" to="/sources">About the catalogue and sources <ArrowRight size={16}/></Link></header>
       <div className="directory-search">
         <Search size={21} aria-hidden="true"/>
-        <input type="search" value={q} placeholder="Search schemes..." aria-label="Search schemes" onChange={(e) => update("q",e.target.value)}/>
+        <input id="scheme-search" type="search" value={q} placeholder="Search schemes..." aria-label="Search schemes" onChange={(e) => update("q",e.target.value)}/>
       </div>
-      <button className="filter-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={18}/> Filters</button>
+      <button id="scheme-filter-toggle" type="button" className="filter-toggle" aria-controls="scheme-directory-filters" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={18}/> Filters</button>
       <div className="directory-layout">
-        <aside className={"directory-filters " + (filtersOpen ? "is-open" : "")}>
+        <aside id="scheme-directory-filters" className={"directory-filters " + (filtersOpen ? "is-open" : "")}>
           <div className="section-heading"><h2>Filters</h2><button className="text-link" onClick={() => setParams({})}>Clear all</button></div>
           <fieldset><legend>Government level</legend>
-            {(["Maharashtra","Central"] as Jurisdiction[]).map((v) => <label key={v}><input type="checkbox" checked={levels.includes(v)} onChange={() => update("jurisdiction",v,true)}/>{v}</label>)}
+            {(["Maharashtra","Central"] as Jurisdiction[]).map((v) => <label key={v}><input id={v === "Maharashtra" ? "scheme-filter-first" : undefined} type="checkbox" checked={levels.includes(v)} onChange={() => update("jurisdiction",v,true)}/>{v}</label>)}
           </fieldset>
           <fieldset><legend>Category</legend>
             {TOPICS.map((v) => <label key={v}><input type="checkbox" checked={categories.includes(v)} onChange={() => update("category",v,true)}/>{topicTitle(v,language)}</label>)}

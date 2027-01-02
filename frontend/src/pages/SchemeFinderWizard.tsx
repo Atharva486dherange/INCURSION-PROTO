@@ -475,7 +475,7 @@ export function SchemeFinderWizard() {
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="wizard-age" className="block text-[#18344F]">
+                      <label id="wizard-age-heading" tabIndex={-1} htmlFor="wizard-age" className="block text-[#18344F]">
                         {t.ageLabel} <span className="text-[#B42318]">*</span>
                       </label>
                       <button
@@ -538,7 +538,7 @@ export function SchemeFinderWizard() {
               <div className="space-y-5">
                 {/* Occupation Selector */}
                 <div className="space-y-2">
-                  <label className="block text-[#18344F]">
+                  <label id="wizard-occupation" tabIndex={-1} className="block text-[#18344F]">
                     {t.occupationLabel} <span className="text-[#B42318]">*</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -585,7 +585,7 @@ export function SchemeFinderWizard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="wizard-income" className="block text-[#18344F]">
+                      <label id="wizard-income-heading" tabIndex={-1} htmlFor="wizard-income" className="block text-[#18344F]">
                         {t.incomeLabel} <span className="text-[#B42318]">*</span>
                       </label>
                       <button
@@ -739,6 +739,7 @@ export function SchemeFinderWizard() {
 
             <button
               type="button"
+              id="finder-continue"
               onClick={handleContinue}
               className="min-h-10 inline-flex items-center gap-1.5 px-5 py-2 bg-[#168447] hover:bg-[#116B3A] text-white rounded-sm cursor-pointer"
             >

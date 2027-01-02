@@ -49,7 +49,7 @@ export function SchemeDetailsPage() {
           {syncStatus === "error" && <p role="alert">The evaluator is unavailable. <button className="text-link" onClick={retrySync}>Retry evaluation</button></p>}
           <SetuAI key={scheme.slug} scheme={scheme.slug} />
           <section className="detail-section">
-            <h2>Eligibility conditions</h2>
+            <h2 id="scheme-eligibility" tabIndex={-1}>Eligibility conditions</h2>
             <ul className="condition-list">
               {scheme.eligibilityCriteria.map((r) => (
                 <li key={r.code}>
@@ -68,7 +68,7 @@ export function SchemeDetailsPage() {
             </ul>
           </section>
           <section className="detail-section">
-            <h2>How to apply</h2>
+            <h2 id="scheme-application" tabIndex={-1}>How to apply</h2>
             <ol>{scheme.applicationProcedure.map((step) => <li key={step}>{step}</li>)}</ol>
             {scheme.explanatoryNotes.map((note) => <p key={note} className="source-note">{note}</p>)}
           </section>
