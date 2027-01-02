@@ -3,22 +3,6 @@
   --portal-gutter: clamp(1rem, 2.25vw, 2.5rem);
   --portal-width: min(calc(100% - 2 * var(--portal-gutter)), 104rem);
 }
-html {
-  --ink: #183d32;
-  --action: #16634a;
-  --paper: #fff;
-  --cream: #edf3f8;
-  --soft: #eef4ee;
-  --rule: #d1dbd3;
-  --body-copy: #374941;
-  --service-green: #dbeedf;
-  --service-green-active: #c0dfc8;
-  --button-green: #bfe2c9;
-  --button-green-hover: #a7d4b4;
-  --ns-navy: var(--ink);
-  --ns-green: var(--action);
-  --ns-green-dark: #124b37;
-}
 .portal-width, .scheme-stats.portal-width { width: var(--portal-width); max-width: none; }
 .service-page { width: var(--portal-width); max-width: none; padding-inline: 0; }
 .portal-head { border-block-start: 4px solid var(--service-green); }

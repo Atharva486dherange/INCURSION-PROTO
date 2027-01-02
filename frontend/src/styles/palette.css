@@ -1,0 +1,96 @@
+/* Shared NagrikSetu colours. */
+:root {
+  color-scheme: light;
+  --ink: #153b32;
+  --action: #176347;
+  --action-hover: #104b36;
+  --body-copy: #354940;
+  --muted: #4d6057;
+  --panel: #ffffff;
+  --paper: #ffffff;
+  --cream: #f4f3ed;
+  --soft: #edf3ee;
+  --surface-tint: #f3f7f3;
+  --rule: #cbd8ce;
+  --control-rule: #718477;
+  --nav-green: #164b39;
+  --nav-active: #28654c;
+  --service-green: #e0ece2;
+  --service-green-active: #c8ddcd;
+  --button-green: #dcece1;
+  --button-green-hover: #c9dfd1;
+  --warm-accent: #9c520e;
+  --accent-line: #d89235;
+  --clay: #9a481f;
+  --ns-navy: var(--ink);
+  --ns-navy-dark: #102d24;
+  --ns-green: var(--action);
+  --ns-green-dark: var(--action-hover);
+  --ns-bg: #f7f8f5;
+  --ns-surface: var(--panel);
+  --ns-surface-alt: var(--soft);
+  --ns-mint-bg: var(--soft);
+  --ns-mint-border: var(--rule);
+  --ns-info-bg: #edf4fa;
+  --ns-info-border: #cbdce9;
+  --ns-amber-bg: #fff5e5;
+  --ns-amber-border: #e8c78d;
+  --ns-text: var(--body-copy);
+  --ns-text-muted: var(--muted);
+  --ns-border: var(--rule);
+  --ns-border-input: var(--control-rule);
+  --ns-danger: #b42318;
+  --ns-warning: #92400e;
+}
+
+/* Navigation and footer anchor the page with the same deep green. */
+@media (min-width: 64rem) {
+  .service-navigation {
+    background: var(--nav-green);
+    color: #ffffff;
+    border-block-end-color: #0f392b;
+  }
+  .service-navigation a:hover,
+  .service-navigation a[aria-current="page"] {
+    background: var(--nav-active);
+    border-bottom-color: var(--accent-line);
+  }
+  .service-navigation a:focus-visible { outline-color: #ffffff; }
+}
+.portal-head { border-block-start-color: var(--accent-line); }
+.portal-head .portal-search { background: #f7f9f6; border-color: var(--control-rule); }
+.portal-head .portal-search:focus-within { border-color: var(--action); }
+.portal-footer {
+  background: var(--nav-green);
+  color: #ffffff;
+  border-block-start: 3px solid var(--accent-line);
+}
+.portal-footer .footer-main,
+.portal-footer .footer-notices { border-color: #54816b; }
+.portal-footer .footer-main nav a,
+.portal-footer .footer-notices { color: #e4eee7; }
+.portal-footer a:focus-visible { outline-color: #ffffff; }
+.jurisdiction-list h2 { background: var(--nav-green); color: #ffffff; }
+
+/* Filled actions remain distinct from selected tabs and quiet surfaces. */
+:is(.portal-head .dashboard-link, .action-button, .result-open,
+    .primary-action, .voice-next-primary, .voice-controls .voice-play) {
+  background: var(--action);
+  color: #ffffff;
+  border-color: var(--action);
+}
+:is(.portal-head .dashboard-link, .action-button, .result-open,
+    .primary-action, .voice-next-primary, .voice-controls .voice-play):hover {
+  background: var(--action-hover);
+  color: #ffffff;
+  border-color: var(--action-hover);
+}
+.setu-guide .guide-trigger { background: var(--action); color: #ffffff; border-color: #ffffff; }
+.setu-guide .guide-trigger:hover,
+.setu-guide .guide-trigger[aria-expanded="true"] { background: var(--action-hover); }
+.home-slide-actions .home-primary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: #ffffff;
+}
+.home-slide-actions .home-primary:hover { background: var(--button-green); border-color: var(--button-green); }

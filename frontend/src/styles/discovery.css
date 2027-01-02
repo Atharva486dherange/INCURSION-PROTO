@@ -1,12 +1,4 @@
 /* Shared masthead */
-:root {
-  --action: #08714f;
-  --body-copy: #42534f;
-  --cream: #fdf6ed;
-  --panel: #fff;
-  --muted: #566860;
-  --soft: #edf8f1;
-}
 html { scroll-padding-top: 6rem; }
 .portal-width {
   width: min(90%, 80rem);

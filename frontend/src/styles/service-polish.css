@@ -1,15 +1,4 @@
 /* Shared service colours */
-html {
-  --ink: #183d32;
-  --action: #16634a;
-  --body-copy: #374941;
-  --soft: #e9f5eb;
-  --rule: #cbded0;
-  --control-rule: #748e81;
-  --surface-tint: #f3faf4;
-  --warm-accent: #ad5b12;
-}
-
 :is(.portal-head .dashboard-link, .action-button, .result-open, .voice-next-primary) {
   color: var(--ink);
   background: var(--button-green);

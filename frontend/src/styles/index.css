@@ -1,28 +1,6 @@
 @import "tailwindcss";
 @import "./typography.css";
 
-:root {
-  --ns-navy: #193c35;
-  --ns-navy-dark: #10253a;
-  --ns-green: #17614c;
-  --ns-green-dark: #116b3a;
-  --ns-bg: #fbf8f1;
-  --ns-surface: #ffffff;
-  --ns-surface-alt: #eef2f6;
-  --ns-mint-bg: #ecf7f1;
-  --ns-mint-border: #cfe8d9;
-  --ns-info-bg: #edf5fb;
-  --ns-info-border: #d1e3f0;
-  --ns-amber-bg: #fff8ec;
-  --ns-amber-border: #f3d9a6;
-  --ns-text: #253746;
-  --ns-text-muted: #5b6875;
-  --ns-border: #e2e8f0;
-  --ns-border-input: #cbd5e1;
-  --ns-danger: #b42318;
-  --ns-warning: #92400e;
-}
-
 html {
   background-color: var(--ns-bg);
   color: var(--ns-text);

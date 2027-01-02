@@ -3,7 +3,7 @@
   color-scheme: light;
   --portal-width: min(calc(100% - 2 * var(--portal-gutter)), 76rem);
   --home-green: var(--action);
-  --home-sage: #edf7ee;
+  --home-sage: var(--soft);
 }
 
 .portal-head { border-block-start: 3px solid #be793a; }
